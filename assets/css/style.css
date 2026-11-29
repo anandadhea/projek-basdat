@@ -1,0 +1,631 @@
+/* =================================
+   PHARMATRACK - DASHBOARD ADMIN
+================================= */
+
+.admin-dashboard {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #FAF5EE;
+    color: #442D2D;
+}
+
+.admin-dashboard * {
+    box-sizing: border-box;
+}
+
+.admin-dashboard .dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.admin-dashboard .sidebar {
+    width: 255px;
+    min-height: 100vh;
+    background-color: #873535;
+    color: white;
+    padding: 25px 16px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.admin-dashboard .sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 45px;
+    padding: 0 8px;
+}
+
+.admin-dashboard .sidebar-logo img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    background-color: white;
+    border-radius: 10px;
+}
+
+.admin-dashboard .sidebar-logo span {
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.admin-dashboard .menu-title {
+    color: #E8C9BA;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0 10px 15px;
+}
+
+.admin-dashboard .sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.admin-dashboard .sidebar-menu a,
+.admin-dashboard .sidebar-bottom a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    text-decoration: none;
+    color: #F9EDE5;
+    font-size: 13px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.admin-dashboard .sidebar-menu a span,
+.admin-dashboard .sidebar-bottom a span {
+    width: 20px;
+    text-align: center;
+}
+
+.admin-dashboard .sidebar-menu a:hover,
+.admin-dashboard .sidebar-menu a.active,
+.admin-dashboard .sidebar-bottom a:hover {
+    background-color: #A95050;
+    color: white;
+}
+
+.admin-dashboard .sidebar-bottom {
+    margin-top: auto;
+    padding-top: 25px;
+}
+
+
+/* MAIN CONTENT */
+
+.admin-dashboard .main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 0 35px 35px;
+}
+
+
+/* TOPBAR */
+
+.admin-dashboard .topbar {
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #EADBD0;
+}
+
+.admin-dashboard .breadcrumb {
+    font-size: 13px;
+    color: #8C7770;
+}
+
+.admin-dashboard .breadcrumb span {
+    color: #B09A90;
+}
+
+.admin-dashboard .admin-dropdown {
+    position: relative;
+}
+
+.admin-dashboard .admin-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: none;
+    background: white;
+    padding: 8px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    color: #642B2B;
+    font-size: 13px;
+}
+
+.admin-dashboard .admin-avatar {
+    width: 30px;
+    height: 30px;
+    background-color: #873535;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.admin-dashboard .dropdown-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 45px;
+    width: 150px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+    z-index: 10;
+    overflow: hidden;
+}
+
+.admin-dashboard .admin-dropdown:hover .dropdown-menu,
+.admin-dashboard .admin-dropdown:focus-within .dropdown-menu {
+    display: block;
+}
+
+.admin-dashboard .dropdown-menu a {
+    display: block;
+    padding: 12px;
+    text-decoration: none;
+    color: #642B2B;
+    font-size: 13px;
+}
+
+.admin-dashboard .dropdown-menu a:hover {
+    background-color: #FAF0E8;
+}
+
+
+/* DASHBOARD HEADER */
+
+.admin-dashboard .dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 35px 0;
+}
+
+.admin-dashboard .dashboard-header h1 {
+    color: #642B2B;
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.admin-dashboard .dashboard-header p {
+    color: #927D72;
+    font-size: 14px;
+}
+
+.admin-dashboard .header-date {
+    font-size: 12px;
+    color: #A95050;
+    background-color: #F1E2D7;
+    padding: 10px 15px;
+    border-radius: 8px;
+}
+
+
+/* DASHBOARD CARDS */
+
+.admin-dashboard .dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.admin-dashboard .card {
+    background-color: white;
+    border: 1px solid #F0E4DA;
+    border-radius: 13px;
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    box-shadow: 0 3px 10px rgba(100,43,43,0.04);
+    transition: 0.3s;
+}
+
+.admin-dashboard .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 15px rgba(100,43,43,0.09);
+}
+
+.admin-dashboard .card-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    flex-shrink: 0;
+}
+
+.admin-dashboard .icon-obat {
+    background-color: #F8E5DF;
+}
+
+.admin-dashboard .icon-pesanan {
+    background-color: #F5EBD8;
+}
+
+.admin-dashboard .icon-expired {
+    background-color: #FBE2DF;
+}
+
+.admin-dashboard .card-info h3 {
+    color: #927D72;
+    font-size: 12px;
+    font-weight: normal;
+    margin-bottom: 9px;
+}
+
+.admin-dashboard .card-info p {
+    color: #642B2B;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+
+/* AKTIVITAS TERBARU */
+
+.admin-dashboard .recent-activity {
+    background-color: white;
+    border: 1px solid #F0E4DA;
+    border-radius: 13px;
+    padding: 25px;
+    min-height: 280px;
+    box-shadow: 0 3px 10px rgba(100,43,43,0.04);
+}
+
+.admin-dashboard .section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #F0E4DA;
+    padding-bottom: 17px;
+}
+
+.admin-dashboard .section-heading h2 {
+    color: #642B2B;
+    font-size: 17px;
+}
+
+.admin-dashboard .section-heading span {
+    color: #A18C80;
+    font-size: 12px;
+}
+
+.admin-dashboard .activity-empty {
+    text-align: center;
+    padding: 45px 10px;
+}
+
+.admin-dashboard .empty-icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.admin-dashboard .activity-empty h3 {
+    color: #642B2B;
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.admin-dashboard .activity-empty p {
+    color: #A18C80;
+    font-size: 13px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+    .admin-dashboard .dashboard-cards {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .admin-dashboard .sidebar {
+        width: 190px;
+    }
+
+    .admin-dashboard .main-content {
+        padding: 0 18px 25px;
+    }
+
+    .admin-dashboard .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-dashboard .header-date {
+        display: none;
+    }
+}
+
+
+/* =================================
+   HALAMAN DATA OBAT
+================================= */
+
+.obat-summary {
+    margin-bottom: 25px;
+}
+
+.table-container {
+    background-color: white;
+    border: 1px solid #F0E4DA;
+    border-radius: 13px;
+    padding: 25px;
+    box-shadow: 0 3px 10px rgba(100,43,43,0.04);
+}
+
+.table-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.table-heading h2 {
+    color: #642B2B;
+    font-size: 18px;
+    margin-bottom: 7px;
+}
+
+.table-heading p {
+    color: #A18C80;
+    font-size: 13px;
+}
+
+.btn-add {
+    background-color: #873535;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-add:hover {
+    background-color: #A95050;
+}
+
+.table-tools {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.search-input,
+.filter-select {
+    padding: 11px 14px;
+    border: 1px solid #EADBD0;
+    border-radius: 8px;
+    outline: none;
+    color: #642B2B;
+    background-color: #FFFEFC;
+    font-size: 13px;
+}
+
+.search-input {
+    width: 280px;
+}
+
+.search-input:focus,
+.filter-select:focus {
+    border-color: #A95050;
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+.data-table thead {
+    background-color: #F8EEE7;
+}
+
+.data-table th {
+    color: #642B2B;
+    font-size: 12px;
+    text-align: left;
+    padding: 15px 12px;
+}
+
+.data-table td {
+    padding: 16px 12px;
+    border-bottom: 1px solid #F0E4DA;
+    color: #715D53;
+    font-size: 12px;
+}
+
+.data-table tbody tr:hover {
+    background-color: #FFFAF5;
+}
+
+.btn-edit,
+.btn-delete {
+    border: none;
+    padding: 7px 11px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 11px;
+    margin-right: 4px;
+}
+
+.btn-edit {
+    background-color: #F5E8D8;
+    color: #89632F;
+}
+
+.btn-delete {
+    background-color: #F8E1DE;
+    color: #A33C35;
+}
+
+.btn-edit:hover {
+    background-color: #EED8BD;
+}
+
+.btn-delete:hover {
+    background-color: #F0C9C4;
+}
+
+/* RESPONSIVE DATA OBAT */
+
+@media (max-width: 850px) {
+    .obat-summary {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .table-heading {
+        align-items: flex-start;
+        gap: 15px;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 550px) {
+    .obat-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .table-tools {
+        flex-direction: column;
+    }
+
+    .search-input {
+        width: 100%;
+    }
+}
+
+
+
+/* Kategori Obat */
+.table-container {
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 25px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.table-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.table-heading h2 {
+    color: #642B2B;
+    margin-bottom: 6px;
+}
+
+.table-heading p {
+    color: #888;
+    font-size: 14px;
+}
+
+.table-tools {
+    margin-bottom: 20px;
+}
+
+.search-input {
+    padding: 11px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    width: 280px;
+    outline: none;
+}
+
+.btn-add {
+    background: #873535;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-add:hover {
+    background: #A95050;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table th {
+    background: #FAF1EA;
+    color: #642B2B;
+    padding: 14px;
+    text-align: left;
+}
+
+.data-table td {
+    padding: 14px;
+    border-bottom: 1px solid #eee;
+    color: #555;
+    font-size: 14px;
+}
+
+.btn-edit,
+.btn-delete {
+    padding: 7px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 2px;
+}
+
+.btn-edit {
+    background: #F5E5C8;
+    color: #805B24;
+}
+
+.btn-delete {
+    background: #F8DEDE;
+    color: #A33B3B;
+}
+
+@media (max-width: 768px) {
+    .table-container {
+        overflow-x: auto;
+    }
+
+    .table-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .data-table {
+        min-width: 750px;
+    }
+}
+

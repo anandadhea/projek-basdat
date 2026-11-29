@@ -1,75 +1,166 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard Admin</title>
+    <title>Dashboard Admin - PharmaTrack</title>
+
+    <link rel="stylesheet" href="../assets/css/style.css">
 </head>
-<body>
+<body class="admin-dashboard">
 
-    <aside class="sidebar">
-        <div class="sidebar-logo">
-            <img src="../assets/images/logo.png" alt="Logo PharmaTrack">
-        </div>
+    <div class="dashboard-container">
 
-        <p class="Menu-tittle">Menu Utama</p>
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
 
-        <nav>
-            <a href="dashboard.php">Dashboard</a>
-            <a href="obat/index.php">Data Obat</a>
-            <a href="kategori/index.php">Kategori Obat</a>
-            <a href="supplier/index.php">Data Supplier</a>
-            <a href="pembelian/index.php">Pembelian Stok Obat</a>
-            <a href="batch/index.php">Batch Obat</a>
-            <a href="pemesanan/index.php">Data Pemesanan</a>
-            <a href="pengeluaran/index.php">Pengeluaran Stok</a>
-            <a href="pelanggan/index.php">Data Pelanggan</a>
-        </nav>
+            <div class="sidebar-logo">
+                <img src="../assets/images/logo.png" alt="Logo PharmaTrack">
+                <span>PharmaTrack</span>
+            </div>
 
-        <div class="topbar">
-    <div class="admin-dropdown">
-        <button type="button" class="admin-button">
-            <span>Admin</span>
-            <span>⌄</span>
-        </button>
+            <p class="menu-title">MENU UTAMA</p>
 
-        <div class="dropdown-menu">
-            <a href="profil.php">Profil Admin</a>
-            <a href="../auth/logout.php">Logout</a>
-        </div>
+            <nav class="sidebar-menu">
+                <a href="dashboard.php" class="active">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="obat/index.php">
+                    <span>💊</span> Data Obat
+                </a>
+
+                <a href="kategori/index.php">
+                    <span>▤</span> Kategori Obat
+                </a>
+
+                <a href="supplier/index.php">
+                    <span>♧</span> Data Supplier
+                </a>
+
+                <a href="pembelian/index.php">
+                    <span>🛒</span> Pembelian Stok Obat
+                </a>
+
+                <a href="batch/index.php">
+                    <span>▣</span> Batch Obat
+                </a>
+
+                <a href="pemesanan/index.php">
+                    <span>▤</span> Data Pemesanan
+                </a>
+
+                <a href="pengeluaran/index.php">
+                    <span>↗</span> Pengeluaran Stok
+                </a>
+
+                <a href="pelanggan/index.php">
+                    <span>♙</span> Data Pelanggan
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="../auth/logout.php">
+                    <span>↪</span> Logout
+                </a>
+            </div>
+
+        </aside>
+
+
+        <!-- KONTEN UTAMA -->
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+            <div class="topbar">
+
+                <div class="breadcrumb">
+                    <span>Halaman</span> / Dashboard
+                </div>
+
+                <div class="admin-dropdown">
+
+                    <button type="button" class="admin-button">
+                        <div class="admin-avatar">A</div>
+                        <span>Admin</span>
+                        <span>⌄</span>
+                    </button>
+
+                    <div class="dropdown-menu">
+                        <a href="profil.php">Profil Admin</a>
+                        <a href="../auth/logout.php">Logout</a>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- HEADER DASHBOARD -->
+            <header class="dashboard-header">
+
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Selamat datang di halaman admin PharmaTrack!</p>
+                </div>
+
+                <div class="header-date">
+                    Sistem Informasi Manajemen Apotek
+                </div>
+
+            </header>
+
+
+            <!-- STATISTIK -->
+            <section class="dashboard-cards">
+
+                <div class="card">
+                    <div class="card-icon icon-obat">💊</div>
+                    <div class="card-info">
+                        <h3>Total Obat</h3>
+                        <p>-</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon icon-pesanan">🛒</div>
+                    <div class="card-info">
+                        <h3>Pesanan Masuk</h3>
+                        <p>-</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon icon-expired">⚠</div>
+                    <div class="card-info">
+                        <h3>Obat Mendekati Kadaluwarsa</h3>
+                        <p>-</p>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- AKTIVITAS TERBARU -->
+            <section class="recent-activity">
+
+                <div class="section-heading">
+                    <h2>Aktivitas Terbaru</h2>
+                    <span>Riwayat aktivitas sistem</span>
+                </div>
+
+                <div class="activity-empty">
+                    <div class="empty-icon">📋</div>
+                    <h3>Belum Ada Aktivitas</h3>
+                    <p>Belum ada aktivitas yang ditampilkan.</p>
+                </div>
+
+            </section>
+
+        </main>
+
     </div>
-</div>
 
-    </aside>
-
-    <main class="main-content">
-        <header class="dashboard-header">
-            <h1>Dashboard</h1>
-            <p>Selamat datang di halaman admin PharmaTrack!</p>
-        </header>
-
-        <section class="dashboard-cards">
-            <div class="card">
-                <h3>Total Obat</h3>
-                <p>-</p>
-            </div>
-
-            <div class="card">
-                <h3>Pesanan Masuk</h3>
-                <p>-</p>
-            </div>
-
-            <div class="card">
-                <h3>Obat Mendekati Kadaluwarsa</h3>
-            </div>
-
-        </section>
-
-        <section class="recent-activity">
-            <h2>Aktivitas Terbaru</h2>
-            <p>Belum ada aktivitas yang ditampilkan.</p>
-        </section>
-    </main>
-    
 </body>
 </html>
