@@ -144,7 +144,7 @@ CREATE TABLE Pemesanan (
     id_pelanggan VARCHAR(10) NOT NULL,
     id_admin VARCHAR(10) NOT NULL,
     tanggal_pemesanan DATE NOT NULL,
-    total_pemesanan INT NOT NULL,
+    total_pemesanan DECIMAL(12,2) NOT NULL,
     status_pemesanan VARCHAR(30) NOT NULL,
 
     FOREIGN KEY (id_pelanggan) REFERENCES Pelanggan(id_pelanggan)
