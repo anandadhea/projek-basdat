@@ -47,7 +47,7 @@ CREATE TABLE Pelanggan (
 )ENGINE=InnoDB;
 
 -- membuat tabel kategori obat
-CREATE TABLE (
+CREATE TABLE Kategori (
     id_kategori VARCHAR(10) PRIMARY KEY NOT NULL,
     kategori VARCHAR(50) NOT NULL,
     deskripsi VARCHAR(255)

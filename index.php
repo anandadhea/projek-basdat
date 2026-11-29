@@ -9,40 +9,64 @@
 </head>
 <body>
 
-    <div class="container">
 
-        <!-- Sidebar -->
-        <aside class="sidebar">
-            <h2>PT PharmaTrack</h2>
+   <header class="navbar">
+    <img src="assets/images/logo.png" alt="Logo PharmaTrack">
 
-            <p class="menu-title">MENU UTAMA</p>
+    <nav class="nav-menu">
+        <a href="index.php" class="active">Beranda</a>
+        <a href="#tentang">Tentang Kami</a>
+    </nav>
 
-            <a href="#" class="active">Dashboard</a>
-            <a href="#">Data Obat</a>
-            <a href="#">Kategori Obat</a>
-            <a href="#">Supplier</a>
-            <a href="#">Pembelian</a>
-            <a href="#">Stok Obat</a>
-            <a href="#">Pesanan</a>
-            <a href="#">Pembayaran</a>
-            <a href="#">Pengeluaran Stok</a>
-            <a href="#">Data Admin</a>
-            <a href="#">Data Pelanggan</a>
-            <a href="#">Logout</a>
-        </aside>
-
-        <!-- Konten -->
-        <main class="content">
-            <h1>PharmaTrack</h1>
-            <p>Sistem Informasi Manajemen Apotek</p>
-
-            <div class="welcome">
-                <h2>Dashboard</h2>
-                <p>Selamat datang di PharmaTrack!</p>
-            </div>
-        </main>
-
+    <div class="nav-buttons">
+        <a href="auth/login.php" class="btn-login">Login</a>
+        <a href="auth/register.php" class="btn-register">Daftar</a>
     </div>
 
+   </header>
+
+   <main>
+
+   <section class="hero">
+    <div class="hero-content">
+
+    <p class="subtitle">SISTEM INFORMASI MANAJEMEN APOTEK</p>
+
+    <h1> Selamat Datang di <span>PharmaTrack!</span></h1>
+
+    <p class="description">Butuh obat untuk kebutuhan sehari-hari?
+        Pharmatrack hadir untuk membantu kamu menemukan berbagai pilihan obat,
+        mendapatkan informasi produk, serta melakukan pemesanan dengan
+        mudah dan nyaman sesuai kebutuhanmu.
+    </p>
+
+    <div class="hero-buttons">
+        <a href="auth/login.php" class="btn-primary">Mulai Sekarang</a>
+        <a href="#tentang" class="btn-secondary">Pelajari Lebih Lanjut</a>
+    </div>
+
+    </div>
+   </section>
+
+   <section class="about" id="tentang">
+
+   <h2>Tentang PharmaTrack</h2>
+
+   <p> PharmaTrack merupakan platform layanan Apotek
+    yang didirikan pada tahun 2024 dengan tujuan memberikan 
+    kemudahan bagi pelanggan dalam memenuhi kebutuhan obat dan 
+    mendapatkan layanan apotek. PharmaTrack dikembangkan untuk
+    memberikan pengalaman yang lebih praktis dan nyaman bagi pelanggan
+    dalam mengakses layanan apotek.</p>
+
+   </section>
+
+   </main>
+
+   <footer> 
+        <p>&copy; 2026 PharmaTrack, All Rights Reserved.</p>
+
+        <a href="admin/login.php" class="footer-admin-link">Login Admin</a>
+   </footer>
 </body>
 </html>

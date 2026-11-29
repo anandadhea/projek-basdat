@@ -10,7 +10,7 @@
     <div class="login-container">
         <div class="login-card">
 
-        <a href="../index.php" class="logo">PharmaTrack</a>
+        <img src="../assets/images/logo.png" alt="Logo PharmaTrack">
 
         <h2>Selamat Datang Kembali!</h2>
 

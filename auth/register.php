@@ -9,7 +9,7 @@
 
     <div class="register-container">
         <div class="register-card">
-            <a href="../index.php" class="logo">PharmaTrack</a>
+            <img src="../assets/images/logo.png" alt="Logo PharmaTrack">
 
             <h2>Buat Akun Baru</h2>
 
