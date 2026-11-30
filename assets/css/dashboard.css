@@ -1,0 +1,215 @@
+
+.customer-dashboard {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #FAF5EE;
+    color: #442D2D;
+}
+
+.customer-dashboard * {
+    box-sizing: border-box;
+}
+
+/* NAVBAR */
+
+.customer-dashboard .navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 45px;
+    background-color: #873535;
+    min-height: 75px;
+}
+
+.customer-dashboard .navbar-logo img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    background-color: white;
+    border-radius: 10px;
+}
+
+.customer-dashboard .navbar nav,
+.customer-dashboard .navbar-profil {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.customer-dashboard .navbar a {
+    color: #F9EDE5;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.customer-dashboard .navbar a:hover {
+    color: #E8C9BA;
+}
+
+/* WELCOME SECTION */
+
+.customer-dashboard .welcome-section {
+    margin: 35px 45px;
+    padding: 65px 55px;
+    background-color: #F1E2D7;
+    border-radius: 15px;
+}
+
+.customer-dashboard .welcome-section h1 {
+    color: #642B2B;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.customer-dashboard .welcome-section p {
+    color: #927D72;
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 500px;
+    margin-bottom: 25px;
+}
+
+.customer-dashboard .welcome-section a {
+    display: inline-block;
+    background-color: #873535;
+    color: white;
+    text-decoration: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.customer-dashboard .welcome-section a:hover {
+    background-color: #A95050;
+}
+
+/* GENERAL CONTENT */
+
+.customer-dashboard main > section:not(.welcome-section) {
+    margin: 30px 45px;
+}
+
+.customer-dashboard main h2 {
+    color: #642B2B;
+    font-size: 21px;
+    margin-bottom: 18px;
+}
+
+/* SEARCH SECTION */
+
+.customer-dashboard .search.section form {
+    display: flex;
+    gap: 10px;
+    max-width: 550px;
+}
+
+.customer-dashboard .search.section input {
+    flex: 1;
+    padding: 12px 15px;
+    border: 1px solid #EADBD0;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+}
+
+.customer-dashboard .search.section input:focus {
+    border-color: #A95050;
+}
+
+.customer-dashboard .search.section button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    background-color: #873535;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.customer-dashboard .search.section button:hover {
+    background-color: #A95050;
+}
+
+/* CATEGORY SECTION */
+
+.customer-dashboard .category-list {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.customer-dashboard .category-list a {
+    display: inline-block;
+    padding: 11px 20px;
+    background-color: white;
+    border: 1px solid #EADBD0;
+    border-radius: 8px;
+    color: #642B2B;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.customer-dashboard .category-list a:hover {
+    background-color: #F1E2D7;
+    border-color: #A95050;
+}
+
+/* PRODUCT SECTION */
+
+.customer-dashboard .product-list {
+    background-color: white;
+    border: 1px solid #F0E4DA;
+    border-radius: 13px;
+    padding: 30px;
+    min-height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #A18C80;
+    font-size: 14px;
+}
+
+/* FOOTER */
+
+.customer-dashboard footer {
+    margin-top: 60px;
+    padding: 22px;
+    background-color: #873535;
+    color: #F9EDE5;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .customer-dashboard .navbar {
+        padding: 15px 20px;
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .customer-dashboard .navbar nav,
+    .customer-dashboard .navbar-profil {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .customer-dashboard .welcome-section {
+        margin: 25px 20px;
+        padding: 40px 25px;
+    }
+
+    .customer-dashboard main > section:not(.welcome-section) {
+        margin: 25px 20px;
+    }
+
+    .customer-dashboard .welcome-section h1 {
+        font-size: 25px;
+    }
+}
