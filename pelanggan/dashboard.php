@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="../assets/css/dashboard.css">
 
 </head>
-<body>
+<body class="customer-dashboard">
     
     <header class="navbar">
         <div class="navbar-logo">
