@@ -5,9 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PharmaTrack - Sistem Informasi Apotek</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/css/halaman.css">
 </head>
-<body>
+<body class="home-page">
 
 
    <header class="navbar">
@@ -45,6 +45,9 @@
         <a href="#tentang" class="btn-secondary">Pelajari Lebih Lanjut</a>
     </div>
 
+    </div>
+    <div class="hero-logo">
+        <img src="assets/images/logo.png" alt="Logo PharmaTrack">
     </div>
    </section>
 
