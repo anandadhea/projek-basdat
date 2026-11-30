@@ -15,7 +15,7 @@
 
             <img src="../assets/images/logo.png" alt="Logo PharmaTrack">
 
-            <h2>Selamat Datang Kembali!</h2>
+            <h2>Selamat Datang di PharmaTrack!</h2>
 
             <p class="login-description">
                 Silakan masuk ke akun PharmaTrack kamu!
