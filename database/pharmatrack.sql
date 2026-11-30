@@ -140,7 +140,7 @@ CREATE TABLE Detail_Pengeluaran (
 
 -- membuat tabel pesanan
 CREATE TABLE Pemesanan (
-    id_pesanan VARCHAR(10) PRIMARY KEY NOT NULL,
+    id_pemesanan VARCHAR(10) PRIMARY KEY NOT NULL,
     id_pelanggan VARCHAR(10) NOT NULL,
     id_admin VARCHAR(10) NOT NULL,
     tanggal_pemesanan DATE NOT NULL,
