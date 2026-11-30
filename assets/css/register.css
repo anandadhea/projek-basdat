@@ -1,0 +1,163 @@
+
+/* =================================
+   PHARMATRACK - REGISTER PELANGGAN
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #FAF5EE;
+    color: #3D2925;
+}
+
+/* REGISTER CONTAINER */
+.register-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+/* REGISTER CARD */
+.register-card {
+    width: 100%;
+    max-width: 550px;
+    background-color: #FFFFFF;
+    padding: 35px 40px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(80, 35, 25, 0.10);
+}
+
+/* LOGO */
+.register-card img {
+    display: block;
+    width: 75px;
+    height: auto;
+    margin: 0 auto 15px;
+}
+
+/* TITLE */
+.register-card h2 {
+    text-align: center;
+    font-size: 26px;
+    color: #A52A2A;
+    margin-bottom: 10px;
+}
+
+.register-description {
+    text-align: center;
+    font-size: 14px;
+    color: #777;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* FORM HEADING */
+.register-card h3 {
+    font-size: 17px;
+    color: #A52A2A;
+    margin-top: 25px;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #F1DDD2;
+}
+
+/* FORM GROUP */
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #49332D;
+}
+
+/* INPUT, SELECT, TEXTAREA */
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #DDCFC5;
+    border-radius: 8px;
+    background-color: #FFFCF8;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+    color: #3D2925;
+    outline: none;
+    transition: 0.3s;
+}
+
+/* FOCUS */
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #A52A2A;
+    box-shadow: 0 0 5px rgba(165, 42, 42, 0.15);
+}
+
+/* PLACEHOLDER */
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #B5A59C;
+}
+
+/* TEXTAREA */
+.form-group textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+/* REGISTER BUTTON */
+.btn-register {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    background-color: #A52A2A;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-register:hover {
+    background-color: #822020;
+}
+
+/* BACK LINK */
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: #A52A2A;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .register-card {
+        padding: 25px 20px;
+    }
+
+    .register-card h2 {
+        font-size: 23px;
+    }
+}
