@@ -14,7 +14,7 @@
             <h2>Buat Akun Baru</h2>
 
             <p class="register-description">
-                Yuk buat akun PharmaTrack untuk menikmati kemudahan layanan apotek
+                Yuk buat akun PharmaTrack untuk menikmati kemudahan pembelian obat
             </p>
 
             <form action="" method="POST">

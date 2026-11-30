@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PharmaTrack - Sistem Informasi Apotek</title>
+    <title>PharmaTrack - Sistem Pembelian Obat</title>
     <link rel="stylesheet" href="assets/css/halaman.css">
 </head>
 <body class="home-page">
@@ -30,7 +30,7 @@
    <section class="hero">
     <div class="hero-content">
 
-    <p class="subtitle">SISTEM INFORMASI MANAJEMEN APOTEK</p>
+    <p class="subtitle">SISTEM PEMBELIAN OBAT</p>
 
     <h1> Selamat Datang di <span>PharmaTrack!</span></h1>
 
