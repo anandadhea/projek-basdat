@@ -1,16 +1,45 @@
+
 <?php
 session_start();
 require_once __DIR__ . "/../config/koneksi.php";
 
-if (!isset($_SESSION["id_user"])) {
-    header("Location: login.php");
-}
-
-if ($_SESSION["role"] != "Admin") {
+if (
+    !isset($_SESSION["id_user"]) ||
+    !isset($_SESSION["role"]) ||
+    $_SESSION["role"] != "Admin"
+) {
     header("Location: login.php");
     exit;
 }
+
+// Memastikan admin sudah disetujui
+$cek_admin = mysqli_prepare($conn,
+    "SELECT status_admin FROM Admin WHERE id_user = ?"
+);
+
+mysqli_stmt_bind_param($cek_admin, "s", $_SESSION["id_user"]);
+mysqli_stmt_execute($cek_admin);
+
+$hasil_cek = mysqli_stmt_get_result($cek_admin);
+$data_admin = mysqli_fetch_assoc($hasil_cek);
+
+if (!$data_admin || $data_admin["status_admin"] != "Disetujui") {
+    session_destroy();
+    header("Location: login.php");
+    exit;
+}
+
+// Menghitung pendaftaran admin yang masih menunggu
+$query_menunggu = mysqli_query($conn,
+    "SELECT COUNT(*) AS total
+     FROM Admin
+     WHERE status_admin = 'Menunggu'"
+);
+
+$data_menunggu = mysqli_fetch_assoc($query_menunggu);
+$total_menunggu = $data_menunggu["total"];
 ?>
+
 
 <!DOCTYPE html>
 <html lang="id">
@@ -71,6 +100,10 @@ if ($_SESSION["role"] != "Admin") {
                 <a href="pelanggan/index.php">
                     <span>♙</span> Data Pelanggan
                 </a>
+
+                <a href="kelola_admin.php">
+                    <span>♙</span> Kelola Admin
+            </a>
             </nav>
 
             <div class="sidebar-bottom">
@@ -154,6 +187,35 @@ if ($_SESSION["role"] != "Admin") {
 
             </section>
 
+            <!-- KELOLA ADMIN -->
+            <section class="recent-activity admin-management">
+
+                <div class="section-heading">
+                    <h2>Pengelolaan Admin</h2>
+                    <span>Persetujuan pendaftaran admin baru</span>
+                </div>
+
+                <div class="dashboard-cards">
+
+                    <div class="card">
+                    <div class="card-icon icon-pesanan">♙</div>
+
+                <div class="card-info">
+                    <h3>Pendaftaran Admin Menunggu</h3>
+                    <p><?= $total_menunggu; ?></p>
+
+                    <a href="kelola_admin.php">
+                        Lihat Pendaftaran
+                     </a>
+                </div>
+            </div>
+
+            </div>
+
+        </section>
+
+            
+
 
             <!-- AKTIVITAS TERBARU -->
             <section class="recent-activity">
@@ -174,8 +236,6 @@ if ($_SESSION["role"] != "Admin") {
         </main>
 
     </div>
-
-    </main>
     
 </body>
 </html>
