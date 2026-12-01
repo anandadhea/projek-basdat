@@ -70,7 +70,7 @@ if (!$query_kategori) {
             <a href="../kelola_admin.php">Kelola Admin</a>
         </nav>
 
-        <div class="main-content">
+        <div class="sidebar-bottom">
             <a href="../../auth/logout.php">Logout</a>
         </div>
     </aside>
@@ -84,7 +84,7 @@ if (!$query_kategori) {
                     <span>⌄</span>
                 </button>
 
-                <div class="dropdown-menu"></div>
+                <div class="dropdown-menu" id="adminDropdown">
                 <a href="../profil.php">Profil Admin</a>
                 <a href="../../auth/logout.php">Logout</a>
             </div>
