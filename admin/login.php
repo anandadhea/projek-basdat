@@ -1,3 +1,74 @@
+
+<?php
+session_start();
+require_once __DIR__ . "/../config/koneksi.php";
+
+$pesan = "";
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+
+    $username = trim($_POST["username"]);
+    $password = $_POST["password"];
+
+    // Mengambil data akun dan status admin
+    $query = "SELECT u.*, a.status_admin
+              FROM Users u
+              LEFT JOIN Admin a ON u.id_user = a.id_user
+              WHERE u.username = ? OR u.email = ?
+              LIMIT 1";
+
+    $stmt = mysqli_prepare($conn, $query);
+
+    mysqli_stmt_bind_param($stmt, "ss", $username, $username);
+    mysqli_stmt_execute($stmt);
+
+    $hasil = mysqli_stmt_get_result($stmt);
+    $user = mysqli_fetch_assoc($hasil);
+
+    if ($user && password_verify($password, $user["password"])) {
+
+        if ($user["role"] != "Admin") {
+
+            $pesan = "Akun ini bukan akun admin!";
+
+        } elseif ($user["status_admin"] === null) {
+
+            $pesan = "Data profil admin tidak ditemukan.";
+
+        } elseif ($user["status_admin"] == "Menunggu") {
+
+            $pesan = "Pendaftaran akun admin kamu masih menunggu persetujuan.";
+
+        } elseif ($user["status_admin"] == "Ditolak") {
+
+            $pesan = "Maaf, pendaftaran akun admin kamu ditolak.";
+
+        } elseif ($user["status_admin"] == "Disetujui") {
+
+            // Membuat session setelah akun disetujui
+            session_regenerate_id(true);
+
+            $_SESSION["id_user"] = $user["id_user"];
+            $_SESSION["nama"] = $user["nama"];
+            $_SESSION["role"] = $user["role"];
+
+            header("Location: dashboard.php");
+            exit;
+
+        } else {
+
+            $pesan = "Status akun admin tidak valid.";
+
+        }
+
+    } else {
+
+        $pesan = "Username/email atau password salah!";
+
+    }
+}
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,6 +86,12 @@
             <h2>Login Admin</h2>
             <p>Silahkan masuk menggunakan akun admin PharmaTrack</p>
 
+            <?php if ($pesan != ""): ?>
+                <p class="pesan-error">
+                <?= htmlspecialchars($pesan); ?>
+                </p>
+            <?php endif; ?>
+
             <form action="" method="POST">
                 <div class="form-group">
                     <label for="username">Username atau Email</label>
@@ -29,6 +106,11 @@
                 <button type="submit">Masuk</button>
 
             </form>
+
+            <div class="register-link">
+                <p>Belum punya akun admin?</p>
+                <a href="register.php">Daftar sebagai Admin</a>
+            </div>
 
             <a href="../index.php" class="back-link">Kembali ke Beranda</a>
 

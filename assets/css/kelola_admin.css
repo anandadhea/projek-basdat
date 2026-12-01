@@ -1,0 +1,405 @@
+.admin-dashboard .kelola-admin-content {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 32px 45px;
+    box-sizing: border-box;
+    color: #442D2D;
+    font-family: Arial, sans-serif;
+}
+
+.kelola-admin-content .kelola-page-header {
+    margin-bottom: 25px;
+}
+
+.kelola-admin-content .kelola-eyebrow {
+    display: block;
+    color: #A95050;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 9px;
+}
+
+.kelola-admin-content .kelola-page-header h1 {
+    font-size: 26px;
+    margin: 0 0 9px;
+    color: #442D2D;
+}
+
+.kelola-admin-content .kelola-page-header p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #927C74;
+    margin: 0;
+}
+
+.kelola-admin-content .kelola-summary {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 22px 25px;
+    margin-bottom: 25px;
+    background: linear-gradient(115deg, #FFFFFF, #FAF0E8);
+    border: 1px solid #EADBD0;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(68, 45, 45, 0.04);
+}
+
+.kelola-admin-content .summary-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #F1E2D7;
+    color: #873535;
+    border-radius: 13px;
+    font-size: 25px;
+    flex-shrink: 0;
+}
+
+.kelola-admin-content .summary-info {
+    flex: 1;
+}
+
+.kelola-admin-content .summary-info span {
+    display: block;
+    color: #705653;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.kelola-admin-content .summary-info h2 {
+    font-size: 28px;
+    color: #873535;
+    margin: 0 0 4px;
+}
+
+.kelola-admin-content .summary-info small {
+    font-size: 11px;
+    color: #9B8580;
+}
+
+.kelola-admin-content .summary-badge {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 13px;
+    background: #FFF4DE;
+    color: #986A24;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.kelola-admin-content .summary-badge span {
+    width: 7px;
+    height: 7px;
+    background: #D59A35;
+    border-radius: 50%;
+}
+
+.kelola-admin-content .kelola-card {
+    width: 100%;
+    background: #FFFFFF;
+    border: 1px solid #EADBD0;
+    border-radius: 15px;
+    padding: 25px;
+    box-sizing: border-box;
+    box-shadow: 0 5px 20px rgba(68, 45, 45, 0.04);
+}
+
+.kelola-admin-content .kelola-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.kelola-admin-content .kelola-card-header h2 {
+    color: #442D2D;
+    font-size: 17px;
+    margin: 0 0 7px;
+}
+
+.kelola-admin-content .kelola-card-header p {
+    color: #9B8580;
+    font-size: 11px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.kelola-admin-content .total-pendaftar {
+    padding: 8px 13px;
+    background: #F8EEE7;
+    color: #873535;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.kelola-admin-content .kelola-alert {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 15px;
+    margin-bottom: 18px;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.kelola-admin-content .kelola-alert.success {
+    background: #EDF6EE;
+    color: #3F7547;
+    border: 1px solid #D4E8D6;
+}
+
+.kelola-admin-content .kelola-alert.error {
+    background: #FCEEEE;
+    color: #9A4242;
+    border: 1px solid #F0D2D2;
+}
+
+.kelola-admin-content .kelola-alert span {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.kelola-admin-content .kelola-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #EEE4DC;
+    border-radius: 10px;
+}
+
+.kelola-admin-content .kelola-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.kelola-admin-content .kelola-table thead {
+    background: #F8EEE7;
+}
+
+.kelola-admin-content .kelola-table th {
+    padding: 15px 13px;
+    color: #80534D;
+    font-size: 9px;
+    letter-spacing: 0.7px;
+    font-weight: 700;
+    white-space: nowrap;
+    border-bottom: 1px solid #EADBD0;
+}
+
+.kelola-admin-content .kelola-table td {
+    padding: 15px 13px;
+    font-size: 11px;
+    color: #705D58;
+    border-bottom: 1px solid #F2EBE6;
+    white-space: nowrap;
+}
+
+.kelola-admin-content .kelola-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.kelola-admin-content .kelola-table tbody tr:hover {
+    background: #FFFCFA;
+}
+
+.kelola-admin-content .admin-identity {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.kelola-admin-content .admin-avatar {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #F1E2D7;
+    color: #873535;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.kelola-admin-content .admin-identity strong {
+    display: block;
+    color: #442D2D;
+    font-size: 11px;
+    margin-bottom: 4px;
+}
+
+.kelola-admin-content .admin-identity small {
+    color: #A18C84;
+    font-size: 10px;
+}
+
+.kelola-admin-content .username-text {
+    color: #873535;
+    font-weight: 600;
+}
+
+/* ACTION */
+
+.kelola-admin-content .admin-action form {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.kelola-admin-content .admin-action button {
+    width: 31px;
+    height: 30px;
+    border: none;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.kelola-admin-content .btn-setujui {
+    background: #EDF5EC;
+    color: #47734A;
+}
+
+.kelola-admin-content .btn-setujui:hover {
+    background: #D9EBD7;
+    transform: translateY(-1px);
+}
+
+.kelola-admin-content .btn-tolak {
+    background: #FBEDED;
+    color: #A34B4B;
+}
+
+.kelola-admin-content .btn-tolak:hover {
+    background: #F3D9D9;
+    transform: translateY(-1px);
+}
+
+.kelola-admin-content .empty-state {
+    text-align: center;
+    padding: 45px 15px;
+    white-space: normal;
+}
+
+.kelola-admin-content .empty-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 14px;
+    background: #F8EEE7;
+    color: #873535;
+    border-radius: 50%;
+    font-size: 24px;
+}
+
+.kelola-admin-content .empty-state h3 {
+    color: #442D2D;
+    font-size: 15px;
+    margin: 0 0 7px;
+}
+
+.kelola-admin-content .empty-state p {
+    color: #9B8580;
+    font-size: 11px;
+    margin: 0;
+}
+
+.kelola-admin-content .kelola-card-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 17px;
+    color: #A18C84;
+    font-size: 10px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .admin-dashboard .kelola-admin-content {
+        padding: 24px 18px 35px;
+    }
+
+    .kelola-admin-content .kelola-page-header h1 {
+        font-size: 22px;
+    }
+
+    .kelola-admin-content .kelola-card {
+        padding: 18px;
+    }
+
+    .kelola-admin-content .kelola-summary {
+        padding: 17px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .kelola-admin-content .summary-badge {
+        display: none;
+    }
+
+    .kelola-admin-content .kelola-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .kelola-admin-content .kelola-card-footer {
+        flex-direction: column;
+    }
+}
+
+.btn-kembali {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background-color: #FFFFFF;
+    color: #642B2B;
+    border: 1px solid #E8C9BA;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.btn-kembali:hover {
+    background-color: #F8EEE7;
+}
+
+.btn-pendaftaran {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 11px 18px;
+    background-color: #873535;
+    color: #FFFFFF;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.btn-pendaftaran:hover {
+    background-color: #642B2B;
+}
