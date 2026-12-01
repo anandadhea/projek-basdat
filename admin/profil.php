@@ -38,9 +38,9 @@ function tampil(?string $data): string {
     <title>Profil Admin</title>
     <link rel="stylesheet" href="../assets/css/profil_admin.css">
 </head>
-<body>
+<body class="admin-profil">
 
-    <header>
+    <header class="profil-header">
         <h1>Profil Admin</h1>
         <p>Informasi akun dan data diri Admin PharmaTrack</p>
     </header>
@@ -73,7 +73,7 @@ function tampil(?string $data): string {
             </div>
         </section>
 
-        <section class="profil-class">
+        <section class="profil-section">
             <h2>Informasi Pribadi</h2>
 
             <div class="profil-item">
