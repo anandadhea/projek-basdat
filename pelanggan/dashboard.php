@@ -16,7 +16,7 @@
 
         <nav>
             <a href="dashboard.php">Beranda</a>
-            <a href="obat/index.php">Katalog Obat</a>
+            <a href="obat/data_obat.php">Katalog Obat</a>
             <a href="keranjang.php">Keranjang</a>
             <a href="pemesanan.php">Pesanan Saya</a>
         </nav>
