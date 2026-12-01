@@ -2,14 +2,40 @@
 session_start();
 require_once __DIR__ . "/../config/koneksi.php";
 
-if(!isset($_SESSION["id_user"])) {
-    header("Location: ../auth/login.php");
-    exit;
-}
+$pesan = "";
 
-if($_SESSION["role"] != "Admin") {
-    header("Location: ../auth/login/php");
-    exit;
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+
+    $username = trim($_POST["username"]);
+    $password = $_POST["password"];
+
+    $query = "SELECT * FROM Users WHERE username = ? OR email = ?";
+    $stmt = mysqli_prepare($conn, $query);
+
+    mysqli_stmt_bind_param($stmt, "ss", $username, $username);
+    mysqli_stmt_execute($stmt);
+
+    $hasil = mysqli_stmt_get_result($stmt);
+    $user = mysqli_fetch_assoc($hasil);
+
+    if ($user && password_verify($password, $user["password"])) {
+
+        if ($user["role"] == "Admin") {
+
+            $_SESSION["id_user"] = $user["id_user"];
+            $_SESSION["nama"] = $user["nama"];
+            $_SESSION["role"] = $user["role"];
+
+            header("Location: dashboard.php");
+            exit;
+
+        } else {
+            $pesan = "Akun ini bukan akun admin!";
+        }
+
+    } else {
+        $pesan = "Username/email atau password salah!";
+    }
 }
 ?>
 
