@@ -74,7 +74,7 @@ $total_menunggu = $data_menunggu["total"];
                     <span>💊</span> Data Obat
                 </a>
 
-                <a href="kategori/index.php">
+                <a href="kategori/data_kategori.php">
                     <span>▤</span> Kategori Obat
                 </a>
 
