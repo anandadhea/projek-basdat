@@ -21,36 +21,43 @@ body.admin-dashboard {
 }
 
 .sidebar {
-    width: 250px;
-    min-width: 250px;
+    width: 255px;
+    min-width: 255px;
     min-height: 100vh;
-    background-color: #642B2B;
-    color: #FFFFFF;
-    padding: 25px 18px;
+    background-color: #873535;
+    color: white;
+    padding: 25px 16px;
     display: flex;
     flex-direction: column;
+    flex-shrink: 0;
 }
 
 .sidebar-logo {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 0 10px;
-    margin-bottom: 40px;
-    font-size: 20px;
-    font-weight: bold;
+    gap: 10px;
+    margin-bottom: 45px;
+    padding: 0 8px;
 }
 
 .sidebar-logo img {
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
     object-fit: contain;
+    background-color: white;
+    border-radius: 10px;
+}
+
+.sidebar-logo span {
+    font-size: 19px;
+    font-weight: bold;
 }
 
 .menu-title {
-    font-size: 11px;
     color: #E8C9BA;
+    font-size: 11px;
     font-weight: bold;
+    text-transform: uppercase;
     letter-spacing: 1px;
     margin: 0 10px 15px;
 }
@@ -61,40 +68,30 @@ body.admin-dashboard {
     gap: 7px;
 }
 
-.sidebar-menu a {
-    display: block;
-    padding: 12px 14px;
-    color: #F8EEE7;
+.sidebar-menu a,
+.sidebar-bottom a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    text-decoration: none;
+    color: #F9EDE5;
     font-size: 13px;
-    border-radius: 7px;
-    transition: 0.2s;
+    border-radius: 8px;
+    transition: 0.3s;
 }
 
 .sidebar-menu a:hover,
-.sidebar-menu a.active {
-    background-color: #873535;
-    color: #FFFFFF;
+.sidebar-menu a.active,
+.sidebar-bottom a:hover {
+    background-color: #A95050;
+    color: white;
 }
 
 .sidebar-bottom {
     margin-top: auto;
     padding-top: 25px;
 }
-
-.sidebar-bottom a {
-    display: block;
-    padding: 12px 14px;
-    color: #FFFFFF;
-    background-color: #873535;
-    border-radius: 7px;
-    font-size: 13px;
-    transition: 0.2s;
-}
-
-.sidebar-bottom a:hover {
-    background-color: #A95050;
-}
-
 .main-content {
     flex: 1;
     min-width: 0;
@@ -157,7 +154,6 @@ body.admin-dashboard {
     background-color: #F8EEE7;
     color: #873535;
 }
-
 
 .page-content {
     width: 100%;
@@ -289,7 +285,6 @@ body.admin-dashboard {
     font-size: 14px;
 }
 
-
 @media (max-width: 768px) {
     .sidebar {
         width: 210px;
@@ -337,4 +332,5 @@ body.admin-dashboard {
         width: 100%;
     }
 }
+
 
