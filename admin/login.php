@@ -71,6 +71,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             </form>
 
+            <div class="register-link">
+                <p>Belum punya akun admin?</p>
+                <a href="register.php">Daftar sebagai Admin</a>
+            </div>
+
             <a href="../index.php" class="back-link">Kembali ke Beranda</a>
 
         </div>
