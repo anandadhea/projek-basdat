@@ -78,15 +78,15 @@ $total_menunggu = $data_menunggu["total"];
                     <span>▤</span> Kategori Obat
                 </a>
 
-                <a href="supplier/index.php">
+                <a href="supplier/data_supplier.php">
                     <span>♧</span> Data Supplier
                 </a>
 
-                <a href="pembelian/index.php">
+                <a href="pembelian/data_pembelian.php">
                     <span>🛒</span> Pembelian Stok Obat
                 </a>
 
-                <a href="batch/index.php">
+                <a href="batch/data_batch.php">
                     <span>▣</span> Batch Obat
                 </a>
 
@@ -94,11 +94,11 @@ $total_menunggu = $data_menunggu["total"];
                     <span>▤</span> Data Pemesanan
                 </a>
 
-                <a href="pengeluaran/index.php">
+                <a href="pengeluaran/data_pengeluaran.php">
                     <span>↗</span> Pengeluaran Stok
                 </a>
 
-                <a href="pelanggan/index.php">
+                <a href="pelanggan/data_pelanggan.php">
                     <span>♙</span> Data Pelanggan
                 </a>
 
