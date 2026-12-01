@@ -48,7 +48,9 @@ if (!$query_kategori) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kategori Obat</title>
     <link rel="stylesheet" href="../../assets/css/kategori.css">
+    <script src="../../assets/js/kategori.js"></script>
 </head>
+
 <body class="admin-dashboard">
 
     <div class="dashboard-container">
@@ -171,11 +173,11 @@ if (!$query_kategori) {
                                                 Edit
                                             </a>
 
-                                            <form action="hapus_kategori.php" method="POST" style="display: inline;">
+                                            <form action="hapus_kategori.php" method="POST" class="form-hapus">
                                                 <input type="hidden" name="id_kategori" value="<?= htmlspecialchars($data["id_kategori"]); ?>">
 
-                                                <button type="submit" class="btn-delete"
-                                                    onclick="return confirm('Apakah anda yakin ini menghapus kategori ini?')">
+                                                <button type="button" class="btn-delete"
+                                                    onclick="tampilkanKonfirmasi(this)">
                                                     Hapus
                                                 </button>
                                             </form>
@@ -194,13 +196,39 @@ if (!$query_kategori) {
                             <?php endif; ?>
                         </tbody>
                     </table>
-                </div>
-
-            </section>
+                </section>
 
         </main>
 
     </div>
+
+    <div class="modal-overlay" id="modalHapus">
+        <div class="modal-box">
+            <div class="modal-icon">!</div>
+
+            <h3>Hapus Kategori?</h3>
+
+            <p>Apakah Anda yakin ingin menghapus kategori ini?</p>
+
+            <p class="modal-warning">
+                Data kategori yang dihapus tidak dapat dikembalikan.
+            </p>
+
+            <div class="modal-actions">
+                <button type="button" class="btn-batal"
+                    onclick="tutupKonfirmasi()">
+                    Batal
+                </button>
+
+                <button type="button" class="btn-konfirmasi"
+                    onclick="konfirmasiHapus()">
+                    Ya, Hapus
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../assets/js/kategori.js"></script>
 
 </body>
 </html>
