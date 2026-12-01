@@ -76,14 +76,14 @@ $total_menipis = mysqli_fetch_assoc($query_menipis)["total"];
 
         <nav class="sidebar-menu">
             <a href="../dashboard.php"><span>▦</span> Dashboard</a>
-            <a href="index.php" class="active"><span>💊</span> Data Obat</a>
-            <a href="../kategori/index.php"><span>▤</span> Kategori Obat</a>
-            <a href="../supplier/index.php"><span>♧</span> Data Supplier</a>
-            <a href="../pembelian/index.php"><span>🛒</span> Pembelian Stok Obat</a>
-            <a href="../batch/index.php"><span>▣</span> Batch Obat</a>
-            <a href="../pemesanan/index.php"><span>▤</span> Data Pemesanan</a>
-            <a href="../pengeluaran/index.php"><span>↗</span> Pengeluaran Stok</a>
-            <a href="../pelanggan/index.php"><span>♙</span> Data Pelanggan</a>
+            <a href="data_obat.php" class="active"><span>💊</span> Data Obat</a>
+            <a href="../kategori/data_kategori.php"><span>▤</span> Kategori Obat</a>
+            <a href="../supplier/data_supplier.php"><span>♧</span> Data Supplier</a>
+            <a href="../pembelian/data_pembelian.php"><span>🛒</span> Pembelian Stok Obat</a>
+            <a href="../batch/data_batch.php"><span>▣</span> Batch Obat</a>
+            <a href="../pemesanan/data_pemesanan.php"><span>▤</span> Data Pemesanan</a>
+            <a href="../pengeluaran/data_pengeluaran.php"><span>↗</span> Pengeluaran Stok</a>
+            <a href="../pelanggan/data_pelanggan.php"><span>♙</span> Data Pelanggan</a>
         </nav>
 
         <div class="sidebar-bottom">
