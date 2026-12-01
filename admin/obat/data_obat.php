@@ -1,4 +1,41 @@
 
+<?php
+session_start();
+require_once __DIR__ . "/../../config/koneksi.php";
+
+if (!isset($_SESSION["id_user"]) || $_SESSION["role"] != "Admin") {
+    header("Location: ../login.php");
+    exit;
+}
+
+$query = "SELECT * FROM Obat ORDER BY nama_obat ASC";
+$result = mysqli_query($conn, $query);
+
+if (!$result) {
+    die("Gagal mengambil data obat: " . mysqli_error($conn));
+}
+$query_total = mysqli_query($conn, "SELECT COUNT(*) AS total FROM Obat");
+$total_obat = mysqli_fetch_assoc($query_total)["total"];
+
+$query_stok = mysqli_query($conn, "
+    SELECT COALESCE(SUM(jumlah_stok), 0) AS total_stok
+    FROM Batch_Obat
+");
+$total_stok = mysqli_fetch_assoc($query_stok)["total_stok"];
+
+$query_menipis = mysqli_query($conn, "
+    SELECT COUNT(*) AS total
+    FROM Obat o
+    LEFT JOIN (
+        SELECT id_obat, SUM(jumlah_stok) AS stok
+        FROM Batch_Obat
+        GROUP BY id_obat
+    ) b ON o.id_obat = b.id_obat
+    WHERE COALESCE(b.stok, 0) <= o.stok_minimum
+");
+$total_menipis = mysqli_fetch_assoc($query_menipis)["total"];
+?>
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -82,7 +119,7 @@
                     <div class="card-icon icon-obat">💊</div>
                     <div class="card-info">
                         <h3>Total Jenis Obat</h3>
-                        <p>-</p>
+                        <p><?= $total_obat; ?></p>
                     </div>
                 </div>
 
@@ -90,7 +127,7 @@
                     <div class="card-icon icon-pesanan">📦</div>
                     <div class="card-info">
                         <h3>Total Stok Obat</h3>
-                        <p>-</p>
+                        <p><?= $total_stok; ?></p>
                     </div>
                 </div>
 
@@ -98,7 +135,7 @@
                     <div class="card-icon icon-expired">⚠️</div>
                     <div class="card-info">
                         <h3>Stok Menipis</h3>
-                        <p>-</p>
+                        <p><?= $total_menipis; ?></p>
                     </div>
                 </div>
 
@@ -114,9 +151,9 @@
                         <p>Informasi obat yang tersedia di apotek.</p>
                     </div>
 
-                    <button class="btn-add" type="button">
+                    <a href="tambah_obat.php" class="btn-add">
                         + Tambah Obat
-                    </button>
+                    </a>
                 </div>
 
                 <div class="table-tools">
@@ -149,52 +186,72 @@
                         </thead>
 
                         <tbody>
+
+                            <?php if (mysqli_num_rows($result) > 0) : ?>
+
+                        <?php $no = 1; ?>
+
+                        <?php while ($obat = mysqli_fetch_assoc($result)) : ?>
+
                             <tr>
-                                <td>1</td>
-                                <td>Paracetamol</td>
-                                <td>Kimia Farma</td>
-                                <td>Tablet</td>
-                                <td>Rp5.000</td>
-                                <td>10</td>
+                                <td><?= $no++; ?></td>
+
                                 <td>
-                                    <button class="btn-edit" type="button">Edit</button>
-                                    <button class="btn-delete" type="button">Hapus</button>
+                                    <?php if (!empty($obat["foto_obat"])) : ?>
+                                        <img
+                                            src="../../assets/uploads/obat/<?= htmlspecialchars($obat["foto_obat"]); ?>"
+                                            alt="Foto obat"
+                                            width="55"
+                                            height="55"
+                                            style="object-fit: cover; border-radius: 8px;"
+                                        >
+                                    <?php else : ?>
+                                        -
+                                    <?php endif; ?>
+                                </td>
+
+                                <td><?= htmlspecialchars($obat["nama_obat"]); ?></td>
+                                <td><?= htmlspecialchars($obat["merek_obat"]); ?></td>
+                                <td><?= htmlspecialchars($obat["jenis_obat"]); ?></td>
+
+                                <td>
+                                    Rp<?= number_format($obat["harga_jual"], 0, ",", "."); ?>
+                                </td>
+
+                                <td><?= $obat["stok_minimum"]; ?></td>
+
+                                <td>
+                                    <a href="edit_obat.php?id=<?= urlencode($obat["id_obat"]); ?>" class="btn-edit">Edit</a>
+
+                                    <a href="hapus_obat.php?id=<?= urlencode($obat["id_obat"]); ?>"
+                                       class="btn-delete"
+                                       onclick="return confirm('Yakin ingin menghapus obat ini?')">
+                                        Hapus
+                                    </a>
                                 </td>
                             </tr>
 
-                            <tr>
-                                <td>2</td>
-                                <td>Amoxicillin</td>
-                                <td>Novapharin</td>
-                                <td>Kapsul</td>
-                                <td>Rp12.000</td>
-                                <td>15</td>
-                                <td>
-                                    <button class="btn-edit" type="button">Edit</button>
-                                    <button class="btn-delete" type="button">Hapus</button>
-                                </td>
-                            </tr>
+                        <?php endwhile; ?>
 
-                            <tr>
-                                <td>3</td>
-                                <td>Vitamin C</td>
-                                <td>IPI</td>
-                                <td>Tablet</td>
-                                <td>Rp8.000</td>
-                                <td>20</td>
-                                <td>
-                                    <button class="btn-edit" type="button">Edit</button>
-                                    <button class="btn-delete" type="button">Hapus</button>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
+                    <?php else : ?>
 
-            </section>
+                        <tr>
+                            <td colspan="8" style="text-align: center;">
+                                Belum ada data obat.
+                            </td>
+                        </tr>
 
-        </main>
-    </div>
+                    <?php endif; ?>
+
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
 
 </body>
 </html>
