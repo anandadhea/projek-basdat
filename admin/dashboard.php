@@ -49,6 +49,7 @@ $total_menunggu = $data_menunggu["total"];
     <title>Dashboard Admin - PharmaTrack</title>
 
     <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/kelola_admin.css">
 </head>
 <body class="admin-dashboard">
 
@@ -69,7 +70,7 @@ $total_menunggu = $data_menunggu["total"];
                     <span>▦</span> Dashboard
                 </a>
 
-                <a href="obat/index.php">
+                <a href="obat/data_obat.php">
                     <span>💊</span> Data Obat
                 </a>
 
@@ -204,8 +205,8 @@ $total_menunggu = $data_menunggu["total"];
                     <h3>Pendaftaran Admin Menunggu</h3>
                     <p><?= $total_menunggu; ?></p>
 
-                    <a href="kelola_admin.php">
-                        Lihat Pendaftaran
+                    <a href="kelola_admin.php" class="btn-pendaftaran">
+                        Lihat Pendaftaran →
                      </a>
                 </div>
             </div>

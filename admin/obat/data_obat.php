@@ -1,4 +1,3 @@
-
 <?php
 session_start();
 require_once __DIR__ . "/../../config/koneksi.php";
@@ -18,7 +17,7 @@ $query_total = mysqli_query($conn, "SELECT COUNT(*) AS total FROM Obat");
 $total_obat = mysqli_fetch_assoc($query_total)["total"];
 
 $query_stok = mysqli_query($conn, "
-    SELECT COALESCE(SUM(jumlah_stok), 0) AS total_stok
+    SELECT COALESCE(SUM(stok_minimum), 0)
     FROM Batch_Obat
 ");
 $total_stok = mysqli_fetch_assoc($query_stok)["total_stok"];
