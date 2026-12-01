@@ -40,14 +40,20 @@ function tampil(?string $data): string {
 </head>
 <body class="admin-profil">
 
-    <header class="profil-header">
-        <h1>Profil Admin</h1>
-        <p>Informasi akun dan data diri Admin PharmaTrack</p>
-    </header>
-
     <main>
 
         <?php if ($admin): ?>
+
+        <div class="profil-identitas">
+
+        <div class="foto-profil">
+            <i class="fa-regular fa-user"></i>
+        </div>
+
+        <h2><?= tampil($admin["nama"]); ?></h2>
+        <p>Administrator PharmaTrack</p>
+
+    </div>
 
         <section class="profil-section">
             <h2>Informasi Akun</h2>
