@@ -1,0 +1,189 @@
+
+/* =================================
+   PHARMATRACK - DATA PEMESANAN
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #FAF5EE;
+    color: #49302D;
+}
+
+/* CONTAINER */
+.pemesanan-container {
+    width: 100%;
+    min-height: 100vh;
+    padding: 35px 40px;
+}
+
+/* HEADER */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #EADFD5;
+    margin-bottom: 35px;
+}
+
+.breadcrumb {
+    color: #9B8980;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.page-header h1 {
+    font-size: 32px;
+    color: #713531;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    font-size: 15px;
+    color: #95847B;
+}
+
+.header-label {
+    background-color: #F1E2D7;
+    color: #995B55;
+    padding: 13px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+/* CONTENT */
+.pemesanan-content {
+    background-color: #FFFFFF;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(80, 40, 30, 0.05);
+}
+
+/* CONTENT HEADER */
+.content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.content-header h2 {
+    color: #713531;
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.content-header p {
+    color: #9B8980;
+    font-size: 14px;
+}
+
+/* TABLE CONTAINER */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #F0E7DE;
+    border-radius: 10px;
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+thead {
+    background-color: #F8F0E9;
+}
+
+th {
+    color: #713531;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 17px 15px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+td {
+    padding: 17px 15px;
+    font-size: 13px;
+    color: #65534D;
+    border-top: 1px solid #F1EAE4;
+    white-space: nowrap;
+}
+
+tbody tr:hover {
+    background-color: #FFFAF6;
+}
+
+/* STATUS */
+.status {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status-menunggu {
+    background-color: #FFF0D5;
+    color: #A87524;
+}
+
+.status-diproses {
+    background-color: #E5EEFF;
+    color: #426AA5;
+}
+
+.status-selesai {
+    background-color: #E1F3E6;
+    color: #39804D;
+}
+
+.status-dibatalkan {
+    background-color: #FCE5E3;
+    color: #B34C45;
+}
+
+.status-lain {
+    background-color: #F0EAE5;
+    color: #76645C;
+}
+
+/* EMPTY DATA */
+.empty-data {
+    text-align: center;
+    padding: 35px;
+    color: #A09289;
+    font-size: 14px;
+}
+
+/* RESPONSIVE */
+@media screen and (max-width: 768px) {
+
+    .pemesanan-container {
+        padding: 20px 15px;
+    }
+
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .page-header h1 {
+        font-size: 26px;
+    }
+
+    .pemesanan-content {
+        padding: 20px 15px;
+    }
+}
