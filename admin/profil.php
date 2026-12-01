@@ -36,6 +36,7 @@ function tampil(?string $data): string {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Profil Admin</title>
+    <link rel="stylesheet" href="../assets/css/profil_admin.css">
 </head>
 <body>
 
