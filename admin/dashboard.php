@@ -1,3 +1,16 @@
+<?php
+session_start();
+require_once __DIR__ . "/../config/koneksi.php";
+
+if (!isset($_SESSION["id_user"])) {
+    header("Location: login.php");
+}
+
+if ($_SESSION["role"] != "Admin") {
+    header("Location: login.php");
+    exit;
+}
+?>
 
 <!DOCTYPE html>
 <html lang="id">
