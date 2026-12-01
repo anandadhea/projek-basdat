@@ -174,7 +174,8 @@ if (!$query_kategori) {
                                             <form action="hapus_kategori.php" method="POST" style="display: inline;">
                                                 <input type="hidden" name="id_kategori" value="<?= htmlspecialchars($data["id_kategori"]); ?>">
 
-                                                <button type="submit" class="btn-delete">
+                                                <button type="submit" class="btn-delete"
+                                                    onclick="return confirm('Apakah anda yakin ini menghapus kategori ini?')">
                                                     Hapus
                                                 </button>
                                             </form>
