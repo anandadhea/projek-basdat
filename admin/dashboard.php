@@ -90,7 +90,7 @@ $total_menunggu = $data_menunggu["total"];
                     <span>▣</span> Batch Obat
                 </a>
 
-                <a href="pemesanan/index.php">
+                <a href="pemesanan/data_pemesanan.php">
                     <span>▤</span> Data Pemesanan
                 </a>
 
