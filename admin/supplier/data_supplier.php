@@ -24,23 +24,26 @@ $query_supplier = mysqli_query($conn, "SELECT * FROM Supplier ORDER BY nama_supp
 
 <body class="admin-dashboard">
 
+    <div class="dashboard-container">
+
     <aside class="sidebar">
         <div class="sidebar-logo">
             <img src="../../assets/images/logo.png" alt="Logo PharmaTrack">
+            <span>PharmaTrack</span>
         </div>
 
         <p class="menu-title">MENU UTAMA</p>
 
         <nav>
-            <a href="dashboard.php" class="active">
+            <a href="../dashboard.php" class="active">
                     <span>▦</span> Dashboard
                 </a>
 
-                <a href="obat/data_obat.php">
+                <a href="../obat/data_obat.php">
                     <span>💊</span> Data Obat
                 </a>
 
-                <a href="kategori/data_kategori.php">
+                <a href="../kategori/data_kategori.php">
                     <span>▤</span> Kategori Obat
                 </a>
 
@@ -48,27 +51,27 @@ $query_supplier = mysqli_query($conn, "SELECT * FROM Supplier ORDER BY nama_supp
                     <span>♧</span> Data Supplier
                 </a>
 
-                <a href="pembelian/data_pembelian.php">
+                <a href="../pembelian/data_pembelian.php">
                     <span>🛒</span> Pembelian Stok Obat
                 </a>
 
-                <a href="batch/data_batch.php">
+                <a href="../batch/data_batch.php">
                     <span>▣</span> Batch Obat
                 </a>
 
-                <a href="pemesanan/data_pemesanan.php">
+                <a href="../pemesanan/data_pemesanan.php">
                     <span>▤</span> Data Pemesanan
                 </a>
 
-                <a href="pengeluaran/data_pengeluaran.php">
+                <a href="../pengeluaran/data_pengeluaran.php">
                     <span>↗</span> Pengeluaran Stok
                 </a>
 
-                <a href="pelanggan/data_pelanggan.php">
+                <a href="../../pelanggan/data_pelanggan.php">
                     <span>♙</span> Data Pelanggan
                 </a>
 
-                <a href="kelola_admin.php">
+                <a href="../kelola_admin.php">
                     <span>♙</span> Kelola Admin
                 </a>
         </nav>
@@ -169,6 +172,7 @@ $query_supplier = mysqli_query($conn, "SELECT * FROM Supplier ORDER BY nama_supp
         </section>
 
     </main>
+    </div>
 
     <script>
         const searchSupplier = document.getElementById("searchSupplier");
