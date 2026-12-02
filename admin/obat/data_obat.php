@@ -84,6 +84,7 @@ $total_menipis = mysqli_fetch_assoc($query_menipis)["total"];
             <a href="../pemesanan/data_pemesanan.php"><span>▤</span> Data Pemesanan</a>
             <a href="../pengeluaran/data_pengeluaran.php"><span>↗</span> Pengeluaran Stok</a>
             <a href="../pelanggan/data_pelanggan.php"><span>♙</span> Data Pelanggan</a>
+            <a href="kelola_admin.php"><span>♙</span> Kelola Admin</a>
         </nav>
 
         <div class="sidebar-bottom">
