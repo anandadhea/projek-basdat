@@ -49,6 +49,7 @@ if (!$result) {
         <aside class="sidebar">
             <div class="sidebar-logo">
                 <img src="../../assets/images/logo.png" alt="Logo PharmaTrack">
+                <span>PharmaTrack</span>
             </div>
 
             <p class="menu-title">MENU UTAMA</p>

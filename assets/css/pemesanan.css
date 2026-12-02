@@ -44,12 +44,25 @@ body {
     border-radius: 10px;
 }
 
+.sidebar-logo span {
+    color: #FFFFFF;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 0.3px;
+}
+
 .menu-title {
     color: #E8C9BA;
     font-size: 12px;
     margin: 20px 0 10px;
 }
 
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar nav a,
 .sidebar-menu a,
 .sidebar-bottom a {
     display: flex;
@@ -61,8 +74,11 @@ body {
     text-decoration: none;
     border-radius: 8px;
     margin-bottom: 5px;
+    transition: background-color 0.2s ease;
 }
 
+.sidebar nav a:hover,
+.sidebar nav a.active,
 .sidebar-menu a:hover,
 .sidebar-menu a.active,
 .sidebar-bottom a:hover,
@@ -70,6 +86,7 @@ body {
     background-color: #A95050;
     color: #FFFFFF;
 }
+
 
 /* MAIN CONTENT */
 .main-content {
