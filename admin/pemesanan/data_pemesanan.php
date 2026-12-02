@@ -46,20 +46,28 @@ if (!$result) {
 
     <div class="pemesanan-container">
 
-        <!-- HEADER -->
-        <div class="page-header">
-            <div>
-                <p class="breadcrumb">Halaman / Data Pemesanan</p>
-                <h1>Data Pemesanan</h1>
-                <p class="subtitle">
-                    Kelola dan pantau seluruh data pemesanan obat.
-                </p>
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <img src="../../assets/images/logo.png" alt="Logo PharmaTrack">
             </div>
 
-            <div class="header-label">
-                Sistem Informasi Manajemen Apotek
-            </div>
-        </div>
+            <p class="menu-title">MENU UTAMA</p>
+
+            <nav>
+                <a href="../dashboard.php"><span>▦</span> Dashboard</a>
+                <a href="data_obat.php" class="active"><span>💊</span> Data Obat</a>
+                <a href="../kategori/data_kategori.php"><span>▤</span> Kategori Obat</a>
+                <a href="../supplier/data_supplier.php"><span>♧</span> Data Supplier</a>
+                <a href="../pembelian/data_pembelian.php"><span>🛒</span> Pembelian Stok Obat</a>
+                <a href="../batch/data_batch.php"><span>▣</span> Batch Obat</a>
+                <a href="data_pemesanan.php" class="active"><span>▤</span> Data Pemesanan</a>
+                <a href="../pengeluaran/data_pengeluaran.php"><span>↗</span> Pengeluaran Stok</a>
+                <a href="../../pelanggan/data_pelanggan.php"><span>♙</span> Data Pelanggan</a>
+                <a href="../kelola_admin.php"><span>♙</span> Kelola Admin</a>
+            </nav>
+
+        </aside>
+
 
         <!-- CONTENT -->
         <div class="pemesanan-content">
