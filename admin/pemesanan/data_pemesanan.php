@@ -44,7 +44,7 @@ if (!$result) {
 </head>
 <body>
 
-    <div class="pemesanan-container">
+    <div class="dashboard-container">
 
         <aside class="sidebar">
             <div class="sidebar-logo">
@@ -55,7 +55,7 @@ if (!$result) {
 
             <nav>
                 <a href="../dashboard.php"><span>▦</span> Dashboard</a>
-                <a href="data_obat.php" class="active"><span>💊</span> Data Obat</a>
+                <a href="../obat/data_obat.php"><span>💊</span> Data Obat</a>
                 <a href="../kategori/data_kategori.php"><span>▤</span> Kategori Obat</a>
                 <a href="../supplier/data_supplier.php"><span>♧</span> Data Supplier</a>
                 <a href="../pembelian/data_pembelian.php"><span>🛒</span> Pembelian Stok Obat</a>
@@ -68,105 +68,123 @@ if (!$result) {
 
         </aside>
 
+        <main class="main-content">
 
-        <!-- CONTENT -->
-        <div class="pemesanan-content">
+            <div class="pemesanan-container">
 
-            <div class="content-header">
-                <div>
-                    <h2>Daftar Pemesanan</h2>
-                    <p>Berikut merupakan daftar pemesanan pelanggan PharmaTrack.</p>
+                <div class="page-header">
+                    <div>
+                        <p class="breadcrumb">Dashboard / Pemesanan</p>
+                        <h1>Data Pemesanan</h1>
+                        <p class="subtitle">Kelola dan pantau seluruh pemesanan pelanggan PharmaTrack.</p>
+                    </div>
+
+                    <div class="header-label">
+                        Manajemen Pemesanan
+                    </div>
                 </div>
-            </div>
 
-            <!-- TABLE -->
-            <div class="table-container">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>No</th>
-                            <th>ID Pemesanan</th>
-                            <th>Nama Pelanggan</th>
-                            <th>Admin</th>
-                            <th>Tanggal Pemesanan</th>
-                            <th>Total Pemesanan</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
+                <div class="pemesanan-content">
 
-                    <tbody>
+                    <div class="content-header">
+                        <div>
+                            <h2>Daftar Pemesanan</h2>
+                            <p>Berikut merupakan daftar pemesanan pelanggan PharmaTrack.</p>
+                        </div>
+                    </div>
 
-                        <?php if (mysqli_num_rows($result) > 0): ?>
-
-                            <?php $no = 1; ?>
-
-                            <?php while ($data = mysqli_fetch_assoc($result)): ?>
-
-                                <?php
-                                $status = strtolower($data["status_pemesanan"]);
-
-                                $status_class = "status-lain";
-
-                                if ($status == "menunggu") {
-                                    $status_class = "status-menunggu";
-                                } elseif ($status == "diproses") {
-                                    $status_class = "status-diproses";
-                                } elseif ($status == "selesai") {
-                                    $status_class = "status-selesai";
-                                } elseif ($status == "dibatalkan") {
-                                    $status_class = "status-dibatalkan";
-                                }
-                                ?>
-
+                    <div class="table-container">
+                        <table>
+                            <thead>
                                 <tr>
-                                    <td><?= $no++; ?></td>
-
-                                    <td>
-                                        <?= htmlspecialchars($data["id_pemesanan"]); ?>
-                                    </td>
-
-                                    <td>
-                                        <?= htmlspecialchars($data["nama_pelanggan"] ?? "-"); ?>
-                                    </td>
-
-                                    <td>
-                                        <?= htmlspecialchars($data["nama_admin"] ?? "-"); ?>
-                                    </td>
-
-                                    <td>
-                                        <?= htmlspecialchars($data["tanggal_pemesanan"]); ?>
-                                    </td>
-
-                                    <td>
-                                        Rp <?= number_format($data["total_pemesanan"], 0, ',', '.'); ?>
-                                    </td>
-
-                                    <td>
-                                        <span class="status <?= $status_class; ?>">
-                                            <?= htmlspecialchars($data["status_pemesanan"]); ?>
-                                        </span>
-                                    </td>
+                                    <th>No</th>
+                                    <th>ID Pemesanan</th>
+                                    <th>Nama Pelanggan</th>
+                                    <th>Admin</th>
+                                    <th>Tanggal Pemesanan</th>
+                                    <th>Total Pemesanan</th>
+                                    <th>Status</th>
                                 </tr>
+                            </thead>
 
-                            <?php endwhile; ?>
+                            <tbody>
 
-                        <?php else: ?>
+                                <?php if (mysqli_num_rows($result) > 0): ?>
 
-                            <tr>
-                                <td colspan="7" class="empty-data">
-                                    Belum ada data pemesanan.
-                                </td>
-                            </tr>
+                                    <?php $no = 1; ?>
 
-                        <?php endif; ?>
+                                    <?php while ($data = mysqli_fetch_assoc($result)): ?>
 
-                    </tbody>
-                </table>
+                                        <?php
+                                        $status = strtolower($data["status_pemesanan"]);
+
+                                        $status_class = "status-lain";
+
+                                        if ($status == "menunggu") {
+                                            $status_class = "status-menunggu";
+                                        } elseif ($status == "diproses") {
+                                            $status_class = "status-diproses";
+                                        } elseif ($status == "selesai") {
+                                            $status_class = "status-selesai";
+                                        } elseif ($status == "dibatalkan") {
+                                            $status_class = "status-dibatalkan";
+                                        }
+                                        ?>
+
+                                        <tr>
+                                            <td><?= $no++; ?></td>
+
+                                            <td>
+                                                <?= htmlspecialchars($data["id_pemesanan"]); ?>
+                                            </td>
+
+                                            <td>
+                                                <?= htmlspecialchars($data["nama_pelanggan"] ?? "-"); ?>
+                                            </td>
+
+                                            <td>
+                                                <?= htmlspecialchars($data["nama_admin"] ?? "-"); ?>
+                                            </td>
+
+                                            <td>
+                                                <?= htmlspecialchars($data["tanggal_pemesanan"]); ?>
+                                            </td>
+
+                                            <td>
+                                                Rp <?= number_format($data["total_pemesanan"], 0, ',', '.'); ?>
+                                            </td>
+
+                                            <td>
+                                                <span class="status <?= $status_class; ?>">
+                                                    <?= htmlspecialchars($data["status_pemesanan"]); ?>
+                                                </span>
+                                            </td>
+                                        </tr>
+
+                                    <?php endwhile; ?>
+
+                                <?php else: ?>
+
+                                    <tr>
+                                        <td colspan="7" class="empty-data">
+                                            Belum ada data pemesanan.
+                                        </td>
+                                    </tr>
+
+                                <?php endif; ?>
+
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
             </div>
 
-        </div>
+        </main>
 
     </div>
 
 </body>
 </html>
+
