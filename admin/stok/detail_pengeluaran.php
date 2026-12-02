@@ -13,7 +13,7 @@ $tampil_form = isset($_GET['tambah']);
 
     <title>Detail Pengeluaran | PharmaTrack</title>
 
-    <link rel="stylesheet" href="../../css/detail_pengeluaran.css">
+    <link rel="stylesheet" href="../../assets/css/detail_pengeluaran.css">
 </head>
 <body>
 
