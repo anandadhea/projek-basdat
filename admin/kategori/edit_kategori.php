@@ -94,43 +94,43 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <p class="menu-title">MENU UTAMA</p>
 
             <nav class="sidebar-menu">
-                <a href="dashboard.php" class="active">
+                <a href="../dashboard.php">
                     <span>▦</span> Dashboard
                 </a>
 
-                <a href="obat/data_obat.php">
+                <a href="../obat/data_obat.php">
                     <span>💊</span> Data Obat
                 </a>
 
-                <a href="kategori/data_kategori.php">
+                <a href="data_kategori.php" class="active">
                     <span>▤</span> Kategori Obat
                 </a>
 
-                <a href="supplier/data_supplier.php">
+                <a href="..//supplier/data_supplier.php">
                     <span>♧</span> Data Supplier
                 </a>
 
-                <a href="pembelian/data_pembelian.php">
+                <a href="../pembelian/data_pembelian.php">
                     <span>🛒</span> Pembelian Stok Obat
                 </a>
 
-                <a href="batch/data_batch.php">
+                <a href="../batch/data_batch.php">
                     <span>▣</span> Batch Obat
                 </a>
 
-                <a href="pemesanan/data_pemesanan.php">
+                <a href="../pemesanan/data_pemesanan.php">
                     <span>▤</span> Data Pemesanan
                 </a>
 
-                <a href="pengeluaran/data_pengeluaran.php">
+                <a href="../pengeluaran/data_pengeluaran.php">
                     <span>↗</span> Pengeluaran Stok
                 </a>
 
-                <a href="pelanggan/data_pelanggan.php">
+                <a href="../../pelanggan/data_pelanggan.php">
                     <span>♙</span> Data Pelanggan
                 </a>
 
-                <a href="kelola_admin.php">
+                <a href="../kelola_admin.php">
                     <span>♙</span> Kelola Admin
                 </a>
             </nav>
