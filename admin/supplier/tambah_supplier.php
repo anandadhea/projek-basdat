@@ -169,12 +169,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     <span>Dashboard</span> Tambah Supplier
                 </div>
 
-                <div class="topbar-b">
-                    <h3>Tambah Supplier</h3>
-                    <a href="data_supplier.php">Kembali ke Data Supplier</a>
-
-                </div>
-
                 <div class="admin-dropdown">
                     <button type="button" class="admin-button">
                     <div class="admin-avatar">A</div>
@@ -191,8 +185,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         <div class="page-content">
             <div class="page-header">
+                <div>
                 <h2>Tambah Data Supplier</h2>
                 <p>Masukan informasi supplier yang akan ditambahkan</p>
+                </div>
+
+                <a href="data_supplier.php" class="btn-kembali">Kembali ke Data Supplier</a>
             </div>
 
             <?php if ($error != ""): ?>
