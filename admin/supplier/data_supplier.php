@@ -35,7 +35,7 @@ $query_supplier = mysqli_query($conn, "SELECT * FROM Supplier ORDER BY nama_supp
         <p class="menu-title">MENU UTAMA</p>
 
         <nav>
-            <a href="../dashboard.php" class="active">
+            <a href="../dashboard.php">
                     <span>▦</span> Dashboard
                 </a>
 
