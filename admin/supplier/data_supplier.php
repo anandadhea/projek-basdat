@@ -78,8 +78,11 @@ $query_supplier = mysqli_query($conn, "SELECT * FROM Supplier ORDER BY nama_supp
     </aside>
 
     <main class="main-content">
-
         <div class="topbar">
+            <div class="breadcrumb">
+                 <span>Dashboard</span> Tambah Supplier
+            </div>
+
             <div class="admin-dropdown">
                 <button type="button" class="admin-button">
                     <span>Admin</span>
@@ -93,10 +96,15 @@ $query_supplier = mysqli_query($conn, "SELECT * FROM Supplier ORDER BY nama_supp
             </div>
         </div>
 
-        <header class="dashboard-header">
-            <h1>Data Supplier</h1>
-            <p>Kelola informasi pemasok obat PharmaTrack.</p>
-        </header>
+       <div class="page-content">
+            <div class="page-header">
+                <div>
+                <h2>Data Supplier</h2>
+                <p>informasi supplier yang bekerja sama dengan PharmaTrack</p>
+                </div>
+
+                <a href="../dashboard.php" class="btn-kembali">Kembali ke Dashboard</a>
+            </div>
 
         <section class="dashboard-cards">
 
