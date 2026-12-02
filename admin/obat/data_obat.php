@@ -36,14 +36,10 @@ $total_stok = mysqli_fetch_assoc($query_stok)["total_stok"];
 $query_menipis = mysqli_query($conn, "
     SELECT COUNT(*) AS total
     FROM Obat o
-    LEFT JOIN (
-        SELECT dp.id_obat, SUM(b.stok_tersisa) AS stok
-        FROM Batch_Obat b
-        JOIN Detail_Pembelian dp
-            ON b.id_detail_pembelian = dp.id_detail_pembelian
-        GROUP BY dp.id_obat
-    ) b ON o.id_obat = b.id_obat
-    WHERE COALESCE(b.stok, 0) <= o.stok_minimum
+    LEFT JOIN (SELECT dp.id_obat, SUM(b.stok_tersisa) AS stok FROM Batch_Obat b
+        JOIN Detail_Pembelian dp ON b.id_detail_pembelian = dp.id_detail_pembelian
+        GROUP BY dp.id_obat) 
+        b ON o.id_obat = b.id_obat WHERE COALESCE(b.stok, 0) <= o.stok_minimum
 ");
 
 $total_menipis = mysqli_fetch_assoc($query_menipis)["total"];
@@ -192,7 +188,7 @@ $total_menipis = mysqli_fetch_assoc($query_menipis)["total"];
                             <th>No.</th>
                             <th>Foto Obat</th>
                             <th>Nama Obat</th>
-                            <th>Merek</th>
+                            <th>Golongan Obat</th>
                             <th>Jenis</th>
                             <th>Harga Jual</th>
                             <th>Stok Minimum</th>
@@ -232,7 +228,7 @@ $total_menipis = mysqli_fetch_assoc($query_menipis)["total"];
                                 </td>
 
                                 <td>
-                                    <?= htmlspecialchars($obat["merek_obat"]); ?>
+                                    <?= htmlspecialchars($obat["golongan_obat"]); ?>
                                 </td>
 
                                 <td>

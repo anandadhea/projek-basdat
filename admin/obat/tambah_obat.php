@@ -1,5 +1,7 @@
 <?php
 session_start();
+$success_obat = $_SESSION["success_obat"] ?? "";
+unset($_SESSION["success_obat"]);
 require_once __DIR__ . "/../../config/koneksi.php";
 
 if (!isset($_SESSION["id_user"])) {
@@ -16,7 +18,7 @@ $error = "";
 
 $nama_obat = "";
 $id_kategori = "";
-$merek_obat = "";
+$golongan_obat = "";
 $jenis_obat = "";
 $fungsi_obat = "";
 $harga_jual = "";
@@ -58,7 +60,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $nama_obat = trim($_POST["nama_obat"]);
     $id_kategori = $_POST["id_kategori"];
-    $merek_obat = trim($_POST["merek_obat"]);
+    $golongan_obat = trim($_POST["golongan_obat"]);
     $jenis_obat = trim($_POST["jenis_obat"]);
     $fungsi_obat = trim($_POST["fungsi_obat"]);
     $harga_jual = $_POST["harga_jual"];
@@ -71,7 +73,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if (
         $nama_obat == "" ||
         $id_kategori == "" ||
-        $merek_obat == "" ||
+        $golongan_obat == "" ||
         $jenis_obat == "" ||
         $fungsi_obat == "" ||
         $harga_jual == "" ||
@@ -180,7 +182,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             if ($error == "") {
 
                 $query_simpan = mysqli_prepare($conn, "
-                    INSERT INTO Obat (id_obat, id_kategori, nama_obat, merek_obat, jenis_obat, fungsi_obat, harga_jual, deskripsi_obat, aturan_penggunaan, peringatan, stok_minimum,foto_obat) 
+                    INSERT INTO Obat (id_obat, id_kategori, nama_obat, golongan_obat, jenis_obat, fungsi_obat, harga_jual, deskripsi_obat, aturan_penggunaan, peringatan, stok_minimum,foto_obat) 
                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 ");
 
@@ -190,7 +192,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     $id_obat,
                     $id_kategori,
                     $nama_obat,
-                    $merek_obat,
+                    $golongan_obat,
                     $jenis_obat,
                     $fungsi_obat,
                     $harga_jual,
@@ -201,10 +203,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     $foto_obat
                 );
 
-                if (mysqli_stmt_execute($query_simpan)) {
-                    header("Location: data_obat.php");
+                    if (mysqli_stmt_execute($query_simpan)) {
+                         $_SESSION["success_obat"] = "Data Obat Berhasil Ditambahkan!";
+                        header("Location: data_obat.php");
                     exit;
-                } else {
+                    } else {
 
                     // Menghapus foto baru jika penyimpanan database gagal
                     if ($foto_baru_path && is_file($foto_baru_path)) {
@@ -227,7 +230,23 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tambah Obat</title>
     <link rel="stylesheet" href="../../assets/css/form_obat.css">
+    <script src="../../assets/js/obat.js"></script>
 </head>
+
+<?php if ($success_obat != ""): ?>
+    <div class="popup-overlay" id="popupObat">
+        <div class="popup-box">
+            <div class="popup-check">
+                ✓
+            </div>
+
+            <h2><?= htmlspecialchars($success_obat); ?></h2>
+            <p>Data obat baru berhasil disimpan ke dalam sistem.</p>
+
+            <button type="button" id="tutupPopupObat">OK</button>
+        </div>
+    </div>
+<?php endif; ?>
 
 <body class="admin-dashboard">
 
@@ -330,8 +349,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     </div>
 
                     <div class="form-group">
-                        <label>Merek Obat</label>
-                        <input type="text" name="merek_obat" value="<?= htmlspecialchars($merek_obat); ?>" required>
+                        <label?>Golongan Obat</label>
+
+                        <select name="golongan_obat" id="golongan_obat" required>
+                            <option value="">Pilih Golongan Obat</option>
+                            <option value="Bebas">Obat Bebas</option>
+                            <option value="Bebas Terbatas">Obat Bebas Terbatas</option>
+                            <option value="Keras">Obat Keras</option>
+                            <option value="Narkotika">Narkotika</option>
+                        </select>
                     </div>
 
                     <div class="form-group">
@@ -360,8 +386,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     </div>
 
                     <div class="form-group">
-                        <label>Perinagatan</label>
+                        <label>Peringatan</label>
                         <textarea name="peringatan" required><?= htmlspecialchars($peringatan); ?></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Stok minimum</label>
+                        <input type="number" id="stok_minimum" name="stok_minimum" min="0" placeholder="Masukan Stok Minimum" value="<?= htmlspecialchars($stok_minimum); ?>" required>
                     </div>
 
                     <div class="form-group">
