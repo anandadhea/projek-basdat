@@ -72,7 +72,7 @@ if (!$query_kategori) {
                     <span>💊</span> Data Obat
                 </a>
 
-                <a href="kategori/data_kategori.php">
+                <a href="data_kategori.php" class="active">
                     <span>▤</span> Kategori Obat
                 </a>
 
