@@ -11,7 +11,7 @@ $tampil_form = isset($_GET['tambah']);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pembelian Stok Obat | PharmaTrack</title>
-    <link rel="stylesheet" href="../../css/pembelian_stokObat.css">
+    <link rel="stylesheet" href="../../assets/css/pembelian_stokObat.css">
 </head>
 <body>
 
@@ -31,8 +31,8 @@ $tampil_form = isset($_GET['tambah']);
             <a href="../obat/index.php">Data Obat</a>
             <a href="../kategori/index.php">Kategori Obat</a>
             <a href="../supplier/index.php">Data Supplier</a>
-            <a href="index.php" class="active">Pembelian Stok Obat</a>
-            <a href="../batch/index.php">Batch Obat</a>
+            <a href="pembelian_stokObat.php" class="active">Pembelian Stok Obat</a>
+            <a href="../batch/batch_obat.php">Batch Obat</a>
             <a href="../pemesanan/index.php">Data Pemesanan</a>
             <a href="../pengeluaran/index.php">Pengeluaran Stok</a>
             <a href="../pelanggan/index.php">Data Pelanggan</a>
