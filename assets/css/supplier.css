@@ -318,8 +318,10 @@ body.admin-dashboard {
     font-weight: bold;
     margin-right: 4px;
     transition: 0.2s;
+    border: none;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
 }
-
 .btn-edit {
     background: #F0E4DA;
     color: #642B2B;
@@ -405,3 +407,86 @@ body.admin-dashboard {
     background: #642B2B;
 }
 
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.45);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.popup-box {
+    background: #FFFFFF;
+    width: 380px;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+.popup-check {
+    width: 55px;
+    height: 55px;
+    background: #F8EEE7;
+    color: #873535;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    font-weight: bold;
+    margin: 0 auto 15px;
+}
+
+.popup-box h2 {
+    color: #442D2D;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.popup-box p {
+    color: #7D6860;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.popup-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.btn-batal,
+.btn-hapus-konfirmasi {
+    padding: 11px 18px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-batal {
+    background: #F0E4DA;
+    color: #642B2B;
+}
+
+.btn-hapus-konfirmasi {
+    background: #873535;
+    color: #FFFFFF;
+}
+
+.btn-batal:hover {
+    background: #E8C9BA;
+}
+
+.btn-hapus-konfirmasi:hover {
+    background: #642B2B;
+}
