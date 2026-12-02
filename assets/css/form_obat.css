@@ -194,19 +194,23 @@ body.admin-dashboard {
 }
 
 .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     margin-bottom: 25px;
 }
 
 .page-header h1 {
     font-size: 26px;
     color: #442D2D;
-    margin-bottom: 9px;
+    margin-bottom: 0;
 }
 
 .page-header p {
     font-size: 14px;
     color: #8A7770;
     line-height: 1.5;
+    text-align: right;
 }
 
 /* FORM OBAT */
@@ -417,13 +421,15 @@ body.admin-dashboard {
 .page-header h1 {
     font-size: 26px;
     color: #442D2D;
-    margin-bottom: 9px;
+    margin-bottom: 0;
 }
 
 .page-header p {
     font-size: 14px;
     color: #8A7770;
     line-height: 1.5;
+    text-align: right;
+    margin-left: auto;
 }
 
 .btn-kembali {
