@@ -1,3 +1,5 @@
+
+/* GLOBAL */
 .admin-dashboard {
     margin: 0;
     padding: 0;
@@ -16,7 +18,6 @@
 }
 
 /* SIDEBAR */
-
 .admin-dashboard .sidebar {
     width: 255px;
     min-height: 100vh;
@@ -95,33 +96,20 @@
     padding-top: 25px;
 }
 
-
 /* MAIN CONTENT */
-
 .admin-dashboard .main-content {
     flex: 1;
     min-width: 0;
     padding: 0 35px 35px;
 }
 
-
 /* TOPBAR */
-
 .admin-dashboard .topbar {
     height: 75px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     border-bottom: 1px solid #EADBD0;
-}
-
-.admin-dashboard .breadcrumb {
-    font-size: 13px;
-    color: #8C7770;
-}
-
-.admin-dashboard .breadcrumb span {
-    color: #B09A90;
 }
 
 .admin-dashboard .admin-dropdown {
@@ -150,6 +138,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    font-size: 13px;
     font-weight: bold;
 }
 
@@ -183,9 +172,7 @@
     background-color: #FAF0E8;
 }
 
-
 /* DASHBOARD HEADER */
-
 .admin-dashboard .dashboard-header {
     display: flex;
     justify-content: space-between;
@@ -212,9 +199,7 @@
     border-radius: 8px;
 }
 
-
 /* DASHBOARD CARDS */
-
 .admin-dashboard .dashboard-cards {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -275,9 +260,7 @@
     font-weight: bold;
 }
 
-
 /* AKTIVITAS TERBARU */
-
 .admin-dashboard .recent-activity {
     background-color: white;
     border: 1px solid #F0E4DA;
@@ -326,35 +309,13 @@
     font-size: 13px;
 }
 
-
-/* RESPONSIVE */
-
-@media (max-width: 1000px) {
-    .admin-dashboard .dashboard-cards {
-        grid-template-columns: 1fr 1fr;
-    }
-}
-
-@media (max-width: 700px) {
-    .admin-dashboard .sidebar {
-        width: 190px;
-    }
-
-    .admin-dashboard .main-content {
-        padding: 0 18px 25px;
-    }
-
-    .admin-dashboard .dashboard-cards {
-        grid-template-columns: 1fr;
-    }
-
-    .admin-dashboard .header-date {
-        display: none;
-    }
-}
-
+/* DATA OBAT */
 .obat-summary {
     margin-bottom: 25px;
+}
+
+.obat-summary .card {
+    background-color: white;
 }
 
 .table-container {
@@ -362,6 +323,7 @@
     border: 1px solid #F0E4DA;
     border-radius: 13px;
     padding: 25px;
+    margin-top: 25px;
     box-shadow: 0 3px 10px rgba(100,43,43,0.04);
 }
 
@@ -369,6 +331,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 15px;
     margin-bottom: 22px;
 }
 
@@ -384,6 +347,7 @@
 }
 
 .btn-add {
+    display: inline-block;
     background-color: #873535;
     color: white;
     border: none;
@@ -391,6 +355,7 @@
     border-radius: 8px;
     font-size: 13px;
     cursor: pointer;
+    text-decoration: none;
     transition: 0.3s;
 }
 
@@ -459,12 +424,14 @@
 
 .btn-edit,
 .btn-delete {
+    display: inline-block;
     border: none;
     padding: 7px 11px;
     border-radius: 6px;
     cursor: pointer;
     font-size: 11px;
-    margin-right: 4px;
+    margin: 2px;
+    text-decoration: none;
 }
 
 .btn-edit {
@@ -485,142 +452,7 @@
     background-color: #F0C9C4;
 }
 
-/* RESPONSIVE DATA OBAT */
-
-@media (max-width: 850px) {
-    .obat-summary {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .table-heading {
-        align-items: flex-start;
-        gap: 15px;
-        flex-direction: column;
-    }
-}
-
-@media (max-width: 550px) {
-    .obat-summary {
-        grid-template-columns: 1fr;
-    }
-
-    .table-tools {
-        flex-direction: column;
-    }
-
-    .search-input {
-        width: 100%;
-    }
-}
-
-
-
-/* Kategori Obat */
-.table-container {
-    background: #fff;
-    padding: 25px;
-    border-radius: 12px;
-    margin-top: 25px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
-}
-
-.table-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 25px;
-}
-
-.table-heading h2 {
-    color: #642B2B;
-    margin-bottom: 6px;
-}
-
-.table-heading p {
-    color: #888;
-    font-size: 14px;
-}
-
-.table-tools {
-    margin-bottom: 20px;
-}
-
-.search-input {
-    padding: 11px 15px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    width: 280px;
-    outline: none;
-}
-
-.btn-add {
-    background: #873535;
-    color: white;
-    border: none;
-    padding: 11px 18px;
-    border-radius: 8px;
-    cursor: pointer;
-}
-
-.btn-add:hover {
-    background: #A95050;
-}
-
-.data-table {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-.data-table th {
-    background: #FAF1EA;
-    color: #642B2B;
-    padding: 14px;
-    text-align: left;
-}
-
-.data-table td {
-    padding: 14px;
-    border-bottom: 1px solid #eee;
-    color: #555;
-    font-size: 14px;
-}
-
-.btn-edit,
-.btn-delete {
-    padding: 7px 12px;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    margin: 2px;
-}
-
-.btn-edit {
-    background: #F5E5C8;
-    color: #805B24;
-}
-
-.btn-delete {
-    background: #F8DEDE;
-    color: #A33B3B;
-}
-
-@media (max-width: 768px) {
-    .table-container {
-        overflow-x: auto;
-    }
-
-    .table-heading {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .data-table {
-        min-width: 750px;
-    }
-}
-
-
+/* ADMIN MANAGEMENT */
 .admin-dashboard .admin-management {
     margin-top: 30px;
 }
@@ -680,46 +512,7 @@
     text-decoration: underline;
 }
 
-@media (max-width: 600px) {
-    .admin-dashboard .admin-management .admin-card {
-        max-width: 100%;
-        padding: 18px;
-    }
-}
-
-.popup-actions {
-    display: flex;
-    gap: 12px;
-    margin-top: 25px;
-}
-
-.popup-actions .btn-batal,
-.popup-actions .btn-hapus-konfirmasi {
-    flex: 1;
-    padding: 12px;
-    border: none;
-    border-radius: 7px;
-    font-family: Arial, sans-serif;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    text-align: center;
-}
-
-.popup-actions .btn-batal {
-    background-color: #F0E4DA;
-    color: #442D2D;
-}
-
-.popup-actions .btn-hapus-konfirmasi {
-    background-color: #873535;
-    color: #FFFFFF;
-}
-
-.popup-actions .btn-hapus-konfirmasi:hover {
-    background-color: #642B2B;
-}
-
+/* POPUP HAPUS */
 .popup-overlay {
     position: fixed;
     top: 0;
@@ -801,4 +594,103 @@
 
 .popup-actions .btn-hapus-konfirmasi:hover {
     background-color: #642B2B;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1000px) {
+    .admin-dashboard .dashboard-cards {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 850px) {
+    .obat-summary {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .table-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 768px) {
+    .table-container {
+        overflow-x: auto;
+    }
+
+    .data-table {
+        min-width: 750px;
+    }
+}
+
+@media (max-width: 700px) {
+    .admin-dashboard .sidebar {
+        width: 190px;
+    }
+
+    .admin-dashboard .main-content {
+        padding: 0 18px 25px;
+    }
+
+    .admin-dashboard .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-dashboard .header-date {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .admin-dashboard .admin-management .admin-card {
+        max-width: 100%;
+        padding: 18px;
+    }
+}
+
+@media (max-width: 550px) {
+    .obat-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .table-tools {
+        flex-direction: column;
+    }
+
+    .search-input {
+        width: 100%;
+    }
+}
+
+.admin-dashboard .page-content .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 35px 0;
+}
+
+.admin-dashboard .page-content .page-header h2 {
+    color: #642B2B;
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.admin-dashboard .page-content .page-header p {
+    color: #927D72;
+    font-size: 14px;
+}
+
+.admin-dashboard .page-content .btn-kembali {
+    display: inline-block;
+    background-color: #873535;
+    color: white;
+    padding: 11px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.admin-dashboard .page-content .btn-kembali:hover {
+    background-color: #A95050;
 }

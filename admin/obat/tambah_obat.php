@@ -233,21 +233,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <script src="../../assets/js/obat.js"></script>
 </head>
 
-<?php if ($success_obat != ""): ?>
-    <div class="popup-overlay" id="popupObat">
-        <div class="popup-box">
-            <div class="popup-check">
-                ✓
-            </div>
-
-            <h2><?= htmlspecialchars($success_obat); ?></h2>
-            <p>Data obat baru berhasil disimpan ke dalam sistem.</p>
-
-            <button type="button" id="tutupPopupObat">OK</button>
-        </div>
-    </div>
-<?php endif; ?>
-
 <body class="admin-dashboard">
 
     <div class="dashboard-container">
@@ -301,23 +286,35 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     <span>♙</span> Kelola Admin
             </a>
         </nav>
-
-        <div class="sidebar-bottom">
-            <a href="../../auth/logout.php">Logout</a>
-        </div>
     </aside>
 
     <main class="main-content">
-
         <div class="topbar">
-            <h3>Tambah Obat</h3>
-            <a href="data_obat.php">Kembali ke Data Obat</a>
+    <div class="breadcrumb">
+        <span>Dashboard</span>  Tambah Obat
+    </div>
+
+    <div class="admin-dropdown">
+        <button type="button" class="admin-button">
+            <div class="admin-avatar">A</div>
+            <span>Admin</span>
+            <span>⌄</span>
+        </button>
+
+        <div class="dropdown-menu">
+            <a href="../profil.php">Profil Admin</a>
+            <a href="../../auth/logout.php">Logout</a>
         </div>
+    </div>
+</div>
 
         <div class="page-content">
             <div class="page-header">
+                <div>
                 <h2>Tambah Data Obat</h2>
                 <p>Masukan informasi obat yang akan ditambahkan</p>
+                </div>
+                    <a href="data_obat.php" class="btn-kembali">Kembali ke Data Obat</a>
             </div>
 
             <?php if ($error != ""): ?>
@@ -349,7 +346,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     </div>
 
                     <div class="form-group">
-                        <label?>Golongan Obat</label>
+                        <label>Golongan Obat</label>
 
                         <select name="golongan_obat" id="golongan_obat" required>
                             <option value="">Pilih Golongan Obat</option>
@@ -403,7 +400,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                             <?php foreach ($daftar_foto as $foto): ?>
                                 <?php if (is_file(__DIR__ . "/../../assets/images/obat/" . $foto)): ?>
-                                    <option value="<?= htmlspecialchars($foto); ?>">
+                                    <option value="<?= htmlspecialchars($foto); ?>"
                                         <?= $foto_pilihan == $foto ? 'selected' : ''; ?>>
                                         <?= htmlspecialchars($foto); ?>
                                     </option>

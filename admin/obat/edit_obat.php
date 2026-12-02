@@ -292,16 +292,33 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     </aside>
 
     <main class="main-content">
-        <div class="topbar">
-            <h3>Edit Obat</h3>
-            <a href="data_obat.php">Kembali ke Data Obat</a>
+       <div class="topbar">
+    <div class="breadcrumb">
+        <span>Dashboard</span> Edit Obat
+    </div>
+
+    <div class="admin-dropdown">
+        <button type="button" class="admin-button">
+            <div class="admin-avatar">A</div>
+            <span>Admin</span>
+            <span>⌄</span>
+        </button>
+
+        <div class="dropdown-menu">
+            <a href="../profil.php">Profil Admin</a>
+            <a href="../../auth/logout.php">Logout</a>
         </div>
+    </div>
+</div>
 
         <div class="page-content">
 
             <div class="page-header">
+                <div>
                 <h2>Edit Data Obat</h2>
                 <p>Ubah informasi obat yang tersimpan.</p>
+                </div>
+                <a href="data_obat.php" class="btn-kembali">Kembali ke Data Obat</a>
             </div>
 
             <?php if ($error != ""): ?>

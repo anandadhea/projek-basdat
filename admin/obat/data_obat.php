@@ -95,7 +95,7 @@ $total_menipis = mysqli_fetch_assoc($query_menipis)["total"];
 
         <div class="topbar">
             <div class="breadcrumb">
-                <span>Dashboard</span> Data Obat
+                <span>Dashboard</span> / Data Obat
             </div>
 
             <div class="admin-dropdown">
@@ -112,12 +112,15 @@ $total_menipis = mysqli_fetch_assoc($query_menipis)["total"];
             </div>
         </div>
 
-        <header class="dashboard-header">
-            <div>
-                <h1>Data Obat</h1>
-                <p>Kelola informasi dan data obat apotek.</p>
+        <div class="page-content">
+            <div class="page-header">
+                <div>
+                <h2>Data Obat</h2>
+                <p>Kelola informasi dan data obat PharmaTrack</p>
+                </div>
+
+                <a href="../dashboard.php" class="btn-kembali">Kembali ke Dashboard</a>
             </div>
-        </header>
 
         <section class="dashboard-cards obat-summary">
 
