@@ -64,15 +64,45 @@ if (!$query_kategori) {
             <p class="menu-title">MENU UTAMA</p>
 
             <nav class="sidebar-menu">
-                <a href="../dashboard.php">Dashboard</a>
-                <a href="../obat/data_obat.php">Data Obat</a>
-                <a href="data_kategori.php" class="active">Kategori Obat</a>
-                <a href="../supplier/data_supplier.php">Data Supplier</a>
-                <a href="../pembelian/data_pembelian.php">Pembelian Stok Obat</a>
-                <a href="../batch/data_batch.php">Batch Obat</a>
-                <a href="../pemesanan/data_pemesanan.php">Data Pemesanan</a>
-                <a href="../pelanggan/data_pelanggan.php">Data Pelanggan</a>
-                <a href="../kelola_admin.php">Kelola Admin</a>
+                <a href="dashboard.php" class="active">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="obat/data_obat.php">
+                    <span>💊</span> Data Obat
+                </a>
+
+                <a href="kategori/data_kategori.php">
+                    <span>▤</span> Kategori Obat
+                </a>
+
+                <a href="supplier/data_supplier.php">
+                    <span>♧</span> Data Supplier
+                </a>
+
+                <a href="pembelian/data_pembelian.php">
+                    <span>🛒</span> Pembelian Stok Obat
+                </a>
+
+                <a href="batch/data_batch.php">
+                    <span>▣</span> Batch Obat
+                </a>
+
+                <a href="pemesanan/data_pemesanan.php">
+                    <span>▤</span> Data Pemesanan
+                </a>
+
+                <a href="pengeluaran/data_pengeluaran.php">
+                    <span>↗</span> Pengeluaran Stok
+                </a>
+
+                <a href="pelanggan/data_pelanggan.php">
+                    <span>♙</span> Data Pelanggan
+                </a>
+
+                <a href="kelola_admin.php">
+                    <span>♙</span> Kelola Admin
+                </a>
             </nav>
 
             <div class="sidebar-bottom">
