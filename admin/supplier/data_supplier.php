@@ -127,7 +127,7 @@ $query_supplier = mysqli_query($conn, "SELECT * FROM Supplier ORDER BY nama_supp
             </div>
 
             <div class="table-tools">
-                <input type="text" class="search-input" placeholder="Cari nama supplier...">
+                <input type="text" id="searchSupplier" class="search-input" placeholder="Cari nama supplier...">
             </div>
 
             <table class="data-table">
@@ -160,7 +160,9 @@ $query_supplier = mysqli_query($conn, "SELECT * FROM Supplier ORDER BY nama_supp
                                 <td><?= htmlspecialchars($supplier["alamat"]); ?></td>
                                 <td>
                                     <a href="edit_supplier.php?id=<?= urlencode($supplier["id_supplier"]); ?>" class="btn-edit"> Edit </a>
-                                    <a href="hapus_supplier.php?id=<?= urlencode($supplier["id_supplier"]); ?>" class="btn-delete"> Hapus </a>
+                                    <button type="button" class="btn-delete" onclick="bukaPopupHapusSupplier('<?= htmlspecialchars($supplier["id_supplier"], ENT_QUOTES); ?>')">
+                                        Hapus
+                                    </button>
                                     
                                 </td>
                             </tr>
@@ -179,6 +181,24 @@ $query_supplier = mysqli_query($conn, "SELECT * FROM Supplier ORDER BY nama_supp
 
         </section>
 
+    <div class="popup-overlay" id="konfirmasiHapusSupplier" style="display: none;">
+    <div class="popup-box">
+        <div class="popup-check">!</div>
+        <h2>Hapus Data Supplier?</h2>
+        <p>Apakah kamu yakin ingin menghapus data supplier ini? Data yang sudah dihapus tidak dapat dikembalikan.</p>
+
+        <div class="popup-actions">
+            <button type="button" class="btn-batal" onclick="tutupPopupHapusSupplier()">
+                Batal
+            </button>
+
+            <a href="#" class="btn-hapus-konfirmasi" id="btnKonfirmasiHapusSupplier">
+                Ya, Hapus
+            </a>
+        </div>
+    </div>
+</div>
+
     </main>
     </div>
 
@@ -196,6 +216,7 @@ $query_supplier = mysqli_query($conn, "SELECT * FROM Supplier ORDER BY nama_supp
             });
 
     </script>
+    <script src="../../assets/js/supplier.js"></script>
 
 </body>
 </html>
