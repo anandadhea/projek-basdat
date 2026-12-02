@@ -88,12 +88,6 @@ $total_menipis = mysqli_fetch_assoc($query_menipis)["total"];
             <a href="../kelola_admin.php"><span>♙</span> Kelola Admin</a>
         </nav>
 
-        <div class="sidebar-bottom">
-            <a href="../../auth/logout.php">
-                <span>↪</span> Logout
-            </a>
-        </div>
-
     </aside>
 
     <!-- MAIN CONTENT -->
@@ -101,7 +95,7 @@ $total_menipis = mysqli_fetch_assoc($query_menipis)["total"];
 
         <div class="topbar">
             <div class="breadcrumb">
-                <span>Halaman</span> / Data Obat
+                <span>Dashboard</span> Data Obat
             </div>
 
             <div class="admin-dropdown">
