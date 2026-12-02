@@ -687,4 +687,118 @@
     }
 }
 
+.popup-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
 
+.popup-actions .btn-batal,
+.popup-actions .btn-hapus-konfirmasi {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 7px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+}
+
+.popup-actions .btn-batal {
+    background-color: #F0E4DA;
+    color: #442D2D;
+}
+
+.popup-actions .btn-hapus-konfirmasi {
+    background-color: #873535;
+    color: #FFFFFF;
+}
+
+.popup-actions .btn-hapus-konfirmasi:hover {
+    background-color: #642B2B;
+}
+
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.popup-box {
+    background-color: #FFFEFC;
+    width: 400px;
+    max-width: 90%;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.popup-check {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background-color: #F0E4DA;
+    color: #873535;
+    font-size: 30px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+}
+
+.popup-box h2 {
+    color: #442D2D;
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.popup-box p {
+    color: #6B5555;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.popup-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.popup-actions .btn-batal,
+.popup-actions .btn-hapus-konfirmasi {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 7px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+}
+
+.popup-actions .btn-batal {
+    background-color: #F0E4DA;
+    color: #442D2D;
+}
+
+.popup-actions .btn-hapus-konfirmasi {
+    background-color: #873535;
+    color: #FFFFFF;
+}
+
+.popup-actions .btn-hapus-konfirmasi:hover {
+    background-color: #642B2B;
+}

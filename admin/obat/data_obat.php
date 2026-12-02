@@ -1,4 +1,3 @@
-
 <?php
 session_start();
 require_once __DIR__ . "/../../config/koneksi.php";
@@ -7,6 +6,12 @@ if (!isset($_SESSION["id_user"]) || $_SESSION["role"] != "Admin") {
     header("Location: ../login.php");
     exit;
 }
+
+$error_hapus = $_SESSION["error_hapus"] ?? "";
+$success_hapus = $_SESSION["success_hapus"] ?? "";
+
+unset($_SESSION["error_hapus"]);
+unset($_SESSION["success_hapus"]);
 
 // Mengambil seluruh data obat
 $query = "SELECT * FROM Obat ORDER BY nama_obat ASC";
@@ -113,7 +118,6 @@ $total_menipis = mysqli_fetch_assoc($query_menipis)["total"];
             </div>
         </div>
 
-        <!-- PAGE HEADER -->
         <header class="dashboard-header">
             <div>
                 <h1>Data Obat</h1>
@@ -121,7 +125,6 @@ $total_menipis = mysqli_fetch_assoc($query_menipis)["total"];
             </div>
         </header>
 
-        <!-- SUMMARY -->
         <section class="dashboard-cards obat-summary">
 
             <div class="card">
@@ -251,13 +254,9 @@ $total_menipis = mysqli_fetch_assoc($query_menipis)["total"];
                                         Edit
                                     </a>
 
-                                    <a
-                                        href="hapus_obat.php?id=<?= urlencode($obat["id_obat"]); ?>"
-                                        class="btn-delete"
-                                        onclick="return confirm('Yakin ingin menghapus obat ini?')"
-                                    >
+                                    <button type="button" class="btn-delete" onclick="bukaPopupHapus('<?= htmlspecialchars($obat["id_obat"], ENT_QUOTES); ?>')">
                                         Hapus
-                                    </a>
+                                    </button>
                                 </td>
                             </tr>
 
@@ -284,6 +283,28 @@ $total_menipis = mysqli_fetch_assoc($query_menipis)["total"];
     </main>
 
 </div>
+
+<div class="popup-overlay" id="konfirmasiHapus" style="display: none;">
+    <div class="popup-box">
+        <div class="popup-check">!</div>
+
+        <h2>Hapus Data Obat?</h2>
+
+        <p>Apakah kamu yakin ingin menghapus data obat ini? Data yang sudah dihapus tidak dapat dikembalikan.</p>
+
+        <div class="popup-actions">
+            <button type="button" class="btn-batal" onclick="tutupPopupHapus()">
+                Batal
+            </button>
+
+            <a href="#" class="btn-hapus-konfirmasi" id="btnKonfirmasiHapus">
+                Ya, Hapus
+            </a>
+        </div>
+    </div>
+</div>
+
+<script src="../../assets/js/obat.js"></script>
 
 </body>
 </html>
