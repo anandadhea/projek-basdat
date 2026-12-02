@@ -1,8 +1,3 @@
-
-/* =================================
-   PHARMATRACK - DATA PEMESANAN
-================================= */
-
 * {
     margin: 0;
     padding: 0;
@@ -16,9 +11,70 @@ body {
 }
 
 /* CONTAINER */
-.pemesanan-container {
-    width: 100%;
+.dashboard-container {
+    display: flex;
+    flex-direction: row;
     min-height: 100vh;
+    width: 100%;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 255px;
+    min-width: 255px;
+    background-color: #873535;
+    padding: 25px 16px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 45px;
+}
+
+.sidebar-logo img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    background-color: #FFFFFF;
+    border-radius: 10px;
+}
+
+.menu-title {
+    color: #E8C9BA;
+    font-size: 12px;
+    margin: 20px 0 10px;
+}
+
+.sidebar-menu a,
+.sidebar-bottom a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    color: #F9EDE5;
+    font-size: 13px;
+    text-decoration: none;
+    border-radius: 8px;
+    margin-bottom: 5px;
+}
+
+.sidebar-menu a:hover,
+.sidebar-menu a.active,
+.sidebar-bottom a:hover,
+.sidebar-bottom a.active {
+    background-color: #A95050;
+    color: #FFFFFF;
+}
+
+/* MAIN CONTENT */
+.main-content {
+    flex: 1;
+    min-width: 0;
     padding: 35px 40px;
 }
 
@@ -169,7 +225,7 @@ tbody tr:hover {
 /* RESPONSIVE */
 @media screen and (max-width: 768px) {
 
-    .pemesanan-container {
+    .main-content {
         padding: 20px 15px;
     }
 
@@ -187,3 +243,15 @@ tbody tr:hover {
         padding: 20px 15px;
     }
 }
+
+@media screen and (max-width: 550px) {
+    .dashboard-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 100%;
+    }
+}
+
