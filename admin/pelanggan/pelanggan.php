@@ -6,7 +6,7 @@ require_once __DIR__ . "/../../config/koneksi.php";
 // Mengambil data akun pelanggan dan profilnya
 $query = mysqli_query($conn, "
     SELECT
-        u.id_user,
+        u.id_pelanggan,
         u.nama,
         u.username,
         u.email,
@@ -19,7 +19,7 @@ $query = mysqli_query($conn, "
     FROM Users u
     LEFT JOIN Pelanggan p ON u.id_user = p.id_user
     WHERE u.role = 'Pelanggan'
-    ORDER BY u.id_user DESC
+    ORDER BY u.id_pelanggan DESC
 ");
 
 if (!$query) {
@@ -100,7 +100,7 @@ if (!$query) {
                                 <tr>
                                     <td><?php echo $no++; ?></td>
 
-                                    <td><?php echo htmlspecialchars($data['id_user']); ?></td>
+                                    <td><?php echo htmlspecialchars($data['id_pelanggan']); ?></td>
 
                                     <td><?php echo htmlspecialchars($data['nama']); ?></td>
 
