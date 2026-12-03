@@ -392,6 +392,100 @@ body.admin-dashboard {
     background: #642B2B;
 }
 
+/* DETAIL PEMBELIAN */
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+.detail-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 16px;
+    background: #FAF5EE;
+    border: 1px solid #E8C9BA;
+    border-radius: 8px;
+}
+
+.detail-group label {
+    color: #927C75;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.detail-group p {
+    color: #442D2D;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* TABEL RINCIAN PEMBELIAN */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    table-layout: auto;
+}
+
+.data-table thead th {
+    background: #873535;
+    color: #FFFFFF;
+    padding: 15px 12px;
+    font-size: 12px;
+    font-weight: bold;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.data-table tbody td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #F0E4DA;
+    color: #442D2D;
+    font-size: 12px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.data-table tbody tr:hover {
+    background: #FFFEFC;
+}
+
+/* KOLOM NAMA OBAT */
+.data-table td:nth-child(3) {
+    text-align: left;
+    min-width: 220px;
+    line-height: 1.5;
+}
+
+/* BARIS TOTAL PEMBELIAN */
+.data-table .total-row td {
+    background: #F8EEE7;
+    color: #873535;
+    font-weight: bold;
+    border-top: 1px solid #E8C9BA;
+    padding: 16px 12px;
+}
+
+.data-table .total-row td:last-child {
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+/* DATA KOSONG */
+.data-table .empty-data {
+    padding: 25px;
+    color: #927C75;
+    text-align: center;
+}
+
 /* RESPONSIVE */
 @media (max-width: 1100px) {
     .obat-item {

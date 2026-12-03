@@ -568,3 +568,112 @@ body.admin-dashboard {
     }
 }
 
+/* NOTIFIKASI */
+.alert-success {
+    background: #E8F5E9;
+    color: #286B35;
+    border: 1px solid #B7DDBD;
+    padding: 13px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+/* POPUP PEMBATALAN */
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 20px;
+}
+
+.popup-box {
+    width: 100%;
+    max-width: 420px;
+    background: #FFFFFF;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(68, 45, 45, 0.15);
+}
+
+.popup-check {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: #F8EEE7;
+    color: #873535;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.popup-box h2 {
+    color: #873535;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.popup-box p {
+    color: #927C75;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+.popup-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.popup-actions form {
+    margin: 0;
+}
+
+.popup-actions .btn-batal,
+.popup-actions .btn-hapus-konfirmasi {
+    padding: 11px 16px;
+    border: none;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.popup-actions .btn-hapus-konfirmasi {
+    background: #873535;
+    color: #FFFFFF;
+}
+
+.popup-actions .btn-hapus-konfirmasi:hover {
+    background: #642B2B;
+}
+
+.btn-delete {
+    display: inline-block;
+    padding: 8px 13px;
+    background-color: #F8EEE7;
+    color: #873535;
+    border: 1px solid #E8C9BA;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-delete:hover {
+    background-color: #873535;
+    color: #FFFFFF;
+    border-color: #873535;
+}
+

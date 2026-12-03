@@ -1,6 +1,14 @@
-
 <?php
 session_start();
+
+$success_batal = $_SESSION["success_batal_pembelian"] ?? "";
+$error_batal = $_SESSION["error_batal_pembelian"] ?? "";
+
+unset(
+    $_SESSION["success_batal_pembelian"],
+    $_SESSION["error_batal_pembelian"]
+);
+
 require_once __DIR__ . "/../../config/koneksi.php";
 
 if (!isset($_SESSION["id_user"]) || $_SESSION["role"] != "Admin") {
@@ -123,6 +131,17 @@ if (!$query_pembelian) {
         </div>
 
         <div class="page-content">
+            <?php if ($success_batal != "") : ?>
+                <div class="alert-success">
+                    <?= htmlspecialchars($success_batal); ?>
+                </div>
+            <?php endif; ?>
+
+            <?php if ($error_batal != "") : ?>
+                <div class="alert-error">
+                    <?= htmlspecialchars($error_batal); ?>
+                </div>
+            <?php endif; ?>
 
             <div class="page-header">
                 <div>
@@ -225,6 +244,10 @@ if (!$query_pembelian) {
                                             >
                                                 Detail
                                             </a>
+
+                                            <?php if ($pembelian["status_pembelian"] == "Menunggu") : ?>
+                                                <button type="button" class="btn-delete" onclick="bukaPopupBatalPembelian('<?= htmlspecialchars($pembelian["id_pembelian"], ENT_QUOTES); ?>')">Batalkan</button>
+                                            <?php endif; ?>
                                         </td>
                                     </tr>
                                 <?php endwhile; ?>
@@ -241,6 +264,34 @@ if (!$query_pembelian) {
                 </div>
 
             </section>
+
+            <div class="popup-overlay" id="popupBatalPembelian" style="display: none;">
+                <div class="popup-box">
+                <div class="popup-check">!</div>
+
+                    <h2>Batalkan Pembelian?</h2>
+
+                         <p>
+                            Apakah kamu yakin ingin membatalkan transaksi pembelian ini?
+                            Transaksi tetap tersimpan dengan status Dibatalkan.
+                        </p>
+
+                    <div class="popup-actions">
+                        <button type="button" class="btn-batal"
+                            onclick="tutupPopupBatalPembelian()">
+                            Kembali
+                        </button>
+
+                    <form action="batalkan_pembelian.php" method="POST">
+                        <input type="hidden" name="id_pembelian" id="idPembelianBatal">
+
+                            <button type="submit" class="btn-hapus-konfirmasi">
+                                Ya, Batalkan
+                            </button>
+                    </form>
+                </div>
+                </div>
+            </div>
 
         </div>
 
@@ -261,6 +312,17 @@ searchPembelian.addEventListener("keyup", function () {
             : "none";
     });
 });
+</script>
+
+<script>
+function bukaPopupBatalPembelian(id) {
+    document.getElementById("idPembelianBatal").value = id;
+    document.getElementById("popupBatalPembelian").style.display = "flex";
+}
+
+function tutupPopupBatalPembelian() {
+    document.getElementById("popupBatalPembelian").style.display = "none";
+}
 </script>
 
 </body>
