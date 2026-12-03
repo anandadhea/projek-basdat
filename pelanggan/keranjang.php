@@ -1,0 +1,167 @@
+
+<?php
+session_start();
+
+if (!isset($_SESSION["id_user"]) || $_SESSION["role"] != "Pelanggan") {
+    header("Location: ../auth/login.php");
+    exit;
+}
+
+// Inisialisasi keranjang
+if (!isset($_SESSION["keranjang"])) {
+    $_SESSION["keranjang"] = [];
+}
+
+$keranjang = $_SESSION["keranjang"];
+?>
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keranjang | PharmaTrack</title>
+    <link rel="stylesheet" href="../assets/css/keranjang.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    
+<aside class="sidebar">
+
+    <div class="sidebar-brand">
+        <img src="../assets/images/logo.png" alt="Logo PharmaTrack">
+
+        <div>
+            <h2>PharmaTrack</h2>
+            <span>APOTEK ONLINE</span>
+        </div>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <p class="sidebar-label">MENU UTAMA</p>
+
+    <nav class="sidebar-menu">
+        <a href="dashboard.php" class="menu-item">
+            <span class="menu-icon">🏠</span>
+            <span>Beranda</span>
+        </a>
+
+        <a href="katalog_obat.php" class="menu-item">
+            <span class="menu-icon">💊</span>
+            <span>Katalog Obat</span>
+        </a>
+
+        <a href="keranjang.php" class="menu-item active">
+            <span class="menu-icon">🛒</span>
+            <span>Keranjang</span>
+        </a>
+
+        <a href="pemesanan.php" class="menu-item">
+            <span class="menu-icon">📋</span>
+            <span>Pemesanan</span>
+        </a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <p>© 2026 PharmaTrack</p>
+        <span>Sistem Informasi Apotek</span>
+    </div>
+
+</aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <h1>Keranjang</h1>
+
+            <div class="pelanggan-dropdown">
+                <button type="button" class="pelanggan-button">
+                    <div class="pelanggan-avatar">P</div>
+                    <span>Pelanggan</span>
+                    <span>⌄</span>
+                </button>
+
+                <div class="dropdown-menu">
+                    <a href="profil.php">Profil</a>
+                    <a href="../auth/logout.php">Logout</a>
+                </div>
+            </div>
+        </header>
+
+        <section class="cart-container">
+
+            <div class="cart-heading">
+                <div>
+                    <h2>Keranjang Belanja</h2>
+                    <p>Periksa kembali obat yang ingin kamu pesan.</p>
+                </div>
+            </div>
+
+            <?php if (empty($keranjang)) : ?>
+
+                <div class="empty-cart">
+                    <div class="empty-cart-icon">🛒</div>
+                    <h3>Keranjang Masih Kosong</h3>
+                    <p>Yuk, cari obat yang kamu butuhkan di katalog obat.</p>
+                    <a href="katalog_obat.php" class="btn-catalog">
+                        Lihat Katalog Obat
+                    </a>
+                </div>
+
+            <?php else : ?>
+
+                <div class="cart-content">
+                    <div class="cart-table-wrapper">
+                        <table class="cart-table">
+                            <thead>
+                                <tr>
+                                    <th>Obat</th>
+                                    <th>Harga</th>
+                                    <th>Jumlah</th>
+                                    <th>Subtotal</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <?php foreach ($keranjang as $id_obat => $item) : ?>
+                                    <tr>
+                                        <td>
+                                            <?= htmlspecialchars($item["nama_obat"]) ?>
+                                        </td>
+                                        <td>
+                                            Rp<?= number_format($item["harga_jual"], 0, ",", ".") ?>
+                                        </td>
+                                        <td>
+                                            <?= (int) $item["jumlah"] ?>
+                                        </td>
+                                        <td>
+                                            Rp<?= number_format(
+                                                $item["harga_jual"] * $item["jumlah"],
+                                                0, ",", "."
+                                            ) ?>
+                                        </td>
+                                        <td>-</td>
+                                    </tr>
+                                <?php endforeach; ?>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            <?php endif; ?>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>
