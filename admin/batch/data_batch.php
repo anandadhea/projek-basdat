@@ -29,12 +29,12 @@ $tampil_form = isset($_GET['tambah']);
         <p class="menu-title">MENU UTAMA</p>
 
         <nav>
-            <a href="../dashboard/index.php">Dashboard</a>
+            <a href="../dashboard.php">Dashboard</a>
             <a href="../obat/data_obat.php">Data Obat</a>
             <a href="../kategori/data_kategori.php">Kategori Obat</a>
             <a href="../supplier/data_supplier.php">Data Supplier</a>
             <a href="pembelian_stokObat.php">Pembelian Stok Obat</a>
-            <a href="batch_obat.php" class="active">Batch Obat</a>
+            <a href="data_batch.php" class="active">Batch Obat</a>
             <a href="../pemesanan/data_pemesanan.php">Data Pemesanan</a>
             <a href="pengeluaran_stokObat.php">Pengeluaran Stok</a>
             <a href="../pelanggan/index.php">Data Pelanggan</a>
