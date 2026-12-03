@@ -174,3 +174,4 @@ CREATE TABLE Pembayaran (
 
     FOREIGN KEY (id_pemesanan) REFERENCES Pemesanan(id_pemesanan)
 ) ENGINE=InnoDB;
+

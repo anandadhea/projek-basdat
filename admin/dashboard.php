@@ -98,7 +98,7 @@ $total_menunggu = $data_menunggu["total"];
                     <span>↗</span> Pengeluaran Stok
                 </a>
 
-                <a href="pelanggan/data_pelanggan.php">
+                <a href="pelanggan/pelanggan.php">
                     <span>♙</span> Data Pelanggan
                 </a>
 
