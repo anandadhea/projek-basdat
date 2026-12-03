@@ -677,3 +677,19 @@ body.admin-dashboard {
     border-color: #873535;
 }
 
+.btn-terima {
+    display: inline-block;
+    padding: 8px 13px;
+    background: #873535;
+    color: #FFFFFF;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-left: 4px;
+}
+
+.btn-terima:hover {
+    background: #642B2B;
+}
+

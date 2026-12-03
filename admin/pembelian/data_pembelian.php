@@ -9,6 +9,10 @@ unset(
     $_SESSION["error_batal_pembelian"]
 );
 
+$success_terima = $_SESSION["success_terima_pembelian"] ?? "";
+
+unset($_SESSION["success_terima_pembelian"]);
+
 require_once __DIR__ . "/../../config/koneksi.php";
 
 if (!isset($_SESSION["id_user"]) || $_SESSION["role"] != "Admin") {
@@ -143,6 +147,12 @@ if (!$query_pembelian) {
                 </div>
             <?php endif; ?>
 
+            <?php if ($success_terima != "") : ?>
+                <div class="alert-success">
+                    <?= htmlspecialchars($success_terima); ?>
+                </div>
+            <?php endif; ?>
+
             <div class="page-header">
                 <div>
                     <h2>Pembelian Stok Obat</h2>
@@ -246,6 +256,7 @@ if (!$query_pembelian) {
                                             </a>
 
                                             <?php if ($pembelian["status_pembelian"] == "Menunggu") : ?>
+                                                <a href="terima_pembelian.php?id=<?= urlencode($pembelian["id_pembelian"]); ?>" class="btn-terima">Terima</a>
                                                 <button type="button" class="btn-delete" onclick="bukaPopupBatalPembelian('<?= htmlspecialchars($pembelian["id_pembelian"], ENT_QUOTES); ?>')">Batalkan</button>
                                             <?php endif; ?>
                                         </td>
