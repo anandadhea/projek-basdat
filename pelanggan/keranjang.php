@@ -1,6 +1,7 @@
-
 <?php
 session_start();
+
+require_once "../config/koneksi.php";
 
 if (!isset($_SESSION["id_user"]) || $_SESSION["role"] != "Pelanggan") {
     header("Location: ../auth/login.php");
@@ -13,6 +14,16 @@ if (!isset($_SESSION["keranjang"])) {
 }
 
 $keranjang = $_SESSION["keranjang"];
+
+$total_keranjang = 0;
+
+foreach ($keranjang as $item) {
+    $total_keranjang += $item["harga_jual"] * $item["jumlah"];
+}
+
+// Pesan error checkout
+$error_checkout = $_SESSION["error_checkout"] ?? "";
+unset($_SESSION["error_checkout"]);
 ?>
 
 <!DOCTYPE html>
@@ -28,51 +39,49 @@ $keranjang = $_SESSION["keranjang"];
 <div class="dashboard-layout">
 
     <!-- SIDEBAR -->
-    
-<aside class="sidebar">
+    <aside class="sidebar">
 
-    <div class="sidebar-brand">
-        <img src="../assets/images/logo.png" alt="Logo PharmaTrack">
+        <div class="sidebar-brand">
+            <img src="../assets/images/logo.png" alt="Logo PharmaTrack">
 
-        <div>
-            <h2>PharmaTrack</h2>
-            <span>APOTEK ONLINE</span>
+            <div>
+                <h2>PharmaTrack</h2>
+                <span>APOTEK ONLINE</span>
+            </div>
         </div>
-    </div>
 
-    <div class="sidebar-divider"></div>
+        <div class="sidebar-divider"></div>
 
-    <p class="sidebar-label">MENU UTAMA</p>
+        <p class="sidebar-label">MENU UTAMA</p>
 
-    <nav class="sidebar-menu">
-        <a href="dashboard.php" class="menu-item">
-            <span class="menu-icon">🏠</span>
-            <span>Beranda</span>
-        </a>
+        <nav class="sidebar-menu">
+            <a href="dashboard.php" class="menu-item">
+                <span class="menu-icon">🏠</span>
+                <span>Beranda</span>
+            </a>
 
-        <a href="katalog_obat.php" class="menu-item">
-            <span class="menu-icon">💊</span>
-            <span>Katalog Obat</span>
-        </a>
+            <a href="katalog_obat.php" class="menu-item">
+                <span class="menu-icon">💊</span>
+                <span>Katalog Obat</span>
+            </a>
 
-        <a href="keranjang.php" class="menu-item active">
-            <span class="menu-icon">🛒</span>
-            <span>Keranjang</span>
-        </a>
+            <a href="keranjang.php" class="menu-item active">
+                <span class="menu-icon">🛒</span>
+                <span>Keranjang</span>
+            </a>
 
-        <a href="pemesanan.php" class="menu-item">
-            <span class="menu-icon">📋</span>
-            <span>Pemesanan</span>
-        </a>
-    </nav>
+            <a href="pemesanan.php" class="menu-item">
+                <span class="menu-icon">📋</span>
+                <span>Pemesanan</span>
+            </a>
+        </nav>
 
-    <div class="sidebar-footer">
-        <p>© 2026 PharmaTrack</p>
-        <span>Sistem Informasi Apotek</span>
-    </div>
+        <div class="sidebar-footer">
+            <p>© 2026 PharmaTrack</p>
+            <span>Sistem Informasi Apotek</span>
+        </div>
 
-</aside>
-
+    </aside>
 
     <!-- MAIN CONTENT -->
     <main class="main-content">
@@ -103,12 +112,20 @@ $keranjang = $_SESSION["keranjang"];
                 </div>
             </div>
 
+            <!-- PESAN ERROR -->
+            <?php if (!empty($error_checkout)) : ?>
+                <div class="alert-error">
+                    <?= htmlspecialchars($error_checkout) ?>
+                </div>
+            <?php endif; ?>
+
             <?php if (empty($keranjang)) : ?>
 
                 <div class="empty-cart">
                     <div class="empty-cart-icon">🛒</div>
                     <h3>Keranjang Masih Kosong</h3>
                     <p>Yuk, cari obat yang kamu butuhkan di katalog obat.</p>
+
                     <a href="katalog_obat.php" class="btn-catalog">
                         Lihat Katalog Obat
                     </a>
@@ -117,6 +134,7 @@ $keranjang = $_SESSION["keranjang"];
             <?php else : ?>
 
                 <div class="cart-content">
+
                     <div class="cart-table-wrapper">
                         <table class="cart-table">
                             <thead>
@@ -131,28 +149,66 @@ $keranjang = $_SESSION["keranjang"];
 
                             <tbody>
                                 <?php foreach ($keranjang as $id_obat => $item) : ?>
+
                                     <tr>
                                         <td>
                                             <?= htmlspecialchars($item["nama_obat"]) ?>
                                         </td>
+
                                         <td>
-                                            Rp<?= number_format($item["harga_jual"], 0, ",", ".") ?>
+                                            Rp<?= number_format(
+                                                $item["harga_jual"],
+                                                0,
+                                                ",",
+                                                "."
+                                            ) ?>
                                         </td>
+
                                         <td>
                                             <?= (int) $item["jumlah"] ?>
                                         </td>
+
                                         <td>
                                             Rp<?= number_format(
                                                 $item["harga_jual"] * $item["jumlah"],
-                                                0, ",", "."
+                                                0,
+                                                ",",
+                                                "."
                                             ) ?>
                                         </td>
+
                                         <td>-</td>
                                     </tr>
+
                                 <?php endforeach; ?>
                             </tbody>
                         </table>
                     </div>
+
+                    <!-- RINGKASAN KERANJANG -->
+                    <div class="cart-summary">
+
+                        <div class="summary-info">
+                            <span>Total Belanja</span>
+
+                            <h2>
+                                Rp<?= number_format(
+                                    $total_keranjang,
+                                    0,
+                                    ",",
+                                    "."
+                                ) ?>
+                            </h2>
+                        </div>
+
+                        <form action="proses_checkout.php" method="POST">
+                            <button type="submit" class="btn-checkout">
+                                Checkout Sekarang →
+                            </button>
+                        </form>
+
+                    </div>
+
                 </div>
 
             <?php endif; ?>
@@ -165,3 +221,4 @@ $keranjang = $_SESSION["keranjang"];
 
 </body>
 </html>
+
