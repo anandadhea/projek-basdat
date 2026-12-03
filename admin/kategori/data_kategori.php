@@ -104,34 +104,38 @@ if (!$query_kategori) {
                     <span>♙</span> Kelola Admin
                 </a>
             </nav>
-
-            <div class="sidebar-bottom">
-                <a href="../../auth/logout.php">Logout</a>
-            </div>
         </aside>
 
         <main class="main-content">
-
             <div class="topbar">
-                <div class="admin-dropdown">
-                    <button type="button" class="admin-button">
-                        <span>Admin</span>
-                        <span>⌄</span>
-                    </button>
-
-                    <div class="dropdown-menu" id="adminDropdown">
-                        <a href="../profil.php">Profil Admin</a>
-                        <a href="../../auth/logout.php">Logout</a>
-                    </div>
-                </div>
+            <div class="breadcrumb">
+                <span>Dashboard</span> Kategori Obat
             </div>
 
-            <header class="dashboard-header">
-                <div>
-                    <h1>Kategori Obat</h1>
-                    <p>Kelola kategori obat yang tersedia di PharmaTrack!</p>
+            <div class="admin-dropdown">
+                <button type="button" class="admin-button">
+                    <div class="admin-avatar">A</div>
+                    <span>Admin</span>
+                    <span>⌄</span>
+                </button>
+
+                <div class="dropdown-menu">
+                    <a href="../profil.php">Profil Admin</a>
+                    <a href="../../auth/logout.php">Logout</a>
                 </div>
-            </header>
+            </div>
+        </div>
+
+        
+        <div class="page-content">
+            <div class="page-header">
+                <div>
+                <h2>Kategori Obat</h2>
+                <p>Kelola kategori obat yang tersedia di PharmaTrack</p>
+                </div>
+
+                <a href="../dashboard.php" class="btn-kembali">Kembali ke Dashboard</a>
+            </div>
 
             <section class="dashboard-cards">
 

@@ -144,20 +144,24 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         <main class="main-content">
             <div class="topbar">
-                <div class="admin-dropdown">
+            <div class="breadcrumb">
+                <span>Dashboard</span> Tambah Kategori Obat
+            </div>
 
-                    <button type="button" class="admin-button">
-                        <span>Admin</span>
-                        <span>⌄</span>
-                    </button>
+            <div class="admin-dropdown">
+                <button type="button" class="admin-button">
+                    <div class="admin-avatar">A</div>
+                    <span>Admin</span>
+                    <span>⌄</span>
+                </button>
 
-                    <div class="dropdown-menu">
-                        <a href="../profil.php">Profil Admin</a>
-                        <a href="../../auth/logout.php">Logout</a>
-                    </div>
-
+                <div class="dropdown-menu">
+                    <a href="../profil.php">Profil Admin</a>
+                    <a href="../../auth/logout.php">Logout</a>
                 </div>
             </div>
+        </div>
+
 
             <section class="page-content">
 
@@ -166,6 +170,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         <h1>Tambah Kategori Obat</h1>
                         <p>Tambahkan kategori obat baru ke dalam sistem.</p>
                     </div>
+                    <a href="data_kategori.php" class="btn-kembali">Kembali ke Kategori Obat</a>
                 </div>
 
                 <div class="form-container">

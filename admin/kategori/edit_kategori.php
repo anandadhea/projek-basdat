@@ -143,9 +143,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         <main class="main-content">
             <div class="topbar">
-            <div class="admin-dropdown">
+            <div class="breadcrumb">
+                <span>Dashboard</span> Edit Kategori Obat
+            </div>
 
+            <div class="admin-dropdown">
                 <button type="button" class="admin-button">
+                    <div class="admin-avatar">A</div>
                     <span>Admin</span>
                     <span>⌄</span>
                 </button>
@@ -163,6 +167,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     <h1>Edit Kategori Obat</h1>
                     <p>Perbarui informasi kategori obat yang sudah tersedia.</p>
                 </div>
+                <a href="data_kategori.php" class="btn-kembali">Kembali ke Kategori Obat</a>
             </div>
 
             <div class="form-container">
