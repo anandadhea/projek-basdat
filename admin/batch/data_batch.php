@@ -29,26 +29,79 @@ $tampil_form = isset($_GET['tambah']);
         <p class="menu-title">MENU UTAMA</p>
 
         <nav>
-            <a href="../dashboard.php">Dashboard</a>
-            <a href="../obat/data_obat.php">Data Obat</a>
-            <a href="../kategori/data_kategori.php">Kategori Obat</a>
-            <a href="../supplier/data_supplier.php">Data Supplier</a>
-            <a href="pembelian_stokObat.php">Pembelian Stok Obat</a>
-            <a href="data_batch.php" class="active">Batch Obat</a>
-            <a href="../pemesanan/data_pemesanan.php">Data Pemesanan</a>
-            <a href="pengeluaran_stokObat.php">Pengeluaran Stok</a>
-            <a href="../pelanggan/index.php">Data Pelanggan</a>
+            <a href="../dashboard.php">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="../obat/data_obat.php">
+                    <span>💊</span> Data Obat
+                </a>
+
+                <a href="../kategori/data_kategori.php">
+                    <span>▤</span> Kategori Obat
+                </a>
+
+                <a href="../supplier/data_supplier.php">
+                    <span>♧</span> Data Supplier
+                </a>
+
+                <a href="../pembelian/data_pembelian.php">
+                    <span>🛒</span> Pembelian Stok Obat
+                </a>
+
+                <a href="data_batch.php" class="active">
+                    <span>▣</span> Batch Obat
+                </a>
+
+                <a href="../pemesanan/data_pemesanan.php">
+                    <span>▤</span> Data Pemesanan
+                </a>
+
+                <a href="../pengeluaran/data_pengeluaran.php">
+                    <span>↗</span> Pengeluaran Stok
+                </a>
+
+                <a href="../../pelanggan/data_pelanggan.php">
+                    <span>♙</span> Data Pelanggan
+                </a>
+
+                <a href="../kelola_admin.php">
+                    <span>♙</span> Kelola Admin
+                </a>
         </nav>
 
     </aside>
 
     <!-- MAIN CONTENT -->
     <main class="main-content">
+        <div class="topbar">
+            <div class="breadcrumb">
+                 <span>Dashboard</span> Batch Obat
+            </div>
 
-        <header class="header">
-            <h1>Batch Obat</h1>
-            <p>Kelola batch obat dan pantau tanggal kedaluwarsa serta sisa stok.</p>
-        </header>
+            <div class="admin-dropdown">
+                <button type="button" class="admin-button">
+                    <div class="admin-avatar">A</div>
+                    <span>Admin</span>
+                    <span>⌄</span>
+                </button>
+
+                <div class="dropdown-menu">
+                    <a href="../profil.php">Profil Admin</a>
+                    <a href="../../auth/logout.php">Logout</a>
+                </div>
+            </div>
+        </div>
+
+       <div class="page-content">
+            <div class="page-header">
+                <div>
+                <h2>Data Batch Obat</h2>
+                <p>informasi data batch obat PharmaTrack</p>
+                </div>
+
+                <a href="../dashboard.php" class="btn-kembali">Kembali ke Dashboard</a>
+            </div>
 
         <?php if (!$tampil_form) { ?>
 
