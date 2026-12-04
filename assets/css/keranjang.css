@@ -312,51 +312,90 @@ body {
     border-bottom: none;
 }
 
-/* RINGKASAN KERANJANG */
-.cart-summary {
-    margin-top: 25px;
-    margin-left: auto;
+/* AREA RINGKASAN KERANJANG */
+.cart-content {
     width: 100%;
-    max-width: 360px;
-    padding: 25px;
-    background-color: #FFFCF9;
-    border: 1px solid #EADBD0;
-    border-radius: 12px;
+}
+
+.cart-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(68, 45, 45, 0.06);
+}
+
+/* RINGKASAN TOTAL BELANJA */
+.cart-summary {
+    width: 100%;
+    margin-top: 25px;
+    padding: 30px;
+    background: #fff;
+    border: 1px solid #eadbd2;
+    border-radius: 14px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    text-align: center;
 }
 
 .summary-info {
-    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
 }
 
-.summary-info span {
-    display: block;
-    color: #806969;
-    font-size: 13px;
-    margin-bottom: 8px;
+.summary-info h3 {
+    font-size: 15px;
+    color: #806b60;
+    font-weight: 500;
 }
 
-.summary-info h2 {
-    color: #873535;
-    font-size: 25px;
+.summary-total {
+    font-size: 30px;
     font-weight: 700;
+    color: #754343;
 }
 
 .btn-checkout {
-    width: 100%;
-    padding: 14px 18px;
-    background-color: #873535;
+    width: 260px;
+    max-width: 100%;
+    padding: 15px 20px;
+    background: #754343;
     color: #fff;
     border: none;
     border-radius: 9px;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 600;
     cursor: pointer;
-    transition: 0.3s;
+    transition: 0.2s;
 }
 
 .btn-checkout:hover {
-    background-color: #642B2B;
+    background: #593131;
     transform: translateY(-2px);
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .cart-summary {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 22px;
+    }
+
+    .summary-total {
+        font-size: 24px;
+    }
+
+    .btn-checkout {
+        width: 100%;
+        min-width: unset;
+    }
 }
 
 /* PESAN ERROR */
@@ -444,6 +483,49 @@ body {
     .empty-cart {
         padding: 45px 15px;
     }
+}
+
+/* AKSI KERANJANG */
+.cart-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+
+.cart-actions form {
+    margin: 0;
+}
+
+.btn-quantity {
+    width: 30px;
+    height: 30px;
+    border: 1px solid #d8c5b8;
+    border-radius: 6px;
+    background: #fff;
+    color: #754343;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-quantity:hover {
+    background: #f5e9e2;
+}
+
+.btn-delete {
+    padding: 8px 11px;
+    border: none;
+    border-radius: 6px;
+    background: #f8e5e5;
+    color: #a83232;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-delete:hover {
+    background: #f1d0d0;
 }
 
 

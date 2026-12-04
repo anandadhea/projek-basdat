@@ -1,6 +1,58 @@
 <?php
 session_start();
 
+// PROSES AKSI KERANJANG
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+
+    $id_obat = $_POST["id_obat"] ?? "";
+    $aksi = $_POST["aksi"] ?? "";
+
+    if (isset($_SESSION["keranjang"][$id_obat])) {
+
+        if ($aksi == "tambah") {
+
+            require_once __DIR__ . "/../config/koneksi.php";
+
+            $stmt = mysqli_prepare($conn, "
+                SELECT COALESCE(SUM(b.stok_tersisa), 0) AS stok
+                FROM Detail_Pembelian dp
+                JOIN Batch_Obat b
+                    ON dp.id_detail_pembelian = b.id_detail_pembelian
+                WHERE dp.id_obat = ?
+            ");
+
+            mysqli_stmt_bind_param($stmt, "s", $id_obat);
+            mysqli_stmt_execute($stmt);
+
+            $result = mysqli_stmt_get_result($stmt);
+            $data_stok = mysqli_fetch_assoc($result);
+            mysqli_stmt_close($stmt);
+
+            $stok = (int) $data_stok["stok"];
+
+            if ($_SESSION["keranjang"][$id_obat]["jumlah"] < $stok) {
+                $_SESSION["keranjang"][$id_obat]["jumlah"]++;
+            }
+        }
+
+        elseif ($aksi == "kurang") {
+
+            $_SESSION["keranjang"][$id_obat]["jumlah"]--;
+
+            if ($_SESSION["keranjang"][$id_obat]["jumlah"] <= 0) {
+                unset($_SESSION["keranjang"][$id_obat]);
+            }
+        }
+
+        elseif ($aksi == "hapus") {
+            unset($_SESSION["keranjang"][$id_obat]);
+        }
+    }
+
+    header("Location: keranjang.php");
+    exit;
+}
+
 require_once "../config/koneksi.php";
 
 if (!isset($_SESSION["id_user"]) || $_SESSION["role"] != "Pelanggan") {
@@ -177,7 +229,29 @@ unset($_SESSION["error_checkout"]);
                                             ) ?>
                                         </td>
 
-                                        <td>-</td>
+                                        <td>
+                                         <div class="cart-actions">
+
+                                            <form method="POST" action="keranjang.php">
+                                                <input type="hidden" name="id_obat" value="<?= htmlspecialchars($id_obat); ?>">
+                                                <input type="hidden" name="aksi" value="kurang">
+                                                     <button type="submit" class="btn-quantity">−</button>
+                                            </form>
+
+                                            <form method="POST" action="keranjang.php">
+                                                <input type="hidden" name="id_obat" value="<?= htmlspecialchars($id_obat); ?>">
+                                                <input type="hidden" name="aksi" value="tambah">
+                                                    <button type="submit" class="btn-quantity">+</button>
+                                            </form>
+
+                                            <form method="POST" action="keranjang.php">
+                                                <input type="hidden" name="id_obat" value="<?= htmlspecialchars($id_obat); ?>">
+                                                <input type="hidden" name="aksi" value="hapus">
+                                                    <button type="submit" class="btn-delete">Hapus</button>
+                                            </form>
+
+                                        </div>
+                                        </td>
                                     </tr>
 
                                 <?php endforeach; ?>
