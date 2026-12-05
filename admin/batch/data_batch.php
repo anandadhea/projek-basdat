@@ -1,20 +1,66 @@
-
 <?php
 session_start();
+require_once __DIR__ . "/../../config/koneksi.php";
 
-$tampil_form = isset($_GET['tambah']);
+// Memastikan hanya admin yang dapat mengakses
+if (!isset($_SESSION["id_user"]) || $_SESSION["role"] != "Admin") {
+    header("Location: ../../auth/login.php");
+    exit;
+}
+
+// Mengambil data batch obat
+$query_batch = mysqli_query($conn, "
+    SELECT
+        b.id_batch,
+        b.id_detail_pembelian,
+        b.tanggal_kedatangan,
+        b.tanggal_kadaluarsa,
+        b.jumlah_awal,
+        b.stok_tersisa,
+        o.nama_obat
+    FROM Batch_Obat b
+    JOIN Detail_Pembelian dp
+        ON b.id_detail_pembelian = dp.id_detail_pembelian
+    JOIN Obat o
+        ON dp.id_obat = o.id_obat
+    ORDER BY b.id_batch DESC
+");
+
+if (!$query_batch) {
+    die("Gagal mengambil data batch: " . mysqli_error($conn));
+}
+
+// Menentukan status kedaluwarsa
+function statusKadaluarsa($tanggal) {
+
+    $hari_ini = date("Y-m-d");
+
+    if ($tanggal < $hari_ini) {
+        return "Kedaluwarsa";
+    }
+
+    $selisih = (strtotime($tanggal) - strtotime($hari_ini)) / 86400;
+
+    if ($selisih <= 30) {
+        return "Segera Kedaluwarsa";
+    }
+
+    return "Aman";
+}
 ?>
 
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Batch Obat | PharmaTrack</title>
 
-   <link rel="stylesheet" href="../../assets/css/batch_obat.css">
+    <link rel="stylesheet" href="../../assets/css/batch_obat.css">
 </head>
+
 <body>
 
 <div class="container">
@@ -29,57 +75,62 @@ $tampil_form = isset($_GET['tambah']);
         <p class="menu-title">MENU UTAMA</p>
 
         <nav>
+
             <a href="../dashboard.php">
-                    <span>▦</span> Dashboard
-                </a>
+                <span>▦</span> Dashboard
+            </a>
 
-                <a href="../obat/data_obat.php">
-                    <span>💊</span> Data Obat
-                </a>
+            <a href="../obat/data_obat.php">
+                <span>💊</span> Data Obat
+            </a>
 
-                <a href="../kategori/data_kategori.php">
-                    <span>▤</span> Kategori Obat
-                </a>
+            <a href="../kategori/data_kategori.php">
+                <span>▤</span> Kategori Obat
+            </a>
 
-                <a href="../supplier/data_supplier.php">
-                    <span>♧</span> Data Supplier
-                </a>
+            <a href="../supplier/data_supplier.php">
+                <span>♧</span> Data Supplier
+            </a>
 
-                <a href="../pembelian/data_pembelian.php">
-                    <span>🛒</span> Pembelian Stok Obat
-                </a>
+            <a href="../pembelian/data_pembelian.php">
+                <span>🛒</span> Pembelian Stok Obat
+            </a>
 
-                <a href="data_batch.php" class="active">
-                    <span>▣</span> Batch Obat
-                </a>
+            <a href="data_batch.php" class="active">
+                <span>▣</span> Batch Obat
+            </a>
 
-                <a href="../pemesanan/data_pemesanan.php">
-                    <span>▤</span> Data Pemesanan
-                </a>
+            <a href="../pemesanan/data_pemesanan.php">
+                <span>▤</span> Data Pemesanan
+            </a>
 
-                <a href="../pengeluaran/data_pengeluaran.php">
-                    <span>↗</span> Pengeluaran Stok
-                </a>
+            <a href="../pengeluaran/data_pengeluaran.php">
+                <span>↗</span> Pengeluaran Stok
+            </a>
 
-                <a href="../../pelanggan/data_pelanggan.php">
-                    <span>♙</span> Data Pelanggan
-                </a>
+            <a href="../../pelanggan/data_pelanggan.php">
+                <span>♙</span> Data Pelanggan
+            </a>
 
-                <a href="../kelola_admin.php">
-                    <span>♙</span> Kelola Admin
-                </a>
+            <a href="../kelola_admin.php">
+                <span>♙</span> Kelola Admin
+            </a>
+
         </nav>
 
     </aside>
 
     <!-- MAIN CONTENT -->
     <main class="main-content">
+
         <div class="topbar">
+
             <div class="breadcrumb">
-                 <span>Dashboard</span> Batch Obat
+                <span>Dashboard</span> Batch Obat
             </div>
 
             <div class="admin-dropdown">
+
                 <button type="button" class="admin-button">
                     <div class="admin-avatar">A</div>
                     <span>Admin</span>
@@ -90,144 +141,156 @@ $tampil_form = isset($_GET['tambah']);
                     <a href="../profil.php">Profil Admin</a>
                     <a href="../../auth/logout.php">Logout</a>
                 </div>
+
             </div>
+
         </div>
 
-       <div class="page-content">
+        <!-- PAGE CONTENT -->
+        <div class="page-content">
+
             <div class="page-header">
+
                 <div>
-                <h2>Data Batch Obat</h2>
-                <p>informasi data batch obat PharmaTrack</p>
+                    <h2>Data Batch Obat</h2>
+                    <p>
+                        Informasi persediaan obat berdasarkan batch dan tanggal kedaluwarsa.
+                    </p>
                 </div>
 
-                <a href="../dashboard.php" class="btn-kembali">Kembali ke Dashboard</a>
-            </div>
-
-        <?php if (!$tampil_form) { ?>
-
-        <!-- DATA BATCH OBAT -->
-
-        <section class="content">
-
-            <div class="content-header">
-
-                <h2>Data Batch Obat</h2>
-
-                <a href="?tambah=1" class="btn-tambah">
-                    + Tambah Batch
+                <a href="../dashboard.php" class="btn-kembali">
+                    Kembali ke Dashboard
                 </a>
 
             </div>
 
-            <div class="table-container">
+            <!-- DATA BATCH OBAT -->
+            <section class="content">
 
-                <table>
-                    <thead>
-                        <tr>
-                            <th>No</th>
-                            <th>ID Batch</th>
-                            <th>ID Detail Pembelian</th>
-                            <th>Tanggal Kedaluwarsa</th>
-                            <th>Jumlah Awal</th>
-                            <th>Stok Tersisa</th>
-                            <th>Aksi</th>
-                        </tr>
-                    </thead>
+                <div class="content-header">
 
-                    <tbody>
-                        <tr>
-                            <td colspan="7" class="empty-data">
-                                Belum ada data batch obat.
-                            </td>
-                        </tr>
-                    </tbody>
-
-                </table>
-
-            </div>
-
-        </section>
-
-        <?php } else { ?>
-
-        <!-- FORM TAMBAH BATCH -->
-
-        <section class="form-container">
-
-            <h2>Tambah Batch Obat</h2>
-
-            <p class="form-description">
-                Masukkan informasi batch obat yang berasal dari pembelian.
-            </p>
-
-            <form method="POST" action="">
-
-                <div class="form-grid">
-
-                    <div class="form-group">
-                        <label>ID Batch</label>
-
-                        <input type="text"
-                               name="id_batch"
-                               placeholder="Contoh: B001"
-                               required>
-                    </div>
-
-                    <div class="form-group">
-                        <label>ID Detail Pembelian</label>
-
-                        <select name="id_detail_pembelian" required>
-                            <option value="">Pilih Detail Pembelian</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Tanggal Kedaluwarsa</label>
-
-                        <input type="date"
-                               name="tanggal_kadaluarsa"
-                               required>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Jumlah Awal</label>
-
-                        <input type="number"
-                               name="jumlah_awal"
-                               min="1"
-                               placeholder="Masukkan jumlah awal"
-                               required>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Stok Tersisa</label>
-
-                        <input type="number"
-                               name="stok_tersisa"
-                               min="0"
-                               placeholder="Masukkan stok tersisa"
-                               required>
-                    </div>
+                    <h2>Daftar Batch Obat</h2>
 
                 </div>
 
-                <div class="form-button">
+                <div class="table-container">
 
-                    <a href="batch_obat.php" class="btn-kembali">
-                        Kembali
-                    </a>
+                    <table>
 
-                    <button type="submit" name="simpan">
-                        Simpan Batch
-                    </button>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>ID Batch</th>
+                                <th>Nama Obat</th>
+                                <th>ID Detail Pembelian</th>
+                                <th>Tanggal Kedatangan</th>
+                                <th>Tanggal Kedaluwarsa</th>
+                                <th>Jumlah Awal</th>
+                                <th>Stok Tersisa</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <?php if (mysqli_num_rows($query_batch) > 0) : ?>
+
+                                <?php
+                                $no = 1;
+
+                                while ($batch = mysqli_fetch_assoc($query_batch)) :
+
+                                    $status = statusKadaluarsa(
+                                        $batch["tanggal_kadaluarsa"]
+                                    );
+
+                                ?>
+
+                                    <tr>
+
+                                        <td><?= $no++; ?></td>
+
+                                        <td>
+                                            <?= htmlspecialchars($batch["id_batch"]); ?>
+                                        </td>
+
+                                        <td>
+                                            <?= htmlspecialchars($batch["nama_obat"]); ?>
+                                        </td>
+
+                                        <td>
+                                            <?= htmlspecialchars($batch["id_detail_pembelian"]); ?>
+                                        </td>
+
+                                        <td>
+                                            <?= date(
+                                                "d-m-Y",
+                                                strtotime($batch["tanggal_kedatangan"])
+                                            ); ?>
+                                        </td>
+
+                                        <td>
+                                            <?= date(
+                                                "d-m-Y",
+                                                strtotime($batch["tanggal_kadaluarsa"])
+                                            ); ?>
+                                        </td>
+
+                                        <td>
+                                            <?= number_format($batch["jumlah_awal"], 0, ',', '.'); ?>
+                                        </td>
+
+                                        <td>
+                                            <?= number_format($batch["stok_tersisa"], 0, ',', '.'); ?>
+                                        </td>
+
+                                        <td>
+
+                                            <?php if ($status == "Aman") : ?>
+
+                                                <span class="status aman">
+                                                    Aman
+                                                </span>
+
+                                            <?php elseif ($status == "Segera Kedaluwarsa") : ?>
+
+                                                <span class="status segera">
+                                                    Segera Kedaluwarsa
+                                                </span>
+
+                                            <?php else : ?>
+
+                                                <span class="status kedaluwarsa">
+                                                    Kedaluwarsa
+                                                </span>
+
+                                            <?php endif; ?>
+
+                                        </td>
+
+                                    </tr>
+
+                                <?php endwhile; ?>
+
+                            <?php else : ?>
+
+                                <tr>
+                                    <td colspan="9" class="empty-data">
+                                        Belum ada data batch obat.
+                                    </td>
+                                </tr>
+
+                            <?php endif; ?>
+
+                        </tbody>
+
+                    </table>
 
                 </div>
 
-            </form>
+            </section>
 
-        </section>
-
-        <?php } ?>
+        </div>
 
     </main>
 
