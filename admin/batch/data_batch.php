@@ -31,7 +31,7 @@ if (!$query_batch) {
 }
 
 // Menentukan status kedaluwarsa
-function statusKadaluarsa($tanggal) {
+function statusKadaluarsa(string $tanggal): string {
 
     $hari_ini = date("Y-m-d");
 
