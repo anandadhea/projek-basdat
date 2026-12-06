@@ -1,15 +1,16 @@
-
 .pelanggan-profile {
     margin: 0;
+    padding: 0;
     min-height: 100vh;
+    font-family: Arial, sans-serif;
     background-color: #FAF5EE;
     color: #442D2D;
-    font-family: Arial, sans-serif;
     box-sizing: border-box;
 }
 
-
-/* NAVBAR */
+.pelanggan-profile * {
+    box-sizing: border-box;
+}
 
 .pelanggan-profile header.navbar {
     display: flex;
@@ -21,8 +22,6 @@
     background-color: #873535;
     gap: 25px;
 }
-
-/* LOGO */
 
 .pelanggan-profile .navbar.logo {
     flex-shrink: 0;
@@ -37,14 +36,15 @@
     object-fit: contain;
 }
 
-/* MENU TENGAH */
+/* MENU NAVIGASI */
 
 .pelanggan-profile .navbar-menu {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 30px;
     flex: 1;
+    margin-left: -40px;
+    gap: 25px;
 }
 
 .pelanggan-profile .navbar-menu a,
@@ -61,7 +61,7 @@
     color: #E8C9BA;
 }
 
-/* MENU KANAN */
+/* MENU PROFIL DAN LOGOUT */
 
 .pelanggan-profile .navbar-profil {
     display: flex;
@@ -70,16 +70,28 @@
     flex-shrink: 0;
 }
 
-
-/* AREA UTAMA */
-
 .pelanggan-profile main {
     max-width: 1000px;
     margin: 0 auto;
     padding: 40px 25px;
 }
 
-/* IDENTITAS PELANGGAN */
+.pelanggan-profile .profil-header {
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+.pelanggan-profile .profil-header h1 {
+    margin: 0 0 10px;
+    color: #642B2B;
+    font-size: 30px;
+}
+
+.pelanggan-profile .profil-header p {
+    margin: 0;
+    color: #806565;
+    font-size: 14px;
+}
 
 .pelanggan-profile .profil-identitas {
     display: flex;
@@ -90,8 +102,8 @@
 }
 
 .pelanggan-profile .foto-profil {
-    width: 120px;
-    height: 120px;
+    width: 150px;
+    height: 150px;
     border-radius: 50%;
     background-color: #E8C9BA;
     border: 4px solid #FFFFFF;
@@ -114,19 +126,20 @@
     color: #873535;
 }
 
+/* NAMA DAN EMAIL */
+
 .pelanggan-profile .profil-identitas h2 {
     margin: 0 0 6px;
-    font-size: 22px;
+    font-size: 25px;
     color: #642B2B;
 }
 
 .pelanggan-profile .profil-identitas p {
     margin: 0;
-    font-size: 14px;
+    font-size: 20px;
     color: #873535;
+    font-weight: 500;
 }
-
-/* CARD INFORMASI */
 
 .pelanggan-profile .profil-section {
     background-color: #FFFFFF;
@@ -145,6 +158,7 @@
     border-bottom: 1px solid #F0E4DA;
 }
 
+
 .pelanggan-profile .profil-item {
     display: grid;
     grid-template-columns: 200px 1fr;
@@ -161,6 +175,7 @@
 .pelanggan-profile .profil-item strong {
     color: #806565;
     font-size: 14px;
+    font-weight: 600;
 }
 
 .pelanggan-profile .profil-item p {
@@ -195,15 +210,21 @@
     font-size: 13px;
 }
 
-/* RESPONSIVE */
-
 @media (max-width: 700px) {
-    .pelanggan-profile .navbar {
+
+    .pelanggan-profile header.navbar {
         flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .pelanggan-profile .navbar-menu {
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-left: 0;
         gap: 15px;
     }
 
-    .pelanggan-profile .navbar-menu,
     .pelanggan-profile .navbar-profil {
         flex-wrap: wrap;
         justify-content: center;
@@ -214,6 +235,10 @@
         padding: 30px 16px;
     }
 
+    .pelanggan-profile .profil-header h1 {
+        font-size: 25px;
+    }
+
     .pelanggan-profile .profil-section {
         padding: 20px;
     }
@@ -222,17 +247,12 @@
         grid-template-columns: 1fr;
         gap: 7px;
     }
-}
 
-/* Posisi menu navigasi */
-.pelanggan-profile .navbar-menu {
-    flex: 1;
-    justify-content: center;
-    margin-left: -40px;
-    gap: 25px;
-}
+    .pelanggan-profile .profil-identitas h2 {
+        font-size: 22px;
+    }
 
-/* Posisi menu profil dan logout */
-.pelanggan-profile .navbar-profil {
-    flex-shrink: 0;
+    .pelanggan-profile .profil-identitas p {
+        font-size: 16px;
+    }
 }
