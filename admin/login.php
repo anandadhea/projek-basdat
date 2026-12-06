@@ -102,7 +102,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     <input type="password" id="password" name="password" placeholder="Masukan password" required>
                 </div>
 
-                <button type="submit">Masuk</button>
+                <button type="submit" class="btn-login">
+                    Masuk
+                </button>
 
             </form>
 
