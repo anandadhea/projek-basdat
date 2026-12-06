@@ -1,106 +1,117 @@
+
 <?php
 session_start();
 require_once __DIR__ . "/../config/koneksi.php";
 
-if (!isset($_SESSION["id_user"]) || $_SESSION["role"] != "Pelanggan") {
+// CEK LOGIN PELANGGAN
+if (
+    !isset($_SESSION["id_user"]) ||
+    !isset($_SESSION["role"]) ||
+    $_SESSION["role"] != "Pelanggan"
+) {
     header("Location: ../auth/login.php");
     exit;
 }
 
-// Inisialisasi keranjang
+// INISIALISASI KERANJANG
 if (!isset($_SESSION["keranjang"])) {
     $_SESSION["keranjang"] = [];
 }
 
 // PROSES TAMBAH KE KERANJANG
-if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["tambah_keranjang"])) {
+
+if (isset($_POST["tambah_keranjang"])) {
 
     $id_obat = $_POST["id_obat"] ?? "";
     $jumlah = (int) ($_POST["jumlah"] ?? 1);
 
-    if ($jumlah <= 0) {
-        $_SESSION["pesan_keranjang"] = [
-            "jenis" => "error",
-            "isi" => "Jumlah obat harus lebih dari 0."
-        ];
-    } else {
-
-        $stmt = mysqli_prepare($conn, "
-            SELECT
-                o.id_obat,
-                o.nama_obat,
-                o.harga_jual,
-                (
-                    SELECT COALESCE(SUM(b.stok_tersisa), 0)
-                    FROM Detail_Pembelian dp
-                    JOIN Batch_Obat b
-                        ON dp.id_detail_pembelian = b.id_detail_pembelian
-                    WHERE dp.id_obat = o.id_obat
-                ) AS stok
-            FROM Obat o
-            WHERE o.id_obat = ?
-        ");
-
-        mysqli_stmt_bind_param($stmt, "s", $id_obat);
-        mysqli_stmt_execute($stmt);
-
-        $result = mysqli_stmt_get_result($stmt);
-        $obat = mysqli_fetch_assoc($result);
-
-        mysqli_stmt_close($stmt);
-
-        if (!$obat) {
-            $_SESSION["pesan_keranjang"] = [
-                "jenis" => "error",
-                "isi" => "Obat tidak ditemukan."
-            ];
-        } else {
-
-            $stok = (int) $obat["stok"];
-
-            $jumlah_sebelumnya = isset($_SESSION["keranjang"][$id_obat])
-                ? (int) $_SESSION["keranjang"][$id_obat]["jumlah"]
-                : 0;
-
-            $jumlah_total = $jumlah_sebelumnya + $jumlah;
-
-            if ($stok <= 0) {
-                $_SESSION["pesan_keranjang"] = [
-                    "jenis" => "error",
-                    "isi" => "Stok obat sedang habis."
-                ];
-            } elseif ($jumlah_total > $stok) {
-                $_SESSION["pesan_keranjang"] = [
-                    "jenis" => "error",
-                    "isi" => "Jumlah melebihi stok yang tersedia. Stok tersisa: " . $stok
-                ];
-            } else {
-
-                $_SESSION["keranjang"][$id_obat] = [
-                    "nama_obat" => $obat["nama_obat"],
-                    "harga_jual" => (float) $obat["harga_jual"],
-                    "jumlah" => $jumlah_total
-                ];
-
-                $_SESSION["pesan_keranjang"] = [
-                    "jenis" => "success",
-                    "isi" => htmlspecialchars($obat["nama_obat"]) . " berhasil ditambahkan ke keranjang."
-                ];
-            }
-        }
+    if ($jumlah < 1) {
+        $jumlah = 1;
     }
 
-    // Kembali ke katalog dengan filter yang sama
     $keyword_redirect = $_POST["keyword"] ?? "";
     $kategori_redirect = $_POST["kategori"] ?? "";
 
+    $query_stok = mysqli_prepare($conn, "
+        SELECT
+            o.id_obat,
+            o.nama_obat,
+            o.harga_jual,
+            (
+                SELECT COALESCE(SUM(b.stok_tersisa), 0)
+                FROM Detail_Pembelian dp
+                JOIN Batch_Obat b
+                    ON dp.id_detail_pembelian = b.id_detail_pembelian
+                WHERE dp.id_obat = o.id_obat
+            ) AS stok
+        FROM Obat o
+        WHERE o.id_obat = ?
+    ");
+
+    mysqli_stmt_bind_param($query_stok, "s", $id_obat);
+    mysqli_stmt_execute($query_stok);
+
+    $hasil_stok = mysqli_stmt_get_result($query_stok);
+    $data_obat = mysqli_fetch_assoc($hasil_stok);
+
+    if (!$data_obat) {
+
+        $_SESSION["pesan_keranjang"] = "Obat tidak ditemukan.";
+        $_SESSION["status_keranjang"] = "gagal";
+
+    } elseif ($data_obat["stok"] <= 0) {
+
+        $_SESSION["pesan_keranjang"] = "Maaf, stok obat sedang habis.";
+        $_SESSION["status_keranjang"] = "gagal";
+
+    } elseif ($jumlah > $data_obat["stok"]) {
+
+        $_SESSION["pesan_keranjang"] = "Jumlah pembelian melebihi stok tersedia.";
+        $_SESSION["status_keranjang"] = "gagal";
+
+    } else {
+
+        $jumlah_sekarang = $_SESSION["keranjang"][$id_obat]["jumlah"] ?? 0;
+        $jumlah_baru = $jumlah_sekarang + $jumlah;
+
+        if ($jumlah_baru > $data_obat["stok"]) {
+
+            $_SESSION["pesan_keranjang"] =
+                "Jumlah obat di keranjang melebihi stok tersedia.";
+
+            $_SESSION["status_keranjang"] = "gagal";
+
+        } else {
+
+            if (isset($_SESSION["keranjang"][$id_obat])) {
+
+                $_SESSION["keranjang"][$id_obat]["jumlah"] = $jumlah_baru;
+
+            } else {
+
+                $_SESSION["keranjang"][$id_obat] = [
+                    "nama_obat" => $data_obat["nama_obat"],
+                    "harga_jual" => $data_obat["harga_jual"],
+                    "jumlah" => $jumlah
+                ];
+            }
+
+            $_SESSION["pesan_keranjang"] =
+                htmlspecialchars($data_obat["nama_obat"]) .
+                " berhasil dimasukkan ke keranjang!";
+
+            $_SESSION["status_keranjang"] = "berhasil";
+        }
+    }
+
+    // KEMBALI KE KATALOG DENGAN FILTER YANG SAMA
     $parameter = [];
 
-    if ($keyword_redirect != "") {
+    if ($keyword_redirect !== "") {
         $parameter["keyword"] = $keyword_redirect;
     }
 
-    if ($kategori_redirect != "") {
+    if ($kategori_redirect !== "") {
         $parameter["kategori"] = $kategori_redirect;
     }
 
@@ -114,30 +125,30 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["tambah_keranjang"])) {
     exit;
 }
 
-// Pencarian dan filter kategori
-$keyword = mysqli_real_escape_string($conn, $_GET["keyword"] ?? "");
-$id_kategori = mysqli_real_escape_string($conn, $_GET["kategori"] ?? "");
+// AMBIL NOTIFIKASI KERANJANG
 
-// Mengambil kategori obat
+$pesan_keranjang = $_SESSION["pesan_keranjang"] ?? "";
+$status_keranjang = $_SESSION["status_keranjang"] ?? "";
+
+unset($_SESSION["pesan_keranjang"]);
+unset($_SESSION["status_keranjang"]);
+
+
+// PENCARIAN DAN FILTER KATEGORI
+
+$keyword = trim($_GET["keyword"] ?? "");
+$kategori_filter = $_GET["kategori"] ?? "";
+
+// AMBIL DATA KATEGORI
 $query_kategori = mysqli_query($conn, "
     SELECT id_kategori, kategori
     FROM Kategori_Obat
     ORDER BY kategori ASC
 ");
 
-// Kondisi pencarian
-$where = "WHERE 1=1";
+// AMBIL DATA OBAT DAN STOK BATCH
 
-if ($keyword != "") {
-    $where .= " AND o.nama_obat LIKE '%$keyword%'";
-}
-
-if ($id_kategori != "") {
-    $where .= " AND o.id_kategori = '$id_kategori'";
-}
-
-// Mengambil daftar obat dan total stok
-$query_obat = mysqli_query($conn, "
+$sql = "
     SELECT
         o.id_obat,
         o.id_kategori,
@@ -148,6 +159,7 @@ $query_obat = mysqli_query($conn, "
         o.harga_jual,
         o.foto_obat,
         k.kategori,
+
         (
             SELECT COALESCE(SUM(b.stok_tersisa), 0)
             FROM Detail_Pembelian dp
@@ -155,28 +167,68 @@ $query_obat = mysqli_query($conn, "
                 ON dp.id_detail_pembelian = b.id_detail_pembelian
             WHERE dp.id_obat = o.id_obat
         ) AS stok
+
     FROM Obat o
+
     LEFT JOIN Kategori_Obat k
         ON o.id_kategori = k.id_kategori
-    $where
-    ORDER BY o.nama_obat ASC
-");
 
-if (!$query_obat) {
-    die("Query obat gagal: " . mysqli_error($conn));
+    WHERE 1 = 1
+";
+
+$parameter = [];
+$tipe_parameter = "";
+
+if ($keyword !== "") {
+    $sql .= " AND (
+        o.nama_obat LIKE ?
+        OR o.jenis_obat LIKE ?
+        OR o.fungsi_obat LIKE ?
+    ) ";
+
+    $cari = "%" . $keyword . "%";
+
+    $parameter[] = $cari;
+    $parameter[] = $cari;
+    $parameter[] = $cari;
+
+    $tipe_parameter .= "sss";
 }
 
-// Pesan tambah keranjang
-$pesan = $_SESSION["pesan_keranjang"] ?? null;
-unset($_SESSION["pesan_keranjang"]);
+if ($kategori_filter !== "") {
+    $sql .= " AND o.id_kategori = ? ";
+
+    $parameter[] = $kategori_filter;
+    $tipe_parameter .= "s";
+}
+
+$sql .= " ORDER BY o.nama_obat ASC";
+
+$query_obat = mysqli_prepare($conn, $sql);
+
+if (!empty($parameter)) {
+    mysqli_stmt_bind_param(
+        $query_obat,
+        $tipe_parameter,
+        ...$parameter
+    );
+}
+
+mysqli_stmt_execute($query_obat);
+
+$hasil_obat = mysqli_stmt_get_result($query_obat);
+
 ?>
 
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Katalog Obat | PharmaTrack</title>
+
     <link rel="stylesheet" href="../assets/css/katalog.css">
 </head>
 
@@ -184,25 +236,26 @@ unset($_SESSION["pesan_keranjang"]);
 
 <div class="dashboard-layout">
 
-    <!-- SIDEBAR -->
+    //sidebar
+
     <aside class="sidebar">
 
-        <div class="sidebar-brand">
-            <img src="../assets/images/logo.png" alt="Logo PharmaTrack">
-            <div>
-                <h2>PharmaTrack</h2>
-                <span>Pharmacy Store</span>
-            </div>
-        </div>
+    <div class="sidebar-logo">
+        <img src="../assets/images/logo.png" alt="Logo PharmaTrack">
 
-        <div class="sidebar-divider"></div>
+        <h2>PharmaTrack</h2>
+        <span>Pharmacy Store</span>
+    </div>
 
-        <p class="sidebar-label">MENU UTAMA</p>
+    <div class="sidebar-divider"></div>
 
-        <nav class="sidebar-menu">
+    <p class="sidebar-label">MENU UTAMA</p>
+
+    <nav class="sidebar-menu">
+
             <a href="dashboard.php" class="menu-item">
                 <span class="menu-icon">🏠</span>
-                <span>Beranda</span>
+                <span>Dashboard</span>
             </a>
 
             <a href="katalog_obat.php" class="menu-item active">
@@ -217,79 +270,89 @@ unset($_SESSION["pesan_keranjang"]);
 
             <a href="pemesanan.php" class="menu-item">
                 <span class="menu-icon">📋</span>
-                <span>Pesanan Saya</span>
+                <span>Pemesanan</span>
             </a>
-        </nav>
+    </nav>
 
-        <div class="sidebar-footer">
-            <p>PharmaTrack</p>
-            <span>Care for Your Health</span>
-        </div>
+    <div class="sidebar-footer">
+        <p>PharmaTrack</p>
+        <span>Sejak 2024</span>
+    </div>
 
-    </aside>
+</aside>
 
-    <!-- MAIN CONTENT -->
+
     <main class="main-content">
 
         <!-- TOPBAR -->
-        <div class="topbar">
-            <p>Katalog Obat</p>
+
+        <header class="topbar">
+
+            <div class="topbar-title">
+                <h2>Katalog Obat</h2>
+                <p>Temukan obat yang kamu butuhkan</p>
+            </div>
 
             <div class="pelanggan-dropdown">
-                <button type="button" class="pelanggan-button">
-                    <div class="pelanggan-avatar">P</div>
-                    <span>Pelanggan</span>
-                    <span>⌄</span>
-                </button>
+
+                <div class="pelanggan-profile">
+
+                    <div class="profile-avatar">
+                        P
+                    </div>
+
+                    <div class="profile-info">
+                        <strong>
+                            <?= htmlspecialchars($_SESSION["nama_lengkap"] ?? "Pelanggan"); ?>
+                        </strong>
+
+                        <span>Pelanggan</span>
+                    </div>
+
+                </div>
 
                 <div class="dropdown-menu">
-                    <a href="profil.php">Profil</a>
+                    <a href="profil.php">Profil Saya</a>
                     <a href="../auth/logout.php">Logout</a>
                 </div>
-            </div>
-        </div>
 
-        <div class="catalog-container">
+            </div>
+
+        </header>
+
+        <section class="catalog-container">
 
             <!-- HERO -->
-            <section class="catalog-hero">
-                <div class="hero-content">
-                    <span class="hero-label">PHARMATRACK PHARMACY</span>
-                    <h1>Temukan Obat yang<br>Anda Butuhkan</h1>
+
+            <div class="catalog-hero">
+
+                <div>
+                    <h1>Temukan Obat yang Kamu Butuhkan</h1>
+
                     <p>
-                        Jelajahi berbagai pilihan obat dengan mudah.
-                        Temukan kebutuhan kesehatanmu di sini!
+                        Pilih berbagai produk kesehatan yang tersedia
+                        di PharmaTrack.
                     </p>
                 </div>
 
-                <div class="hero-decoration">💊</div>
-            </section>
+            </div>
 
             <!-- JUDUL KATALOG -->
-            <section class="catalog-heading">
+
+            <div class="catalog-heading">
+
                 <div>
-                    <span class="section-label">OUR COLLECTION</span>
-                    <h2>Katalog Obat</h2>
-                    <p>Pilih obat sesuai kebutuhanmu.</p>
+                    <h2>Daftar Obat</h2>
+                    <p>Temukan produk sesuai kebutuhanmu</p>
                 </div>
 
-                <span class="product-count">
-                    <?= mysqli_num_rows($query_obat); ?> produk ditemukan
-                </span>
-            </section>
-
-            <!-- PESAN -->
-            <?php if ($pesan) : ?>
-                <div class="cart-notification <?= $pesan["jenis"] == "success" ? "success" : "error"; ?>">
-                    <?= $pesan["isi"]; ?>
-                </div>
-            <?php endif; ?>
+            </div>
 
             <!-- PENCARIAN -->
-            <section class="catalog-tools">
 
-                <form action="katalog_obat.php" method="GET" class="search-form">
-                    <span>🔎</span>
+            <div class="search-section">
+
+                <form method="GET" action="katalog_obat.php" class="search-form">
 
                     <input
                         type="text"
@@ -298,162 +361,183 @@ unset($_SESSION["pesan_keranjang"]);
                         value="<?= htmlspecialchars($keyword); ?>"
                     >
 
-                    <?php if ($id_kategori != "") : ?>
+                    <?php if ($kategori_filter !== "") : ?>
                         <input
                             type="hidden"
                             name="kategori"
-                            value="<?= htmlspecialchars($id_kategori); ?>"
+                            value="<?= htmlspecialchars($kategori_filter); ?>"
                         >
                     <?php endif; ?>
 
-                    <button type="submit">Cari</button>
+                    <button type="submit">
+                        Cari Obat
+                    </button>
+
                 </form>
 
-            </section>
+            </div>
 
-            <!-- KATEGORI -->
-            <section class="category-section">
-                <h3>Kategori Obat</h3>
+            <!-- FILTER KATEGORI -->
 
-                <div class="category-list">
+            <div class="category-section">
+
+                <a
+                    href="katalog_obat.php<?= $keyword !== "" ? "?keyword=" . urlencode($keyword) : ""; ?>"
+                    class="category-chip <?= $kategori_filter === "" ? "active" : ""; ?>"
+                >
+                    Semua Obat
+                </a>
+
+                <?php while ($kategori = mysqli_fetch_assoc($query_kategori)) : ?>
 
                     <a
-                        href="katalog_obat.php<?= $keyword != "" ? "?keyword=" . urlencode($keyword) : ""; ?>"
-                        class="category-chip <?= $id_kategori == "" ? "selected" : ""; ?>"
+                        href="katalog_obat.php?<?= http_build_query([
+                            "keyword" => $keyword,
+                            "kategori" => $kategori["id_kategori"]
+                        ]); ?>"
+                        class="category-chip <?= $kategori_filter == $kategori["id_kategori"] ? "active" : ""; ?>"
                     >
-                        Semua Obat
+                        <?= htmlspecialchars($kategori["kategori"]); ?>
                     </a>
 
-                    <?php while ($kategori = mysqli_fetch_assoc($query_kategori)) : ?>
-                        <a
-                            href="katalog_obat.php?kategori=<?= urlencode($kategori["id_kategori"]); ?><?= $keyword != "" ? "&keyword=" . urlencode($keyword) : ""; ?>"
-                            class="category-chip <?= $id_kategori == $kategori["id_kategori"] ? "selected" : ""; ?>"
-                        >
-                            <?= htmlspecialchars($kategori["kategori"]); ?>
-                        </a>
-                    <?php endwhile; ?>
+                <?php endwhile; ?>
 
-                </div>
-            </section>
+            </div>
 
-            <!-- DAFTAR OBAT -->
-            <section class="product-section">
+            <!-- DAFTAR PRODUK -->
+
+            <div class="product-section">
 
                 <div class="product-grid">
 
-                    <?php if (mysqli_num_rows($query_obat) > 0) : ?>
+                    <?php if (mysqli_num_rows($hasil_obat) > 0) : ?>
 
-                        <?php while ($obat = mysqli_fetch_assoc($query_obat)) : ?>
+                        <?php while ($obat = mysqli_fetch_assoc($hasil_obat)) : ?>
 
                             <article class="product-card">
 
-                                <div class="product-image">
+                                <!-- FOTO PRODUK -->
 
-                                    <?php if (!empty($obat["foto_obat"])) : ?>
-                                        <img
-                                            src="../assets/images/obat/<?= htmlspecialchars($obat["foto_obat"]); ?>"
-                                            alt="<?= htmlspecialchars($obat["nama_obat"]); ?>"
-                                        >
-                                    <?php else : ?>
-                                        <img
-                                            src="../assets/images/logo.png"
-                                            alt="Foto obat tidak tersedia"
-                                        >
-                                    <?php endif; ?>
+                                <a
+                                    href="detail_obat.php?id=<?= urlencode($obat["id_obat"]); ?>"
+                                    class="product-detail-link"
+                                >
 
-                                    <span class="product-category">
-                                        <?= htmlspecialchars($obat["kategori"] ?? "Umum"); ?>
-                                    </span>
+                                    <div class="product-image">
 
-                                </div>
+                                        <?php if (!empty($obat["foto_obat"])) : ?>
+
+                                            <img
+                                                src="../assets/images/obat/<?= htmlspecialchars($obat["foto_obat"]); ?>"
+                                                alt="<?= htmlspecialchars($obat["nama_obat"]); ?>"
+                                            >
+
+                                        <?php else : ?>
+
+                                            <img
+                                                src="../assets/images/logo.png"
+                                                alt="Foto obat tidak tersedia"
+                                            >
+
+                                        <?php endif; ?>
+
+                                        <span class="product-category">
+                                            <?= htmlspecialchars($obat["kategori"] ?? "Umum"); ?>
+                                        </span>
+
+                                    </div>
+
+                                </a>
+
+                                <!-- INFORMASI PRODUK -->
 
                                 <div class="product-info">
 
                                     <h3>
-                                        <?= htmlspecialchars($obat["nama_obat"]); ?>
+                                        <a
+                                            href="detail_obat.php?id=<?= urlencode($obat["id_obat"]); ?>"
+                                            class="product-name-link"
+                                        >
+                                            <?= htmlspecialchars($obat["nama_obat"]); ?>
+                                        </a>
                                     </h3>
 
                                     <p class="product-type">
-                                        <?= htmlspecialchars($obat["jenis_obat"]); ?>
+                                        <?= htmlspecialchars($obat["jenis_obat"] ?? "-"); ?>
                                     </p>
 
                                     <p class="product-function">
-                                        <?= htmlspecialchars($obat["fungsi_obat"]); ?>
+                                        <?= htmlspecialchars($obat["fungsi_obat"] ?? "-"); ?>
                                     </p>
 
                                     <div class="product-bottom">
 
-                                        <div>
-                                            <span class="price-label">Harga</span>
-                                            <p class="product-price">
-                                                Rp<?= number_format($obat["harga_jual"], 0, ",", "."); ?>
-                                            </p>
+                                        <div class="product-price">
+                                            Rp <?= number_format($obat["harga_jual"], 0, ",", "."); ?>
                                         </div>
 
-                                        <?php if ($obat["stok"] > 0) : ?>
-                                            <span class="stock available">
-                                                Stok <?= number_format($obat["stok"]); ?>
-                                            </span>
-                                        <?php else : ?>
-                                            <span class="stock empty">
-                                                Habis
-                                            </span>
-                                        <?php endif; ?>
+                                        <div class="product-stock">
+                                            Stok: <?= number_format($obat["stok"], 0, ",", "."); ?>
+                                        </div>
 
                                     </div>
 
-                                    <!-- FORM TAMBAH KE KERANJANG -->
-                                    <?php if ($obat["stok"] > 0) : ?>
+                                    <!-- TOMBOL LIHAT DETAIL -->
 
-                                        <form action="katalog_obat.php" method="POST" class="add-cart-form">
+                                    <a
+                                        href="detail_obat.php?id=<?= urlencode($obat["id_obat"]); ?>"
+                                        class="btn-detail-product"
+                                    >
+                                        Lihat Detail Produk
+                                    </a>
+
+                                    <!-- FORM TAMBAH KERANJANG -->
+
+                                    <form method="POST" class="add-cart-form">
+
+                                        <input
+                                            type="hidden"
+                                            name="id_obat"
+                                            value="<?= htmlspecialchars($obat["id_obat"]); ?>"
+                                        >
+
+                                        <input
+                                            type="hidden"
+                                            name="keyword"
+                                            value="<?= htmlspecialchars($keyword); ?>"
+                                        >
+
+                                        <input
+                                            type="hidden"
+                                            name="kategori"
+                                            value="<?= htmlspecialchars($kategori_filter); ?>"
+                                        >
+
+                                        <div class="quantity-control">
+
+                                            <label>Jumlah:</label>
 
                                             <input
-                                                type="hidden"
-                                                name="id_obat"
-                                                value="<?= htmlspecialchars($obat["id_obat"]); ?>"
+                                                type="number"
+                                                name="jumlah"
+                                                value="1"
+                                                min="1"
+                                                max="<?= (int) $obat["stok"]; ?>"
+                                                <?= $obat["stok"] <= 0 ? "disabled" : ""; ?>
                                             >
 
-                                            <input
-                                                type="hidden"
-                                                name="keyword"
-                                                value="<?= htmlspecialchars($keyword); ?>"
-                                            >
+                                        </div>
 
-                                            <input
-                                                type="hidden"
-                                                name="kategori"
-                                                value="<?= htmlspecialchars($id_kategori); ?>"
-                                            >
-
-                                            <div class="quantity-control">
-                                                <label>Jumlah:</label>
-                                                <input
-                                                    type="number"
-                                                    name="jumlah"
-                                                    value="1"
-                                                    min="1"
-                                                    max="<?= (int) $obat["stok"]; ?>"
-                                                    required
-                                                >
-                                            </div>
-
-                                            <button
-                                                type="submit"
-                                                name="tambah_keranjang"
-                                                class="btn-add-cart"
-                                            >
-                                                🛒 Tambah ke Keranjang
-                                            </button>
-
-                                        </form>
-
-                                    <?php else : ?>
-
-                                        <button type="button" class="btn-add-cart disabled" disabled>
-                                            Stok Habis
+                                        <button
+                                            type="submit"
+                                            name="tambah_keranjang"
+                                            class="btn-add-cart"
+                                            <?= $obat["stok"] <= 0 ? "disabled" : ""; ?>
+                                        >
+                                            <?= $obat["stok"] <= 0 ? "Stok Habis" : "Tambah ke Keranjang"; ?>
                                         </button>
 
-                                    <?php endif; ?>
+                                    </form>
 
                                 </div>
 
@@ -464,28 +548,74 @@ unset($_SESSION["pesan_keranjang"]);
                     <?php else : ?>
 
                         <div class="empty-product">
-                            <span>🔍</span>
-                            <h3>Obat tidak ditemukan</h3>
-                            <p>Coba gunakan kata kunci atau kategori lainnya.</p>
-                            <a href="katalog_obat.php">Lihat Semua Obat</a>
+                            <h3>Obat Tidak Ditemukan</h3>
+
+                            <p>
+                                Maaf, obat yang kamu cari belum tersedia.
+                                Coba gunakan kata kunci lainnya.
+                            </p>
+
                         </div>
 
                     <?php endif; ?>
 
                 </div>
 
-            </section>
+            </div>
 
-        </div>
+        </section>
+
 
         <footer class="footer">
-            <p>&copy; 2026 PharmaTrack. All Rights Reserved.</p>
-            <span>Care for Your Health 💗</span>
+            <p>&copy; 2026 PharmaTrack. Semua Hak Dilindungi.</p>
         </footer>
 
     </main>
 
 </div>
 
+<?php if (!empty($pesan_keranjang)) : ?>
+
+    <div class="cart-popup-overlay" id="cartPopup">
+
+        <div class="cart-popup">
+
+            <div class="cart-popup-icon <?= $status_keranjang === "berhasil" ? "success" : "failed"; ?>">
+
+                <?= $status_keranjang === "berhasil" ? "✓" : "!"; ?>
+
+            </div>
+
+            <h3>
+                <?= $status_keranjang === "berhasil" ? "Berhasil!" : "Perhatian!"; ?>
+            </h3>
+
+            <p>
+                <?= htmlspecialchars($pesan_keranjang); ?>
+            </p>
+
+            <button type="button" onclick="tutupPopupKeranjang()">
+                Oke, Mengerti
+            </button>
+
+        </div>
+
+    </div>
+
+<?php endif; ?>
+
+<script>
+function tutupPopupKeranjang() {
+
+    const popup = document.getElementById("cartPopup");
+
+    if (popup) {
+        popup.remove();
+    }
+
+}
+</script>
+
 </body>
 </html>
+

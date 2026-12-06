@@ -690,6 +690,47 @@ function statusClass($status = "")
 
 </div>
 
+
+<script>
+function bukaDetail(id) {
+    const modal = document.getElementById("detail-" + id);
+
+    if (modal) {
+        modal.classList.add("show");
+        document.body.style.overflow = "hidden";
+    }
+}
+
+function tutupDetail(id) {
+    const modal = document.getElementById("detail-" + id);
+
+    if (modal) {
+        modal.classList.remove("show");
+        document.body.style.overflow = "";
+    }
+}
+
+document.querySelectorAll(".detail-modal").forEach(function(modal) {
+    modal.addEventListener("click", function(event) {
+        if (event.target === modal) {
+            modal.classList.remove("show");
+            document.body.style.overflow = "";
+        }
+    });
+});
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        document.querySelectorAll(".detail-modal.show").forEach(function(modal) {
+            modal.classList.remove("show");
+        });
+
+        document.body.style.overflow = "";
+    }
+});
+</script>
+
+
 </body>
 </html>
 
