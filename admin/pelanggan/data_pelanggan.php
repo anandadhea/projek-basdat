@@ -3,10 +3,10 @@
 session_start();
 require_once __DIR__ . "/../../config/koneksi.php";
 
-// Mengambil data akun pelanggan dan profilnya
+// Mengambil data pelanggan dari database
 $query = mysqli_query($conn, "
     SELECT
-        u.id_pelanggan,
+        u.id_user,
         u.nama,
         u.username,
         u.email,
@@ -19,12 +19,14 @@ $query = mysqli_query($conn, "
     FROM Users u
     LEFT JOIN Pelanggan p ON u.id_user = p.id_user
     WHERE u.role = 'Pelanggan'
-    ORDER BY u.id_pelanggan DESC
+    ORDER BY u.id_user DESC
 ");
 
 if (!$query) {
     die("Query gagal: " . mysqli_error($conn));
 }
+
+$total_pelanggan = mysqli_num_rows($query);
 ?>
 
 <!DOCTYPE html>
@@ -40,6 +42,7 @@ if (!$query) {
 
 <div class="container">
 
+    <!-- SIDEBAR -->
     <aside class="sidebar">
         <div class="logo">
             <h2>PharmaTrack</h2>
@@ -60,6 +63,7 @@ if (!$query) {
         </nav>
     </aside>
 
+    <!-- MAIN CONTENT -->
     <main class="main-content">
 
         <header class="header">
@@ -73,7 +77,7 @@ if (!$query) {
                 <h2>Daftar Pelanggan</h2>
 
                 <div class="total">
-                    Total Pelanggan: <?php echo mysqli_num_rows($query); ?>
+                    Total Pelanggan: <?php echo $total_pelanggan; ?>
                 </div>
             </div>
 
@@ -92,23 +96,35 @@ if (!$query) {
                     </thead>
 
                     <tbody>
-                        <?php if (mysqli_num_rows($query) > 0) { ?>
+
+                        <?php if ($total_pelanggan > 0) { ?>
 
                             <?php $no = 1; ?>
 
                             <?php while ($data = mysqli_fetch_assoc($query)) { ?>
+
                                 <tr>
                                     <td><?php echo $no++; ?></td>
 
-                                    <td><?php echo htmlspecialchars($data['id_pelanggan']); ?></td>
+                                    <td>
+                                        <?php echo htmlspecialchars($data['id_user']); ?>
+                                    </td>
 
-                                    <td><?php echo htmlspecialchars($data['nama']); ?></td>
+                                    <td>
+                                        <?php echo htmlspecialchars($data['nama']); ?>
+                                    </td>
 
-                                    <td><?php echo htmlspecialchars($data['username']); ?></td>
+                                    <td>
+                                        <?php echo htmlspecialchars($data['username']); ?>
+                                    </td>
 
-                                    <td><?php echo htmlspecialchars($data['email']); ?></td>
+                                    <td>
+                                        <?php echo htmlspecialchars($data['email']); ?>
+                                    </td>
 
-                                    <td><?php echo htmlspecialchars($data['jenis_kelamin'] ?? '-'); ?></td>
+                                    <td>
+                                        <?php echo htmlspecialchars($data['jenis_kelamin'] ?? '-'); ?>
+                                    </td>
 
                                     <td>
                                         <?php
@@ -126,6 +142,7 @@ if (!$query) {
                                         ?>
                                     </td>
                                 </tr>
+
                             <?php } ?>
 
                         <?php } else { ?>
@@ -137,6 +154,7 @@ if (!$query) {
                             </tr>
 
                         <?php } ?>
+
                     </tbody>
                 </table>
             </div>
@@ -144,6 +162,7 @@ if (!$query) {
         </section>
 
     </main>
+
 </div>
 
 </body>
