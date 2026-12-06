@@ -1,102 +1,179 @@
-
 <?php
 session_start();
 require_once __DIR__ . "/../config/koneksi.php";
+
+// Mengaktifkan laporan error MySQL
+mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
 $pesan = "";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-    $nama = trim($_POST["nama"]);
-    $username = trim($_POST["username"]);
-    $email = trim($_POST["email"]);
-    $password = $_POST["password"];
-    $jenis_kelamin = $_POST["jenis_kelamin"];
-    $no_telepon = trim($_POST["no_telepon"]);
-    $provinsi = trim($_POST["provinsi"]);
-    $kabupaten = trim($_POST["kabupaten"]);
-    $kecamatan = trim($_POST["kecamatan"]);
-    $desa = trim($_POST["desa"]);
-    $nama_jalan = trim($_POST["nama_jalan"]);
+    $nama = trim($_POST["nama"] ?? "");
+    $username = trim($_POST["username"] ?? "");
+    $email = trim($_POST["email"] ?? "");
+    $password = $_POST["password"] ?? "";
+    $jenis_kelamin = $_POST["jenis_kelamin"] ?? "";
+    $no_telepon = trim($_POST["no_telepon"] ?? "");
+    $provinsi = trim($_POST["provinsi"] ?? "");
+    $kabupaten = trim($_POST["kabupaten"] ?? "");
+    $kecamatan = trim($_POST["kecamatan"] ?? "");
+    $desa = trim($_POST["desa"] ?? "");
+    $nama_jalan = trim($_POST["nama_jalan"] ?? "");
 
-    // Cek username dan email
-    $cek = mysqli_prepare($conn,
-        "SELECT id_user FROM Users WHERE username = ? OR email = ?"
-    );
-    mysqli_stmt_bind_param($cek, "ss", $username, $email);
-    mysqli_stmt_execute($cek);
-    $hasil = mysqli_stmt_get_result($cek);
+    // CEK DATA KOSONG
+    if (
+        $nama == "" || $username == "" || $email == "" ||
+        $password == "" || $jenis_kelamin == "" ||
+        $no_telepon == "" || $provinsi == "" ||
+        $kabupaten == "" || $kecamatan == "" ||
+        $desa == "" || $nama_jalan == ""
+    ) {
+        $pesan = "Semua data wajib diisi.";
 
-    if (mysqli_num_rows($hasil) > 0) {
-        $pesan = "Username atau email sudah digunakan.";
     } else {
 
-        // Membuat ID otomatis
-        mysqli_begin_transaction($conn);
-
         try {
-            $hasil_id = mysqli_query($conn,
-                "SELECT MAX(CAST(SUBSTRING(id_user, 2) AS UNSIGNED)) AS nomor
-                 FROM Users WHERE id_user LIKE 'U%'"
-            );
-            $data_id = mysqli_fetch_assoc($hasil_id);
-            $nomor_user = (int) $data_id["nomor"] + 1;
-            $id_user = "U" . str_pad($nomor_user, 3, "0", STR_PAD_LEFT);
 
-            $hasil_pelanggan = mysqli_query($conn,
-                "SELECT MAX(CAST(SUBSTRING(id_pelanggan, 2) AS UNSIGNED)) AS nomor
-                 FROM Pelanggan WHERE id_pelanggan LIKE 'P%'"
-            );
-            $data_pelanggan = mysqli_fetch_assoc($hasil_pelanggan);
-            $nomor_pelanggan = (int) $data_pelanggan["nomor"] + 1;
-            $id_pelanggan = "P" . str_pad($nomor_pelanggan, 3, "0", STR_PAD_LEFT);
-
-            // Enkripsi password
-            $password_hash = password_hash($password, PASSWORD_DEFAULT);
-
-            // Simpan ke tabel Users
-            $query_user = mysqli_prepare($conn,
-                "INSERT INTO Users
-                (id_user, nama, username, email, password, role)
-                VALUES (?, ?, ?, ?, ?, 'Pelanggan')"
+            // CEK USERNAME DAN EMAIL
+            $cek = mysqli_prepare(
+                $conn,
+                "SELECT id_user FROM Users
+                 WHERE username = ? OR email = ?"
             );
 
-            mysqli_stmt_bind_param(
-                $query_user, "sssss",
-                $id_user, $nama, $username, $email, $password_hash
-            );
+            mysqli_stmt_bind_param($cek, "ss", $username, $email);
+            mysqli_stmt_execute($cek);
 
-            if (!mysqli_stmt_execute($query_user)) {
-                throw new Exception("Gagal menyimpan akun.");
+            $hasil = mysqli_stmt_get_result($cek);
+
+            if (mysqli_num_rows($hasil) > 0) {
+
+                $pesan = "Username atau email sudah digunakan.";
+
+            } else {
+
+                // MEMULAI TRANSAKSI
+                mysqli_begin_transaction($conn);
+
+                try {
+
+                    // MEMBUAT ID USER OTOMATIS
+                    $hasil_id = mysqli_query(
+                        $conn,
+                        "SELECT MAX(CAST(SUBSTRING(id_user, 2) AS UNSIGNED)) AS nomor
+                         FROM Users
+                         WHERE id_user LIKE 'U%'"
+                    );
+
+                    $data_id = mysqli_fetch_assoc($hasil_id);
+
+                    $nomor_user = (int) ($data_id["nomor"] ?? 0) + 1;
+
+                    $id_user = "U" . str_pad(
+                        $nomor_user,
+                        3,
+                        "0",
+                        STR_PAD_LEFT
+                    );
+
+                    // MEMBUAT ID PELANGGAN OTOMATIS
+                    $hasil_pelanggan = mysqli_query(
+                        $conn,
+                        "SELECT MAX(CAST(SUBSTRING(id_pelanggan, 2) AS UNSIGNED)) AS nomor
+                         FROM Pelanggan
+                         WHERE id_pelanggan LIKE 'P%'"
+                    );
+
+                    $data_pelanggan = mysqli_fetch_assoc($hasil_pelanggan);
+
+                    $nomor_pelanggan = (int) ($data_pelanggan["nomor"] ?? 0) + 1;
+
+                    $id_pelanggan = "P" . str_pad(
+                        $nomor_pelanggan,
+                        3,
+                        "0",
+                        STR_PAD_LEFT
+                    );
+
+                    // ENKRIPSI PASSWORD
+                    $password_hash = password_hash(
+                        $password,
+                        PASSWORD_DEFAULT
+                    );
+
+                    // SIMPAN KE TABEL USERS
+                    $query_user = mysqli_prepare(
+                        $conn,
+                        "INSERT INTO Users
+                        (id_user, nama, username, email, password, role)
+                        VALUES (?, ?, ?, ?, ?, 'Pelanggan')"
+                    );
+
+                    mysqli_stmt_bind_param(
+                        $query_user,
+                        "sssss",
+                        $id_user,
+                        $nama,
+                        $username,
+                        $email,
+                        $password_hash
+                    );
+
+                    mysqli_stmt_execute($query_user);
+
+                    // SIMPAN KE TABEL PELANGGAN
+                    $query_pelanggan = mysqli_prepare(
+                        $conn,
+                        "INSERT INTO Pelanggan
+                        (
+                            id_pelanggan,
+                            id_user,
+                            jenis_kelamin,
+                            no_telepon,
+                            provinsi,
+                            kabupaten,
+                            kecamatan,
+                            desa,
+                            nama_jalan
+                        )
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"
+                    );
+
+                    mysqli_stmt_bind_param(
+                        $query_pelanggan,
+                        "sssssssss",
+                        $id_pelanggan,
+                        $id_user,
+                        $jenis_kelamin,
+                        $no_telepon,
+                        $provinsi,
+                        $kabupaten,
+                        $kecamatan,
+                        $desa,
+                        $nama_jalan
+                    );
+
+                    mysqli_stmt_execute($query_pelanggan);
+
+                    // JIKA SEMUA BERHASIL
+                    mysqli_commit($conn);
+
+                    header("Location: login.php?daftar=berhasil");
+                    exit;
+
+                } catch (Throwable $e) {
+
+                    // JIKA GAGAL, BATALKAN TRANSAKSI
+                    mysqli_rollback($conn);
+
+                    $pesan = "Pendaftaran gagal: " . $e->getMessage();
+                }
             }
 
-            // Simpan ke tabel Pelanggan
-            $query_pelanggan = mysqli_prepare($conn,
-                "INSERT INTO Pelanggan
-                (id_pelanggan, id_user, jenis_kelamin, no_telepon,
-                 provinsi, kabupaten, kecamatan, desa, nama_jalan)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"
-            );
+        } catch (Throwable $e) {
 
-            mysqli_stmt_bind_param(
-                $query_pelanggan, "sssssssss",
-                $id_pelanggan, $id_user, $jenis_kelamin,
-                $no_telepon, $provinsi, $kabupaten,
-                $kecamatan, $desa, $nama_jalan
-            );
-
-            if (!mysqli_stmt_execute($query_pelanggan)) {
-                throw new Exception("Gagal menyimpan data pelanggan.");
-            }
-
-            mysqli_commit($conn);
-
-            header("Location: login.php?daftar=berhasil");
-            exit;
-
-        } catch (Exception $e) {
-            mysqli_rollback($conn);
-            $pesan = "Pendaftaran gagal. Silakan coba kembali.";
+            $pesan = "Terjadi kesalahan: " . $e->getMessage();
         }
     }
 }
@@ -121,6 +198,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <p class="register-description">
                 Yuk buat akun PharmaTrack untuk menikmati kemudahan pembelian obat
             </p>
+
+            <?php if (!empty($pesan)) : ?>
+                <div class="error-message">
+                    <?= htmlspecialchars($pesan); ?>
+                </div>
+            <?php endif; ?>
 
             <form action="" method="POST">
 
