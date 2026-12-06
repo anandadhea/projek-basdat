@@ -98,7 +98,7 @@ unset($_SESSION["error_checkout"]);
 
             <div>
                 <h2>PharmaTrack</h2>
-                <span>APOTEK ONLINE</span>
+                <span>Pharmacy Store</span>
             </div>
         </div>
 
