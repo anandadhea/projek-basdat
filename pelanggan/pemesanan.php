@@ -472,20 +472,25 @@ function statusClass($status = "")
 
                                     <div class="order-payment-total">
                                         <span>Jumlah Pembayaran</span>
-                                            <strong>
-                                                <?= $pesanan["jumlah_pembayaran"] !== null
-                                                ? rupiah($pesanan["jumlah_pembayaran"])
-                                                : "-"; ?>
-                                            </strong>
+
+                                        <strong>
+                                            <?= $pesanan["jumlah_pembayaran"] !== null
+                                            ? rupiah($pesanan["jumlah_pembayaran"])
+                                            : "-"; ?>
+                                        </strong>
                                     </div>
 
-                                    <button type="button" class="btn-detail-order" onclick="bukaDetail('<?= e($id_pemesanan); ?>')">
-                                        Lihat Detail
-                                    </button>
+                                        <button type="button" class="btn-detail-order" onclick="bukaDetail('<?= e($id_pemesanan); ?>')">Lihat Detail</button>
+
+                                            <?php if (empty($pesanan["metode_pembayaran"])) : ?>
+
+                                                <a href="pembayaran.php?id_pemesanan=<?= urlencode($id_pemesanan); ?>" class="btn-detail-order">💳 Pilih Pembayaran</a>
+
+                                            <?php endif; ?>
+
+                                    </div>
 
                                 </div>
-
-                            </div>
 
                         </div>
 

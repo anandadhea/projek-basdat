@@ -154,7 +154,7 @@ $total_menunggu = mysqli_num_rows($hasil);
                 <span>↗</span> Pengeluaran Stok
             </a>
 
-            <a href="pelanggan/data_pelanggan.php">
+            <a href="../pelanggan/data_pelanggan.php">
                 <span>♙</span> Data Pelanggan
             </a>
 

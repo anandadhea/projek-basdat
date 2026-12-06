@@ -1,7 +1,6 @@
-
 <?php
 session_start();
-require_once __DIR__ . "/../../config/koneksi.php";
+require_once __DIR__ . "/../config/koneksi.php";
 
 // Mengambil data pelanggan dari database
 $query = mysqli_query($conn, "
@@ -34,16 +33,19 @@ $total_pelanggan = mysqli_num_rows($query);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Data Pelanggan | PharmaTrack</title>
 
-    <link rel="stylesheet" href="../../assets/css/data_pelanggan.css">
+    <link rel="stylesheet" href="../assets/css/data_pelanggan.css">
 </head>
+
 <body>
 
 <div class="container">
 
     <!-- SIDEBAR -->
     <aside class="sidebar">
+
         <div class="logo">
             <h2>PharmaTrack</h2>
         </div>
@@ -51,38 +53,77 @@ $total_pelanggan = mysqli_num_rows($query);
         <p class="menu-title">MENU UTAMA</p>
 
         <nav>
-            <a href="../dashboard/index.php">Dashboard</a>
-            <a href="../obat/index.php">Data Obat</a>
-            <a href="../kategori/index.php">Kategori Obat</a>
-            <a href="../supplier/index.php">Data Supplier</a>
-            <a href="../stok/pembelian_stokObat.php">Pembelian Stok Obat</a>
-            <a href="../batch/batch_obat.php">Batch Obat</a>
-            <a href="../pemesanan/index.php">Data Pemesanan</a>
-            <a href="../stok/pengeluaran_stokObat.php">Pengeluaran Stok</a>
-            <a href="index.php" class="active">Data Pelanggan</a>
+
+            <a href="../admin/obat/data_obat.php">
+                <span>💊</span> Data Obat
+            </a>
+
+            <a href="../admin/kategori/data_kategori.php">
+                <span>▤</span> Kategori Obat
+            </a>
+
+            <a href="../admin/supplier/data_supplier.php">
+                <span>♧</span> Data Supplier
+            </a>
+
+            <a href="../admin/pembelian/data_pembelian.php">
+                <span>🛒</span> Pembelian Stok Obat
+            </a>
+
+            <a href="../admin/batch/data_batch.php">
+                <span>▣</span> Batch Obat
+            </a>
+
+            <a href="../admin/pemesanan/data_pemesanan.php">
+                <span>▤</span> Data Pemesanan
+            </a>
+
+            <a href="../admin/pengeluaran/data_pengeluaran.php">
+                <span>↗</span> Pengeluaran Stok
+            </a>
+
+            <a href="data_pelanggan.php" class="active">
+                <span>♙</span> Data Pelanggan
+            </a>
+
+            <a href="../admin/kelola_admin.php">
+                <span>♙</span> Kelola Admin
+            </a>
+
         </nav>
+
     </aside>
+
 
     <!-- MAIN CONTENT -->
     <main class="main-content">
 
+        <!-- HEADER -->
         <header class="header">
             <h1>Data Pelanggan</h1>
             <p>Informasi seluruh pelanggan yang sudah terdaftar di PharmaTrack.</p>
         </header>
 
+
+        <!-- CONTENT -->
         <section class="content">
 
             <div class="content-header">
+
                 <h2>Daftar Pelanggan</h2>
 
                 <div class="total">
                     Total Pelanggan: <?php echo $total_pelanggan; ?>
                 </div>
+
             </div>
 
+
+            <!-- TABLE -->
             <div class="table-container">
+
                 <table>
+
                     <thead>
                         <tr>
                             <th>No</th>
@@ -104,7 +145,10 @@ $total_pelanggan = mysqli_num_rows($query);
                             <?php while ($data = mysqli_fetch_assoc($query)) { ?>
 
                                 <tr>
-                                    <td><?php echo $no++; ?></td>
+
+                                    <td>
+                                        <?php echo $no++; ?>
+                                    </td>
 
                                     <td>
                                         <?php echo htmlspecialchars($data['id_user']); ?>
@@ -137,10 +181,13 @@ $total_pelanggan = mysqli_num_rows($query);
                                         ]);
 
                                         echo htmlspecialchars(
-                                            !empty($alamat) ? implode(', ', $alamat) : '-'
+                                            !empty($alamat)
+                                                ? implode(', ', $alamat)
+                                                : '-'
                                         );
                                         ?>
                                     </td>
+
                                 </tr>
 
                             <?php } ?>
@@ -156,7 +203,9 @@ $total_pelanggan = mysqli_num_rows($query);
                         <?php } ?>
 
                     </tbody>
+
                 </table>
+
             </div>
 
         </section>

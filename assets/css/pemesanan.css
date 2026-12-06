@@ -272,3 +272,133 @@ tbody tr:hover {
     }
 }
 
+.btn-konfirmasi {
+    background-color: #873535;
+    color: #FFFFFF;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+    white-space: nowrap;
+}
+
+.btn-konfirmasi:hover {
+    background-color: #642B2B;
+}
+
+.aksi-selesai {
+    color: #999999;
+    font-size: 14px;
+}
+
+.alert-pemesanan {
+    background-color: #F0E4DA;
+    color: #642B2B;
+    border: 1px solid #E8C9BA;
+    padding: 13px 17px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+.popup-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(40, 20, 20, 0.48);
+    backdrop-filter: blur(3px);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 20px;
+}
+
+.popup-overlay.show {
+    display: flex;
+}
+
+.popup-konfirmasi {
+    width: 100%;
+    max-width: 390px;
+    background: #FAF5EE;
+    border-radius: 17px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+}
+
+.popup-icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 18px;
+    background: #F0E4DA;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 32px;
+}
+
+.popup-konfirmasi h2 {
+    color: #642B2B;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.popup-konfirmasi p {
+    color: #765D56;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.popup-konfirmasi p strong {
+    color: #873535;
+}
+
+.popup-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.popup-actions button {
+    padding: 11px 17px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-batal {
+    background: #E8DCD2;
+    color: #642B2B;
+}
+
+.btn-batal:hover {
+    background: #DDC9BC;
+}
+
+.btn-popup-konfirmasi {
+    background: #873535;
+    color: white;
+}
+
+.btn-popup-konfirmasi:hover {
+    background: #642B2B;
+}
+
+@media (max-width: 420px) {
+    .popup-actions {
+        flex-direction: column;
+    }
+
+    .popup-actions button {
+        width: 100%;
+    }
+}
+

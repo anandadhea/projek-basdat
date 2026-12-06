@@ -69,7 +69,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -79,27 +79,57 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <body>
 
     <div class="login-container">
+
         <div class="login-card">
+
             <img src="../assets/images/logo.png" alt="Logo PharmaTrack">
 
             <h2>Login Admin</h2>
-            <p>Silahkan masuk menggunakan akun admin PharmaTrack</p>
+
+            <p class="login-description">
+                Silahkan masuk menggunakan akun admin PharmaTrack
+            </p>
 
             <?php if ($pesan != ""): ?>
-                <p class="pesan-error">
-                <?= htmlspecialchars($pesan); ?>
+
+                <p class="error-message">
+                    <?= htmlspecialchars($pesan, ENT_QUOTES, "UTF-8"); ?>
                 </p>
+
             <?php endif; ?>
 
             <form action="" method="POST">
+
                 <div class="form-group">
-                    <label for="username">Username atau Email</label>
-                    <input type="text" id="username" name="username" placeholder="Masukan username" required>
+
+                    <label for="username">
+                        Username atau Email
+                    </label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Masukkan username"
+                        required
+                    >
+
                 </div>
 
                 <div class="form-group">
-                    <label for="password">Password</label>
-                    <input type="password" id="password" name="password" placeholder="Masukan password" required>
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Masukkan password"
+                        required
+                    >
+
                 </div>
 
                 <button type="submit" class="btn-login">
@@ -109,11 +139,18 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             </form>
 
             <div class="register-link">
+
                 <p>Belum punya akun admin?</p>
-                <a href="register.php">Daftar sebagai Admin</a>
+
+                <a href="register.php">
+                    Daftar sebagai Admin
+                </a>
+
             </div>
 
-            <a href="../index.php" class="back-link">Kembali ke Beranda</a>
+            <a href="../index.php" class="back-link">
+                Kembali ke Beranda
+            </a>
 
         </div>
 

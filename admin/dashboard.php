@@ -117,7 +117,7 @@ $total_kadaluarsa = mysqli_fetch_assoc($query_kadaluarsa)["total"];
                     <span>↗</span> Pengeluaran Stok
                 </a>
 
-                <a href="pelanggan/pelanggan.php">
+                <a href="../pelanggan/data_pelanggan.php">
                     <span>♙</span> Data Pelanggan
                 </a>
 
