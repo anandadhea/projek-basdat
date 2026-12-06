@@ -1,9 +1,9 @@
-
 <?php
 session_start();
 require_once __DIR__ . "/../config/koneksi.php";
 
 $pesan = "";
+$login_berhasil = false;
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
@@ -52,8 +52,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $_SESSION["nama"] = $user["nama"];
             $_SESSION["role"] = $user["role"];
 
-            header("Location: dashboard.php");
-            exit;
+            $login_berhasil = true;
 
         } else {
 
@@ -117,6 +116,35 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         </div>
 
     </div>
+
+    <?php if ($login_berhasil) : ?>
+
+    <div class="success-overlay">
+        <div class="success-popup">
+
+            <div class="success-icon">✓</div>
+
+            <h3>Login Admin Berhasil!</h3>
+
+            <p>
+                Selamat datang kembali,
+                <?= htmlspecialchars($_SESSION["nama"], ENT_QUOTES, 'UTF-8'); ?>!
+                <br>
+                Kamu akan diarahkan ke dashboard Admin.
+            </p>
+
+            <div class="success-loading"></div>
+
+        </div>
+    </div>
+
+    <script>
+        setTimeout(function () {
+            window.location.href = "dashboard.php";
+        }, 1300);
+    </script>
+
+    <?php endif; ?>
     
 </body>
 </html>

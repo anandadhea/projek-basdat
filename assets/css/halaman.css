@@ -1,5 +1,3 @@
-
-
 * {
     margin: 0;
     padding: 0;
@@ -16,8 +14,6 @@ html {
     color: #442D2D;
     overflow-x: hidden;
 }
-
-/* NAVBAR */
 
 .home-page .navbar {
     width: 100%;
@@ -107,8 +103,6 @@ html {
     border-color: #A95050;
 }
 
-/* HERO SECTION */
-
 .home-page .hero {
     min-height: 570px;
     padding: 90px 10%;
@@ -116,6 +110,7 @@ html {
     align-items: center;
     position: relative;
     overflow: hidden;
+
     background:
         radial-gradient(circle at 85% 25%, #E8C9BA 0, transparent 25%),
         linear-gradient(120deg, #FAF5EE 0%, #F8EEE7 55%, #F1E2D7 100%);
@@ -130,6 +125,7 @@ html {
     border-radius: 50%;
     right: -100px;
     bottom: -150px;
+    pointer-events: none;
 }
 
 .home-page .hero::after {
@@ -140,13 +136,16 @@ html {
     font-size: 100px;
     font-weight: 200;
     color: rgba(135, 53, 53, 0.12);
+    pointer-events: none;
 }
 
 .home-page .hero-content {
-    max-width: 720px;
+    max-width: 620px;
     position: relative;
-    z-index: 1;
+    z-index: 2;
 }
+
+/* SUBTITLE */
 
 .home-page .subtitle {
     display: inline-block;
@@ -160,6 +159,8 @@ html {
     border-radius: 30px;
 }
 
+/* JUDUL */
+
 .home-page .hero h1 {
     color: #642B2B;
     font-size: 48px;
@@ -172,6 +173,8 @@ html {
     color: #A95050;
 }
 
+/* DESKRIPSI */
+
 .home-page .description {
     max-width: 620px;
     color: #78645B;
@@ -179,8 +182,6 @@ html {
     line-height: 1.9;
     margin-bottom: 32px;
 }
-
-/* HERO BUTTONS */
 
 .home-page .hero-buttons {
     display: flex;
@@ -221,7 +222,25 @@ html {
     transform: translateY(-3px);
 }
 
-/* ABOUT SECTION */
+.home-page .hero-logo {
+    position: absolute;
+    right: 2%;
+    top: 43%;
+    transform: translateY(-50%);
+    width: 700px;
+    height: 750px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+.home-page .hero-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 18px rgba(100, 43, 43, 0.12));
+}
 
 .home-page .about {
     padding: 85px 12%;
@@ -255,8 +274,6 @@ html {
     line-height: 2;
 }
 
-/* FOOTER */
-
 .home-page footer {
     min-height: 85px;
     padding: 25px 7%;
@@ -284,10 +301,227 @@ html {
     text-decoration: underline;
 }
 
-/* RESPONSIVE */
+.home-page .navbar {
+    opacity: 0;
+    transform: translateY(-25px);
+}
+
+.home-page .navbar.muncul {
+    animation: navbarMasuk 0.9s ease forwards;
+}
+
+@keyframes navbarMasuk {
+    from {
+        opacity: 0;
+        transform: translateY(-25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.home-page .hero-content > * {
+    opacity: 0;
+}
+
+.home-page .hero-content.muncul .subtitle {
+    animation: subtitleMasuk 0.9s ease 0.2s forwards;
+}
+
+@keyframes subtitleMasuk {
+    from {
+        opacity: 0;
+        transform: translateX(-35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.home-page .hero-content.muncul h1 {
+    animation: judulMasuk 1s ease 0.4s forwards;
+}
+
+@keyframes judulMasuk {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.home-page .hero-content.muncul .description {
+    animation: deskripsiMasuk 1s ease 0.6s forwards;
+}
+
+@keyframes deskripsiMasuk {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.home-page .hero-buttons a {
+    opacity: 0;
+}
+
+.home-page .hero-content.muncul .hero-buttons a:nth-child(1) {
+    animation: tombolMasuk 0.8s ease 0.8s forwards;
+}
+
+.home-page .hero-content.muncul .hero-buttons a:nth-child(2) {
+    animation: tombolMasuk 0.8s ease 1s forwards;
+}
+
+@keyframes tombolMasuk {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.home-page .hero-logo {
+    opacity: 0;
+}
+
+.home-page .hero-logo.muncul {
+    opacity: 1;
+}
+
+.home-page .hero-logo img {
+    transform: translateX(70px) scale(0.92);
+    opacity: 0;
+}
+
+.home-page .hero-logo.muncul img {
+    animation: logoMasuk 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes logoMasuk {
+    from {
+        opacity: 0;
+        transform: translateX(70px) scale(0.92);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+.home-page .hero::before {
+    animation: lingkaranPutar 35s linear infinite;
+}
+
+@keyframes lingkaranPutar {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.home-page .hero::after {
+    animation: dekorasiHalus 5s ease-in-out infinite;
+}
+
+@keyframes dekorasiHalus {
+    0%, 100% {
+        opacity: 0.55;
+        transform: rotate(0deg);
+    }
+
+    50% {
+        opacity: 1;
+        transform: rotate(12deg);
+    }
+}
+
+.home-page .about h2,
+.home-page .about p {
+    opacity: 0;
+}
+
+.home-page .about.muncul h2 {
+    animation: aboutJudulMasuk 0.9s ease forwards;
+}
+
+.home-page .about.muncul p {
+    animation: aboutParagrafMasuk 1s ease 0.25s forwards;
+}
+
+@keyframes aboutJudulMasuk {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes aboutParagrafMasuk {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.home-page .nav-menu a {
+    transition: color 0.3s ease;
+}
+
+.home-page .nav-buttons a,
+.home-page .hero-buttons a {
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background-color 0.3s ease;
+}
+
+.home-page .nav-buttons a:hover,
+.home-page .hero-buttons a:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(100, 43, 43, 0.16);
+}
+
+@media (max-width: 900px) {
+    .home-page .hero-logo {
+        width: 220px;
+        height: 220px;
+        right: 5%;
+        opacity: 0.35;
+    }
+}
 
 @media (max-width: 768px) {
-
     .home-page .navbar {
         padding: 15px 5%;
         flex-wrap: wrap;
@@ -338,8 +572,13 @@ html {
     }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 600px) {
+    .home-page .hero-logo {
+        display: none;
+    }
+}
 
+@media (max-width: 480px) {
     .home-page .navbar {
         justify-content: center;
     }
@@ -358,49 +597,21 @@ html {
     }
 }
 
+@media (prefers-reduced-motion: reduce) {
+    .home-page .navbar,
+    .home-page .hero-content > *,
+    .home-page .hero-logo,
+    .home-page .hero-logo img,
+    .home-page .about h2,
+    .home-page .about p {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
 
-/* LOGO HERO */
-
-.home-page .hero-content {
-    max-width: 620px;
-    position: relative;
-    z-index: 2;
-}
-
-.home-page .hero-logo {
-    position: absolute;
-    right: 2%;
-    top: 43%;
-    transform: translateY(-50%);
-    width: 700px;
-    height: 750px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 2;
-}
-
-.home-page .hero-logo img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    filter: drop-shadow(0 12px 18px rgba(100, 43, 43, 0.12));
-}
-
-/* RESPONSIVE LOGO */
-
-@media (max-width: 900px) {
-    .home-page .hero-logo {
-        width: 220px;
-        height: 220px;
-        right: 5%;
-        opacity: 0.35;
+    .home-page .hero::before,
+    .home-page .hero::after {
+        animation: none !important;
     }
 }
-
-@media (max-width: 600px) {
-    .home-page .hero-logo {
-        display: none;
-    }
-}
-

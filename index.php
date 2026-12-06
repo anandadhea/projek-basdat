@@ -71,5 +71,6 @@
 
         <a href="admin/login.php" class="footer-admin-link">Login Admin</a>
    </footer>
+   <script src="assets/js/halaman.js"></script>
 </body>
 </html>
