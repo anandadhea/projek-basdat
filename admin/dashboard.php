@@ -1,4 +1,3 @@
-
 <?php
 session_start();
 require_once __DIR__ . "/../config/koneksi.php";
@@ -257,6 +256,6 @@ $total_kadaluarsa = mysqli_fetch_assoc($query_kadaluarsa)["total"];
         </main>
 
     </div>
-    
+
 </body>
 </html>

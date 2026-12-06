@@ -117,7 +117,7 @@ $query_obat = mysqli_query($conn, "
 
             </div>
 
-            <header class="topbar">
+            <header class="welcome-greeting">
                 <div>
                     <p class="topbar-label">HALO, SELAMAT DATANG DI PHARMATRACK!</p>
 
@@ -291,6 +291,7 @@ $query_obat = mysqli_query($conn, "
         </main>
 
     </div>
+    <script src="../assets/js/dashboard.js"></script>
 
 </body>
 </html>
