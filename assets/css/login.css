@@ -337,3 +337,81 @@ body {
         transition-duration: 0.01ms !important;
     }
 }
+
+.register-success-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 9999;
+}
+
+.register-success-popup {
+    width: 100%;
+    max-width: 400px;
+    background: #FFFFFF;
+    padding: 35px 30px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+    animation: popupMasuk 0.3s ease;
+}
+
+.register-success-icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: #E5F5EA;
+    color: #299653;
+    font-size: 42px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.register-success-popup h3 {
+    color: #873535;
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.register-success-popup p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.register-success-popup button {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background: #873535;
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.register-success-popup button:hover {
+    background: #642B2B;
+}
+
+@keyframes popupMasuk {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}

@@ -50,8 +50,6 @@ $tampil_form = isset($_GET['tambah']);
 
         <?php if (!$tampil_form) { ?>
 
-        <!-- HALAMAN DATA PEMBELIAN -->
-
         <section class="content">
 
             <div class="content-header">
@@ -90,11 +88,10 @@ $tampil_form = isset($_GET['tambah']);
 
         <?php } else { ?>
 
-        <!-- FORM TAMBAH PEMBELIAN -->
-
         <section class="form-container">
 
             <h2>Tambah Pembelian</h2>
+
             <p class="form-description">
                 Masukkan informasi pembelian stok obat.
             </p>
@@ -105,8 +102,10 @@ $tampil_form = isset($_GET['tambah']);
 
                     <div class="form-group">
                         <label>ID Pembelian</label>
-                        <input type="text" name="id_pembelian"
-                               placeholder="Contoh: PB001" required>
+                        <input type="text"
+                               name="id_pembelian"
+                               placeholder="Contoh: PB001"
+                               required>
                     </div>
 
                     <div class="form-group">
@@ -118,7 +117,8 @@ $tampil_form = isset($_GET['tambah']);
 
                     <div class="form-group">
                         <label>Tanggal Pembelian</label>
-                        <input type="date" name="tanggal_pembelian"
+                        <input type="date"
+                               name="tanggal_pembelian"
                                required>
                     </div>
 
@@ -139,40 +139,36 @@ $tampil_form = isset($_GET['tambah']);
 
                 <h2>Detail Obat</h2>
 
-                <div class="form-grid">
+                <div class="detail-obat-item">
 
-                    <div class="form-group">
-                        <label>Nama Obat</label>
-                        <select name="id_obat" required>
-                            <option value="">Pilih Obat</option>
-                        </select>
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label>Nama Obat</label>
+                            <select name="id_obat[]" required>
+                                <option value="">Pilih Obat</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Jumlah Beli</label>
+                            <input type="number"
+                                   name="jumlah_beli[]"
+                                   min="1"
+                                   placeholder="Masukkan jumlah"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Harga Beli</label>
+                            <input type="number"
+                                   name="harga_beli[]"
+                                   min="0"
+                                   placeholder="Masukkan harga beli"
+                                   required>
+                        </div>
+
                     </div>
-
-                    <div class="form-group">
-                        <label>Jumlah Beli</label>
-                        <input type="number" name="jumlah_beli"
-                               min="1" placeholder="Masukkan jumlah"
-                               required>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Harga Beli</label>
-                        <input type="number" name="harga_beli"
-                               min="0" placeholder="Masukkan harga"
-                               required>
-                    </div>
-
-                </div>
-
-                <div class="form-button">
-
-                    <a href="index.php" class="btn-kembali">
-                        Kembali
-                    </a>
-
-                    <button type="submit" name="simpan">
-                        Simpan Pembelian
-                    </button>
 
                 </div>
 

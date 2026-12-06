@@ -1,11 +1,10 @@
-
-
 <?php
 session_start();
 require_once __DIR__ . "/../config/koneksi.php";
 
 $pesan = "";
 $login_berhasil = false;
+$daftar_berhasil = isset($_GET["daftar"]) && $_GET["daftar"] === "berhasil";
 $tujuan = "";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
@@ -114,34 +113,66 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     </div>
 
-    <?php if ($login_berhasil) : ?>
+   <?php if ($login_berhasil) : ?>
 
     <div class="success-overlay">
         <div class="success-popup">
-
             <div class="success-icon">✓</div>
 
             <h3>Login Berhasil!</h3>
 
             <p>
-                Selamat datang kembali,
-                <?= htmlspecialchars($_SESSION["nama"]); ?>!
+                Selamat datang kembali di PharmaTrack.
                 <br>
-                Kamu akan diarahkan ke halaman dashboard.
+                Kamu berhasil masuk ke akunmu.
             </p>
-
-            <div class="success-loading"></div>
-
         </div>
     </div>
 
     <script>
-        setTimeout(function () {
+        setTimeout(function() {
             window.location.href = <?= json_encode($tujuan); ?>;
         }, 1300);
     </script>
 
 <?php endif; ?>
+
+
+<?php if ($daftar_berhasil && !$login_berhasil) : ?>
+
+    <div class="register-success-overlay" id="popupDaftar">
+        <div class="register-success-popup">
+            <div class="register-success-icon">✓</div>
+
+            <h3>Pendaftaran Berhasil!</h3>
+
+            <p>
+                Selamat! Akun PharmaTrack kamu berhasil dibuat.
+                <br>
+                Silakan login untuk melanjutkan.
+            </p>
+
+            <button type="button" onclick="tutupPopupDaftar()">
+                Mulai Login
+            </button>
+        </div>
+    </div>
+
+<?php endif; ?>
+
+
+<script>
+function tutupPopupDaftar() {
+    const popup = document.getElementById("popupDaftar");
+
+    if (popup) {
+        popup.style.display = "none";
+    }
+
+    window.history.replaceState({}, document.title, "login.php");
+    document.getElementById("username").focus();
+}
+</script>
 
 </body>
 </html>

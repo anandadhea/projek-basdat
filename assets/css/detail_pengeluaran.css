@@ -225,11 +225,9 @@ body.admin-dashboard {
     background-color: #E8C9BA;
 }
 
-/* FORM CONTAINER */
-
 .form-container {
     width: 100%;
-    max-width: 1100px;
+    max-width: none;
     background-color: white;
     padding: 25px;
     border-radius: 12px;
@@ -251,18 +249,16 @@ body.admin-dashboard {
     border-bottom: 1px solid #F0E4DA;
 }
 
-/* FORM GRID */
-
 .form-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px 22px;
     margin-top: 22px;
+    width: 100%;
 }
 
 .form-group {
-    display: flex;
-    flex-direction: column;
+    width: 100%;
     min-width: 0;
 }
 

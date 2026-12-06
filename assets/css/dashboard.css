@@ -836,3 +836,39 @@ body.customer-dashboard {
     border-left: 4px solid #873535;
     border-radius: 8px;
 }
+
+.main-content {
+    overflow: visible !important;
+    min-width: 0;
+}
+
+.topbar {
+    position: relative;
+    z-index: 100;
+    overflow: visible !important;
+}
+
+.pelanggan-dropdown {
+    position: relative;
+    z-index: 101;
+}
+
+.pelanggan-button {
+    position: relative;
+    z-index: 102;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 9999;
+    min-width: 160px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+.dashboard-layout {
+    overflow: visible !important;
+}

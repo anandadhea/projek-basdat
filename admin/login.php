@@ -4,6 +4,7 @@ require_once __DIR__ . "/../config/koneksi.php";
 
 $pesan = "";
 $login_berhasil = false;
+$daftar_berhasil = isset($_GET["daftar"]) && $_GET["daftar"] === "berhasil";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
@@ -156,6 +157,32 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     </div>
 
+    <?php if ($daftar_berhasil && !$login_berhasil) : ?>
+
+    <div class="register-success-overlay" id="popupDaftar">
+
+        <div class="register-success-popup">
+
+            <div class="register-success-icon">✓</div>
+
+            <h3>Pendaftaran Berhasil!</h3>
+
+            <p>
+                Pendaftaran akun Admin berhasil dikirim.
+                <br>
+                Silakan tunggu persetujuan dari Admin.
+            </p>
+
+            <button type="button" onclick="tutupPopupDaftar()">
+                Mengerti
+            </button>
+
+        </div>
+
+    </div>
+
+<?php endif; ?>
+
     <?php if ($login_berhasil) : ?>
 
     <div class="success-overlay">
@@ -184,6 +211,18 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     </script>
 
     <?php endif; ?>
+
+    <script>
+    function tutupPopupDaftar() {
+        const popup = document.getElementById("popupDaftar");
+
+        if (popup) {
+            popup.style.display = "none";
+        }
+
+        window.history.replaceState({}, document.title, "login.php");
+    }
+</script>
     
 </body>
 </html>
