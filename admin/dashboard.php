@@ -13,9 +13,7 @@ if (
 }
 
 // Memastikan admin sudah disetujui
-$cek_admin = mysqli_prepare($conn,
-    "SELECT status_admin FROM Admin WHERE id_user = ?"
-);
+$cek_admin = mysqli_prepare($conn, "SELECT status_admin FROM Admin WHERE id_user = ?");
 
 mysqli_stmt_bind_param($cek_admin, "s", $_SESSION["id_user"]);
 mysqli_stmt_execute($cek_admin);
@@ -29,7 +27,6 @@ if (!$data_admin || $data_admin["status_admin"] != "Disetujui") {
     exit;
 }
 
-// Menghitung pendaftaran admin yang masih menunggu
 $query_menunggu = mysqli_query($conn,
     "SELECT COUNT(*) AS total
      FROM Admin
@@ -38,8 +35,31 @@ $query_menunggu = mysqli_query($conn,
 
 $data_menunggu = mysqli_fetch_assoc($query_menunggu);
 $total_menunggu = $data_menunggu["total"];
-?>
 
+$query_total_obat = mysqli_query($conn, "
+    SELECT COUNT(*) AS total
+    FROM Obat
+");
+
+$total_obat = mysqli_fetch_assoc($query_total_obat)["total"];
+
+$query_pesanan = mysqli_query($conn, "
+    SELECT COUNT(*) AS total
+    FROM Pemesanan
+");
+
+$total_pesanan = mysqli_fetch_assoc($query_pesanan)["total"];
+
+$query_kadaluarsa = mysqli_query($conn, "
+    SELECT COUNT(*) AS total
+    FROM Batch_Obat
+    WHERE tanggal_kadaluarsa BETWEEN CURDATE()
+    AND DATE_ADD(CURDATE(), INTERVAL 30 DAY)
+    AND stok_tersisa > 0
+");
+
+$total_kadaluarsa = mysqli_fetch_assoc($query_kadaluarsa)["total"];
+?>
 
 <!DOCTYPE html>
 <html lang="id">
@@ -166,7 +186,7 @@ $total_menunggu = $data_menunggu["total"];
                     <div class="card-icon icon-obat">💊</div>
                     <div class="card-info">
                         <h3>Total Obat</h3>
-                        <p>-</p>
+                        <p><?= $total_obat; ?></p>
                     </div>
                 </div>
 
@@ -174,7 +194,7 @@ $total_menunggu = $data_menunggu["total"];
                     <div class="card-icon icon-pesanan">🛒</div>
                     <div class="card-info">
                         <h3>Pesanan Masuk</h3>
-                        <p>-</p>
+                        <p><?= $total_pesanan; ?></p>
                     </div>
                 </div>
 
@@ -182,7 +202,7 @@ $total_menunggu = $data_menunggu["total"];
                     <div class="card-icon icon-expired">⚠</div>
                     <div class="card-info">
                         <h3>Obat Mendekati Kadaluwarsa</h3>
-                        <p>-</p>
+                        <p><?= $total_kadaluarsa; ?></p>
                     </div>
                 </div>
 

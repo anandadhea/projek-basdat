@@ -144,5 +144,42 @@ function tampil(?string $data): string {
         <p>&copy; 2026 PharmaTrack. All Rights Reserved.</p>
     </footer>
 
+    <script>
+        function bukaDetail(id) {
+        const modal = document.getElementById("detail-" + id);
+
+    if (modal) {
+        modal.classList.add("show");
+    }
+}
+
+function tutupDetail(id) {
+    const modal = document.getElementById("detail-" + id);
+
+    if (modal) {
+        modal.classList.remove("show");
+    }
+}
+
+// Tutup popup jika area luar diklik
+document.querySelectorAll(".detail-modal").forEach(function(modal) {
+    modal.addEventListener("click", function(event) {
+        if (event.target === modal) {
+            modal.classList.remove("show");
+        }
+    });
+});
+
+// Tutup popup dengan tombol Escape
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        document.querySelectorAll(".detail-modal.show").forEach(function(modal) {
+            modal.classList.remove("show");
+        });
+    }
+});
+
+</script>
+
 </body>
 </html>

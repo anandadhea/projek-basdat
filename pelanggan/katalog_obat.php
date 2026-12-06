@@ -7,6 +7,113 @@ if (!isset($_SESSION["id_user"]) || $_SESSION["role"] != "Pelanggan") {
     exit;
 }
 
+// Inisialisasi keranjang
+if (!isset($_SESSION["keranjang"])) {
+    $_SESSION["keranjang"] = [];
+}
+
+// PROSES TAMBAH KE KERANJANG
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["tambah_keranjang"])) {
+
+    $id_obat = $_POST["id_obat"] ?? "";
+    $jumlah = (int) ($_POST["jumlah"] ?? 1);
+
+    if ($jumlah <= 0) {
+        $_SESSION["pesan_keranjang"] = [
+            "jenis" => "error",
+            "isi" => "Jumlah obat harus lebih dari 0."
+        ];
+    } else {
+
+        $stmt = mysqli_prepare($conn, "
+            SELECT
+                o.id_obat,
+                o.nama_obat,
+                o.harga_jual,
+                (
+                    SELECT COALESCE(SUM(b.stok_tersisa), 0)
+                    FROM Detail_Pembelian dp
+                    JOIN Batch_Obat b
+                        ON dp.id_detail_pembelian = b.id_detail_pembelian
+                    WHERE dp.id_obat = o.id_obat
+                ) AS stok
+            FROM Obat o
+            WHERE o.id_obat = ?
+        ");
+
+        mysqli_stmt_bind_param($stmt, "s", $id_obat);
+        mysqli_stmt_execute($stmt);
+
+        $result = mysqli_stmt_get_result($stmt);
+        $obat = mysqli_fetch_assoc($result);
+
+        mysqli_stmt_close($stmt);
+
+        if (!$obat) {
+            $_SESSION["pesan_keranjang"] = [
+                "jenis" => "error",
+                "isi" => "Obat tidak ditemukan."
+            ];
+        } else {
+
+            $stok = (int) $obat["stok"];
+
+            $jumlah_sebelumnya = isset($_SESSION["keranjang"][$id_obat])
+                ? (int) $_SESSION["keranjang"][$id_obat]["jumlah"]
+                : 0;
+
+            $jumlah_total = $jumlah_sebelumnya + $jumlah;
+
+            if ($stok <= 0) {
+                $_SESSION["pesan_keranjang"] = [
+                    "jenis" => "error",
+                    "isi" => "Stok obat sedang habis."
+                ];
+            } elseif ($jumlah_total > $stok) {
+                $_SESSION["pesan_keranjang"] = [
+                    "jenis" => "error",
+                    "isi" => "Jumlah melebihi stok yang tersedia. Stok tersisa: " . $stok
+                ];
+            } else {
+
+                $_SESSION["keranjang"][$id_obat] = [
+                    "nama_obat" => $obat["nama_obat"],
+                    "harga_jual" => (float) $obat["harga_jual"],
+                    "jumlah" => $jumlah_total
+                ];
+
+                $_SESSION["pesan_keranjang"] = [
+                    "jenis" => "success",
+                    "isi" => htmlspecialchars($obat["nama_obat"]) . " berhasil ditambahkan ke keranjang."
+                ];
+            }
+        }
+    }
+
+    // Kembali ke katalog dengan filter yang sama
+    $keyword_redirect = $_POST["keyword"] ?? "";
+    $kategori_redirect = $_POST["kategori"] ?? "";
+
+    $parameter = [];
+
+    if ($keyword_redirect != "") {
+        $parameter["keyword"] = $keyword_redirect;
+    }
+
+    if ($kategori_redirect != "") {
+        $parameter["kategori"] = $kategori_redirect;
+    }
+
+    $url = "katalog_obat.php";
+
+    if (!empty($parameter)) {
+        $url .= "?" . http_build_query($parameter);
+    }
+
+    header("Location: " . $url);
+    exit;
+}
+
 // Pencarian dan filter kategori
 $keyword = mysqli_real_escape_string($conn, $_GET["keyword"] ?? "");
 $id_kategori = mysqli_real_escape_string($conn, $_GET["kategori"] ?? "");
@@ -29,7 +136,7 @@ if ($id_kategori != "") {
     $where .= " AND o.id_kategori = '$id_kategori'";
 }
 
-// Mengambil daftar obat dan total stok dari batch
+// Mengambil daftar obat dan total stok
 $query_obat = mysqli_query($conn, "
     SELECT
         o.id_obat,
@@ -58,6 +165,10 @@ $query_obat = mysqli_query($conn, "
 if (!$query_obat) {
     die("Query obat gagal: " . mysqli_error($conn));
 }
+
+// Pesan tambah keranjang
+$pesan = $_SESSION["pesan_keranjang"] ?? null;
+unset($_SESSION["pesan_keranjang"]);
 ?>
 
 <!DOCTYPE html>
@@ -166,6 +277,13 @@ if (!$query_obat) {
                     <?= mysqli_num_rows($query_obat); ?> produk ditemukan
                 </span>
             </section>
+
+            <!-- PESAN -->
+            <?php if ($pesan) : ?>
+                <div class="cart-notification <?= $pesan["jenis"] == "success" ? "success" : "error"; ?>">
+                    <?= $pesan["isi"]; ?>
+                </div>
+            <?php endif; ?>
 
             <!-- PENCARIAN -->
             <section class="catalog-tools">
@@ -283,6 +401,59 @@ if (!$query_obat) {
                                         <?php endif; ?>
 
                                     </div>
+
+                                    <!-- FORM TAMBAH KE KERANJANG -->
+                                    <?php if ($obat["stok"] > 0) : ?>
+
+                                        <form action="katalog_obat.php" method="POST" class="add-cart-form">
+
+                                            <input
+                                                type="hidden"
+                                                name="id_obat"
+                                                value="<?= htmlspecialchars($obat["id_obat"]); ?>"
+                                            >
+
+                                            <input
+                                                type="hidden"
+                                                name="keyword"
+                                                value="<?= htmlspecialchars($keyword); ?>"
+                                            >
+
+                                            <input
+                                                type="hidden"
+                                                name="kategori"
+                                                value="<?= htmlspecialchars($id_kategori); ?>"
+                                            >
+
+                                            <div class="quantity-control">
+                                                <label>Jumlah:</label>
+                                                <input
+                                                    type="number"
+                                                    name="jumlah"
+                                                    value="1"
+                                                    min="1"
+                                                    max="<?= (int) $obat["stok"]; ?>"
+                                                    required
+                                                >
+                                            </div>
+
+                                            <button
+                                                type="submit"
+                                                name="tambah_keranjang"
+                                                class="btn-add-cart"
+                                            >
+                                                🛒 Tambah ke Keranjang
+                                            </button>
+
+                                        </form>
+
+                                    <?php else : ?>
+
+                                        <button type="button" class="btn-add-cart disabled" disabled>
+                                            Stok Habis
+                                        </button>
+
+                                    <?php endif; ?>
 
                                 </div>
 

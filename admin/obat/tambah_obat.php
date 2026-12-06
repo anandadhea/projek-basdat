@@ -354,6 +354,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                             <option value="Bebas Terbatas">Obat Bebas Terbatas</option>
                             <option value="Keras">Obat Keras</option>
                             <option value="Narkotika">Narkotika</option>
+                            <option value="Psikotropika">Psikotropika</option>
+                            <option value="Suplemen_Kesehatan">Suplemen Kesehatan</option>
                         </select>
                     </div>
 

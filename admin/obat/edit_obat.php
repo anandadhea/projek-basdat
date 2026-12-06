@@ -98,7 +98,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $error = "Harga jual harus berupa angka yang valid.";
     } elseif (!ctype_digit((string)$stok_minimum)) {
         $error = "Stok minimum harus berupa bilangan bulat.";
-    } elseif (!in_array($golongan_obat, ["Bebas", "Bebas Terbatas", "Keras", "Narkotika"], true)) {
+    } elseif (!in_array($golongan_obat, ["Bebas", "Bebas Terbatas", "Keras", "Narkotika", "Psikotropika", "Suplemen_Kesehatan"], true)) {
         $error = "Golongan obat tidak valid.";
     } else {
 
@@ -362,6 +362,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                             <option value="Bebas Terbatas" <?= $golongan_obat == "Bebas Terbatas" ? "selected" : ""; ?>>Obat Bebas Terbatas</option>
                             <option value="Keras" <?= $golongan_obat == "Keras" ? "selected" : ""; ?>>Obat Keras</option>
                             <option value="Narkotika" <?= $golongan_obat == "Narkotika" ? "selected" : ""; ?>>Narkotika</option>
+                            <option value="Narkotika" <?= $golongan_obat == "Psikotropika" ? "selected" : ""; ?>>Psikotropika</option>
+                            <option value="Narkotika" <?= $golongan_obat == "Suplemen_kesehatan" ? "selected" : ""; ?>>Suplemen Kesehatan</option>
                         </select>
                     </div>
 
