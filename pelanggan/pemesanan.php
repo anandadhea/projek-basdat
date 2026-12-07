@@ -182,6 +182,11 @@ function statusClass($status = "")
                 <span>Pemesanan</span>
             </a>
 
+             <a href="pembayaran.php" class="menu-item">
+                <span class="menu-icon">💳</span>
+                <span>Pembayaran</span>
+            </a>
+
         </nav>
 
         <div class="sidebar-footer">

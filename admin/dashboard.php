@@ -142,7 +142,7 @@ $total_kadaluarsa = mysqli_fetch_assoc($query_kadaluarsa)["total"];
             <div class="topbar">
 
                 <div class="breadcrumb">
-                    <span>Halaman</span> / Dashboard
+                    <span>Halaman</span>  Dashboard
                 </div>
 
                 <div class="admin-dropdown">

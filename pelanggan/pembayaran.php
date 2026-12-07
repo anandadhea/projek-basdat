@@ -24,7 +24,7 @@ $jenis_pesan = "";
 // MENGAMBIL NOTIFIKASI
 if (isset($_GET["pesan"])) {
     if ($_GET["pesan"] === "berhasil") {
-        $pesan = "Metode pembayaran berhasil disimpan. Silakan tunggu konfirmasi admin.";
+        $pesan = "Metode pembayaran berhasil disimpan.";
         $jenis_pesan = "success";
     }
 }
@@ -201,7 +201,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && $data_pemesanan) {
             $id_pembayaran = "BY" . strtoupper(bin2hex(random_bytes(4)));
 
             $jumlah_pembayaran = $data_pemesanan["total_pemesanan"];
-            $status_pembayaran = "Menunggu";
+
+            // MENENTUKAN STATUS BERDASARKAN METODE PEMBAYARAN
+            if ($metode === "COD") {
+                $status_pembayaran = "Menunggu";
+            } else {
+                $status_pembayaran = "Berhasil";
+            }
 
             // MENYIMPAN PEMBAYARAN
             $stmt_insert = $conn->prepare("
@@ -263,272 +269,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && $data_pemesanan) {
     <title>Pembayaran | PharmaTrack</title>
 
     <link rel="stylesheet" href="../assets/css/dashboard.css">
-
-    <style>
-        /* HALAMAN PEMBAYARAN */
-
-        .payment-page {
-            padding: 30px;
-        }
-
-        .payment-heading {
-            margin-bottom: 25px;
-        }
-
-        .payment-heading h2 {
-            color: #642B2B;
-            font-size: 25px;
-            margin-bottom: 8px;
-        }
-
-        .payment-heading p {
-            color: #8A7068;
-            font-size: 14px;
-        }
-
-        .payment-alert {
-            padding: 14px 18px;
-            border-radius: 9px;
-            margin-bottom: 22px;
-            font-size: 14px;
-        }
-
-        .payment-alert.success {
-            background: #E7F3E8;
-            color: #32643B;
-            border: 1px solid #B8D9BD;
-        }
-
-        .payment-alert.error {
-            background: #F9E5E2;
-            color: #963E35;
-            border: 1px solid #EAC1BB;
-        }
-
-        .payment-layout {
-            display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
-            gap: 22px;
-            align-items: start;
-        }
-
-        .payment-card {
-            background: #FFFFFF;
-            padding: 25px;
-            border-radius: 13px;
-            box-shadow: 0 3px 15px rgba(70, 35, 25, 0.06);
-        }
-
-        .payment-card h3 {
-            color: #642B2B;
-            font-size: 18px;
-            margin-bottom: 20px;
-        }
-
-        .order-info {
-            background: #FAF5EE;
-            padding: 15px;
-            border-radius: 9px;
-            margin-bottom: 20px;
-        }
-
-        .order-info p {
-            display: flex;
-            justify-content: space-between;
-            gap: 15px;
-            color: #765D56;
-            font-size: 13px;
-            margin-bottom: 10px;
-        }
-
-        .order-info p:last-child {
-            margin-bottom: 0;
-        }
-
-        .order-info strong {
-            color: #642B2B;
-            text-align: right;
-        }
-
-        .order-item {
-            display: flex;
-            justify-content: space-between;
-            gap: 15px;
-            padding: 13px 0;
-            border-bottom: 1px solid #F0E4DA;
-            font-size: 13px;
-            color: #624C45;
-        }
-
-        .order-item:last-child {
-            border-bottom: none;
-        }
-
-        .item-name {
-            font-weight: 600;
-            color: #642B2B;
-        }
-
-        .item-detail {
-            color: #927A71;
-            margin-top: 5px;
-            font-size: 12px;
-        }
-
-        .item-price {
-            text-align: right;
-            white-space: nowrap;
-        }
-
-        .payment-total {
-            display: flex;
-            justify-content: space-between;
-            gap: 15px;
-            padding-top: 20px;
-            margin-top: 10px;
-            border-top: 1px solid #E8C9BA;
-            color: #642B2B;
-            font-size: 14px;
-            font-weight: 600;
-        }
-
-        .payment-total strong {
-            color: #873535;
-            font-size: 19px;
-        }
-
-        .method-option {
-            display: flex;
-            align-items: flex-start;
-            gap: 13px;
-            padding: 15px;
-            border: 1px solid #E8DCD2;
-            border-radius: 10px;
-            margin-bottom: 13px;
-            cursor: pointer;
-            transition: 0.2s ease;
-        }
-
-        .method-option:hover {
-            border-color: #A95050;
-            background: #FAF5EE;
-        }
-
-        .method-option input {
-            margin-top: 4px;
-            accent-color: #873535;
-        }
-
-        .method-option strong {
-            display: block;
-            color: #642B2B;
-            font-size: 14px;
-            margin-bottom: 5px;
-        }
-
-        .method-option small {
-            color: #927A71;
-            font-size: 12px;
-            line-height: 1.5;
-        }
-
-        .btn-payment {
-            width: 100%;
-            padding: 13px;
-            background: #873535;
-            color: #FFFFFF;
-            border: none;
-            border-radius: 8px;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            margin-top: 10px;
-            transition: 0.2s ease;
-        }
-
-        .btn-payment:hover {
-            background: #642B2B;
-        }
-
-        .payment-status {
-            display: inline-block;
-            padding: 7px 12px;
-            border-radius: 20px;
-            background: #FFF1D9;
-            color: #98651F;
-            font-size: 12px;
-            font-weight: 600;
-        }
-
-        .payment-status.success {
-            background: #E7F3E8;
-            color: #32643B;
-        }
-
-        .payment-status.rejected {
-            background: #F9E5E2;
-            color: #963E35;
-        }
-
-        .payment-note {
-            background: #FAF5EE;
-            padding: 14px;
-            border-radius: 9px;
-            color: #765D56;
-            font-size: 12px;
-            line-height: 1.7;
-            margin-top: 17px;
-        }
-
-        .empty-payment {
-            text-align: center;
-            padding: 35px 15px;
-            color: #927A71;
-        }
-
-        .empty-payment span {
-            display: block;
-            font-size: 35px;
-            margin-bottom: 12px;
-        }
-
-        .back-link {
-            display: inline-block;
-            margin-top: 20px;
-            color: #873535;
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: 600;
-        }
-
-        @media (max-width: 900px) {
-            .payment-layout {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 600px) {
-            .payment-page {
-                padding: 18px;
-            }
-
-            .payment-card {
-                padding: 18px;
-            }
-
-            .order-info p {
-                flex-direction: column;
-                gap: 4px;
-            }
-
-            .order-info strong {
-                text-align: left;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="../assets/css/pembayaran.css">
 </head>
 
-<body class="customer-dashboard">
+<body class="customer-dashboard payment-body">
 
 <div class="dashboard-layout">
 
@@ -565,9 +309,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && $data_pemesanan) {
                 <span>Keranjang</span>
             </a>
 
-            <a href="pemesanan.php" class="menu-item active">
+            <a href="pemesanan.php" class="menu-item">
                 <span class="menu-icon">📋</span>
                 <span>Pesanan Saya</span>
+            </a>
+
+            <a href="pembayaran.php" class="menu-item active">
+                <span class="menu-icon">💳</span>
+                <span>Pembayaran</span>
             </a>
 
         </nav>
@@ -578,6 +327,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && $data_pemesanan) {
         </div>
 
     </aside>
+
 
     <!-- KONTEN UTAMA -->
     <main class="main-content">
@@ -604,13 +354,26 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && $data_pemesanan) {
 
         </div>
 
+
+        <!-- HALAMAN PEMBAYARAN -->
         <div class="payment-page">
 
+            <!-- JUDUL HALAMAN -->
             <div class="payment-heading">
+
+                <span class="payment-label">TRANSAKSI PELANGGAN</span>
+
                 <h2>Pembayaran</h2>
-                <p>Periksa kembali rincian pesanan sebelum melakukan pembayaran.</p>
+
+                <p>
+                    Selesaikan pembayaran pesananmu dengan mudah dan aman
+                    melalui metode pembayaran yang tersedia.
+                </p>
+
             </div>
 
+
+            <!-- NOTIFIKASI -->
             <?php if ($pesan !== "") : ?>
 
                 <div class="payment-alert <?= htmlspecialchars($jenis_pesan); ?>">
@@ -619,82 +382,176 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && $data_pemesanan) {
 
             <?php endif; ?>
 
+
             <?php if ($data_pemesanan) : ?>
 
+                <!-- INFORMASI STATUS -->
+                <div class="payment-information">
+
+                    <div class="payment-information-icon">
+                        💳
+                    </div>
+
+                    <div class="payment-information-text">
+
+                        <strong>Informasi Pembayaran</strong>
+
+                        <p>
+                            Pastikan rincian pesanan sudah sesuai sebelum
+                            memilih metode pembayaran.
+                        </p>
+
+                    </div>
+
+                    <div class="payment-information-status">
+
+                        <?php if ($data_pembayaran) : ?>
+
+                            <span class="payment-status success">
+                                Pembayaran Tercatat
+                            </span>
+
+                        <?php else : ?>
+
+                            <span class="payment-status">
+                                Menunggu Pembayaran
+                            </span>
+
+                        <?php endif; ?>
+
+                    </div>
+
+                </div>
+
+
+                <!-- KONTEN PEMBAYARAN -->
                 <div class="payment-layout">
 
-                    <!-- RINCIAN PESANAN -->
-                    <section class="payment-card">
 
-                        <h3>🧾 Rincian Pesanan</h3>
+                    <!-- KOLOM KIRI: RINCIAN PESANAN -->
+                    <section class="payment-card order-card">
 
+                        <div class="payment-card-heading">
+
+                            <div class="payment-card-icon">
+                                🧾
+                            </div>
+
+                            <div>
+                                <h3>Rincian Pesanan</h3>
+                                <p>Informasi obat yang kamu pesan</p>
+                            </div>
+
+                        </div>
+
+
+                        <!-- INFORMASI PESANAN -->
                         <div class="order-info">
 
-                            <p>
-                                ID Pemesanan
+                            <div class="order-info-row">
+
+                                <span>ID Pemesanan</span>
+
                                 <strong>
                                     <?= htmlspecialchars($data_pemesanan["id_pemesanan"]); ?>
                                 </strong>
-                            </p>
 
-                            <p>
-                                Tanggal Pemesanan
+                            </div>
+
+                            <div class="order-info-row">
+
+                                <span>Tanggal Pemesanan</span>
+
                                 <strong>
                                     <?= date(
                                         "d-m-Y",
                                         strtotime($data_pemesanan["tanggal_pemesanan"])
                                     ); ?>
                                 </strong>
-                            </p>
+
+                            </div>
 
                         </div>
 
-                        <h3>💊 Obat yang Dipesan</h3>
+
+                        <!-- DAFTAR OBAT -->
+                        <div class="order-list-heading">
+
+                            <h4>Obat yang Dipesan</h4>
+
+                            <span>
+                                <?= count($detail_pemesanan); ?> jenis obat
+                            </span>
+
+                        </div>
+
 
                         <?php if (count($detail_pemesanan) > 0) : ?>
 
-                            <?php foreach ($detail_pemesanan as $detail) : ?>
+                            <div class="order-list">
 
-                                <div class="order-item">
+                                <?php foreach ($detail_pemesanan as $detail) : ?>
 
-                                    <div>
-                                        <div class="item-name">
-                                            <?= htmlspecialchars($detail["nama_obat"]); ?>
+                                    <div class="order-item">
+
+                                        <div class="order-item-icon">
+                                            💊
                                         </div>
 
-                                        <div class="item-detail">
-                                            <?= number_format($detail["jumlah_pesan"]); ?>
-                                            x Rp<?= number_format(
-                                                $detail["harga_pesan"],
+                                        <div class="order-item-info">
+
+                                            <div class="item-name">
+                                                <?= htmlspecialchars($detail["nama_obat"]); ?>
+                                            </div>
+
+                                            <div class="item-detail">
+
+                                                <?= number_format($detail["jumlah_pesan"]); ?>
+                                                × Rp<?= number_format(
+                                                    $detail["harga_pesan"],
+                                                    0,
+                                                    ",",
+                                                    "."
+                                                ); ?>
+
+                                            </div>
+
+                                        </div>
+
+                                        <div class="item-price">
+
+                                            Rp<?= number_format(
+                                                $detail["harga_pesan"] * $detail["jumlah_pesan"],
                                                 0,
                                                 ",",
                                                 "."
                                             ); ?>
+
                                         </div>
+
                                     </div>
 
-                                    <div class="item-price">
-                                        Rp<?= number_format(
-                                            $detail["harga_pesan"] * $detail["jumlah_pesan"],
-                                            0,
-                                            ",",
-                                            "."
-                                        ); ?>
-                                    </div>
+                                <?php endforeach; ?>
 
-                                </div>
-
-                            <?php endforeach; ?>
+                            </div>
 
                         <?php else : ?>
 
-                            <p>Detail obat tidak ditemukan.</p>
+                            <div class="empty-payment">
+                                <span>💊</span>
+                                <p>Detail obat tidak ditemukan.</p>
+                            </div>
 
                         <?php endif; ?>
 
+
+                        <!-- TOTAL -->
                         <div class="payment-total">
 
-                            <span>Total Pembayaran</span>
+                            <div>
+                                <span>Total Pembayaran</span>
+                                <small>Jumlah yang harus dibayarkan</small>
+                            </div>
 
                             <strong>
                                 Rp<?= number_format(
@@ -709,34 +566,84 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && $data_pemesanan) {
 
                     </section>
 
-                    <!-- METODE PEMBAYARAN -->
-                    <section class="payment-card">
 
-                        <h3>💳 Metode Pembayaran</h3>
+
+                    <!-- KOLOM KANAN: PEMBAYARAN -->
+                    <section class="payment-card method-card">
+
+                        <div class="payment-card-heading">
+
+                            <div class="payment-card-icon">
+                                💳
+                            </div>
+
+                            <div>
+                                <h3>Metode Pembayaran</h3>
+                                <p>Pilih metode pembayaran yang tersedia</p>
+                            </div>
+
+                        </div>
+
 
                         <?php if ($data_pembayaran) : ?>
 
-                            <div class="order-info">
+
+                            <!-- DETAIL PEMBAYARAN YANG SUDAH ADA -->
+                            <div class="payment-confirmation">
+
+                                <div class="payment-confirmation-icon">
+                                    ✓
+                                </div>
+
+                                <h4>Pembayaran Tercatat</h4>
 
                                 <p>
-                                    Metode Pembayaran
+                                    Metode pembayaranmu sudah berhasil disimpan.
+                                    Silakan tunggu konfirmasi dari admin.
+                                </p>
+
+                            </div>
+
+
+                            <div class="payment-detail-list">
+
+                                <div class="payment-detail-row">
+
+                                    <span>ID Pembayaran</span>
+
+                                    <strong>
+                                        <?= htmlspecialchars($data_pembayaran["id_pembayaran"]); ?>
+                                    </strong>
+
+                                </div>
+
+                                <div class="payment-detail-row">
+
+                                    <span>Metode Pembayaran</span>
+
                                     <strong>
                                         <?= htmlspecialchars($data_pembayaran["metode_pembayaran"]); ?>
                                     </strong>
-                                </p>
 
-                                <p>
-                                    Tanggal Pembayaran
+                                </div>
+
+                                <div class="payment-detail-row">
+
+                                    <span>Tanggal Pembayaran</span>
+
                                     <strong>
                                         <?= date(
                                             "d-m-Y",
                                             strtotime($data_pembayaran["tanggal_pembayaran"])
                                         ); ?>
                                     </strong>
-                                </p>
 
-                                <p>
-                                    Jumlah Pembayaran
+                                </div>
+
+                                <div class="payment-detail-row">
+
+                                    <span>Jumlah Pembayaran</span>
+
                                     <strong>
                                         Rp<?= number_format(
                                             $data_pembayaran["jumlah_pembayaran"],
@@ -745,38 +652,66 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && $data_pemesanan) {
                                             "."
                                         ); ?>
                                     </strong>
-                                </p>
 
-                                <p>
-                                    Status Pembayaran
+                                </div>
+
+                                <div class="payment-detail-row">
+
+                                    <span>Status Pembayaran</span>
+
+                                    <?php
+
+                                    $status_bayar = strtolower(
+                                        trim($data_pembayaran["status_pembayaran"])
+                                    );
+
+                                    $class_bayar = "payment-status";
+
+                                    if ($status_bayar === "berhasil") {
+                                        $class_bayar .= " success";
+                                    } elseif ($status_bayar === "ditolak") {
+                                        $class_bayar .= " rejected";
+                                    }
+
+                                    ?>
+
                                     <strong>
-                                        <?php
-                                        $status_bayar = strtolower(
-                                            trim($data_pembayaran["status_pembayaran"])
-                                        );
-
-                                        $class_bayar = "payment-status";
-
-                                        if ($status_bayar === "berhasil") {
-                                            $class_bayar .= " success";
-                                        } elseif ($status_bayar === "ditolak") {
-                                            $class_bayar .= " rejected";
-                                        }
-                                        ?>
-
                                         <span class="<?= $class_bayar; ?>">
                                             <?= htmlspecialchars($data_pembayaran["status_pembayaran"]); ?>
                                         </span>
                                     </strong>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="payment-note">
+
+                                <span>ℹ️</span>
+
+                                <p>
+                                    Simpan informasi pembayaranmu.
+                                    Admin PharmaTrack akan melakukan pemeriksaan
+                                    dan memperbarui status pembayaran.
                                 </p>
 
                             </div>
 
-                            <div class="payment-note">
-                                Pembayaranmu sudah tercatat. Silakan tunggu proses pemeriksaan dan konfirmasi dari admin PharmaTrack.
-                            </div>
 
                         <?php else : ?>
+
+
+                            <!-- PILIH METODE PEMBAYARAN -->
+                            <div class="method-description">
+
+                                <p>
+                                    Silakan pilih salah satu metode pembayaran
+                                    berikut untuk melanjutkan pesananmu.
+                                </p>
+
+                            </div>
+
 
                             <form method="POST" action="pembayaran.php">
 
@@ -786,71 +721,168 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && $data_pemesanan) {
                                     value="<?= htmlspecialchars($id_pemesanan); ?>"
                                 >
 
-                                <label class="method-option">
 
-                                    <input
-                                        type="radio"
-                                        name="metode_pembayaran"
-                                        value="Transfer Bank"
-                                        required
-                                    >
+                                <div class="method-list">
 
-                                    <span>
-                                        <strong>🏦 Transfer Bank</strong>
-                                        <small>
-                                            Pembayaran melalui transfer rekening bank.
-                                        </small>
-                                    </span>
 
-                                </label>
+                                    <!-- TRANSFER BANK -->
+                                    <label class="method-option">
 
-                                <label class="method-option">
+                                        <input
+                                            type="radio"
+                                            name="metode_pembayaran"
+                                            value="Transfer Bank"
+                                            required
+                                        >
 
-                                    <input
-                                        type="radio"
-                                        name="metode_pembayaran"
-                                        value="E-Wallet"
-                                    >
+                                        <span class="method-icon">
+                                            🏦
+                                        </span>
 
-                                    <span>
-                                        <strong>📱 E-Wallet</strong>
-                                        <small>
-                                            Pembayaran menggunakan dompet digital.
-                                        </small>
-                                    </span>
+                                        <span class="method-text">
 
-                                </label>
+                                            <strong>Transfer Bank</strong>
 
-                                <label class="method-option">
+                                            <small>
+                                                Pembayaran melalui transfer rekening bank.
+                                            </small>
 
-                                    <input
-                                        type="radio"
-                                        name="metode_pembayaran"
-                                        value="COD"
-                                    >
+                                        </span>
 
-                                    <span>
-                                        <strong>🚚 Cash on Delivery (COD)</strong>
-                                        <small>
-                                            Pembayaran dilakukan ketika pesanan diterima.
-                                        </small>
-                                    </span>
+                                        <span class="method-check">
+                                            ✓
+                                        </span>
 
-                                </label>
+                                    </label>
+
+
+                                    <!-- E-WALLET -->
+                                    <label class="method-option">
+
+                                        <input
+                                            type="radio"
+                                            name="metode_pembayaran"
+                                            value="E-Wallet"
+                                        >
+
+                                        <span class="method-icon">
+                                            📱
+                                        </span>
+
+                                        <span class="method-text">
+
+                                            <strong>E-Wallet</strong>
+
+                                            <small>
+                                                Pembayaran menggunakan dompet digital.
+                                            </small>
+
+                                        </span>
+
+                                        <span class="method-check">
+                                            ✓
+                                        </span>
+
+                                    </label>
+
+
+                                    <!-- COD -->
+                                    <label class="method-option">
+
+                                        <input
+                                            type="radio"
+                                            name="metode_pembayaran"
+                                            value="COD"
+                                        >
+
+                                        <span class="method-icon">
+                                            🚚
+                                        </span>
+
+                                        <span class="method-text">
+
+                                            <strong>Cash on Delivery (COD)</strong>
+
+                                            <small>
+                                                Pembayaran dilakukan ketika pesanan diterima.
+                                            </small>
+
+                                        </span>
+
+                                        <span class="method-check">
+                                            ✓
+                                        </span>
+
+                                    </label>
+
+                                </div>
+
+
+                                <!-- TOTAL RINGKAS -->
+                                <div class="method-total">
+
+                                    <span>Total yang harus dibayar</span>
+
+                                    <strong>
+                                        Rp<?= number_format(
+                                            $data_pemesanan["total_pemesanan"],
+                                            0,
+                                            ",",
+                                            "."
+                                        ); ?>
+                                    </strong>
+
+                                </div>
+
 
                                 <button type="submit" class="btn-payment">
-                                    Konfirmasi Pembayaran
+
+                                    <span>Konfirmasi Pembayaran</span>
+                                    <span>→</span>
+
                                 </button>
 
                             </form>
 
+
                             <div class="payment-note">
-                                Setelah memilih metode pembayaran, data pembayaran akan disimpan dan menunggu konfirmasi admin.
+
+                                <span>ℹ️</span>
+
+                                <p>
+                                    Setelah memilih metode pembayaran,
+                                    data akan disimpan dan menunggu konfirmasi admin.
+                                </p>
+
                             </div>
+
 
                         <?php endif; ?>
 
                     </section>
+
+                </div>
+
+            <?php else : ?>
+
+
+                <!-- JIKA DATA PESANAN TIDAK ADA -->
+                <div class="payment-empty-state">
+
+                    <div class="payment-empty-icon">
+                        💳
+                    </div>
+
+                    <h3>Pesanan Belum Ditemukan</h3>
+
+                    <p>
+                        Silakan pilih pesanan terlebih dahulu melalui halaman
+                        Pesanan Saya untuk melanjutkan pembayaran.
+                    </p>
+
+                    <a href="pemesanan.php" class="payment-empty-button">
+                        Lihat Pesanan Saya
+                    </a>
 
                 </div>
 
@@ -865,8 +897,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && $data_pemesanan) {
     </main>
 
 </div>
-
-<script src="../assets/js/dashboard.js"></script>
 
 </body>
 </html>

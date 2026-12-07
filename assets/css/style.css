@@ -692,3 +692,15 @@
 .admin-dashboard .page-content .btn-kembali:hover {
     background-color: #A95050;
 }
+
+.breadcrumb {
+    color: #873535;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.breadcrumb span {
+    color: #927C75;
+    font-weight: normal;
+    margin-right: 5px;
+}

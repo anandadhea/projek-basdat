@@ -126,6 +126,12 @@ unset($_SESSION["error_checkout"]);
                 <span class="menu-icon">📋</span>
                 <span>Pemesanan</span>
             </a>
+
+            <a href="pembayaran.php" class="menu-item">
+                <span class="menu-icon">💳</span>
+                <span>Pembayaran</span>
+            </a>
+            
         </nav>
 
         <div class="sidebar-footer">

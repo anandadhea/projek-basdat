@@ -95,7 +95,7 @@ $total_menipis = mysqli_fetch_assoc($query_menipis)["total"];
 
         <div class="topbar">
             <div class="breadcrumb">
-                <span>Dashboard</span> / Data Obat
+                <span>Dashboard</span>  Data Obat
             </div>
 
             <div class="admin-dropdown">

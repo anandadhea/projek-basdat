@@ -272,6 +272,12 @@ $hasil_obat = mysqli_stmt_get_result($query_obat);
                 <span class="menu-icon">📋</span>
                 <span>Pemesanan</span>
             </a>
+
+            <a href="pembayaran.php" class="menu-item">
+                <span class="menu-icon">💳</span>
+                <span>Pembayaran</span>
+            </a>
+            
     </nav>
 
     <div class="sidebar-footer">

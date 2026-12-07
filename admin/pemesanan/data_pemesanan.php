@@ -2,7 +2,7 @@
 session_start();
 require_once __DIR__ . "/../../config/koneksi.php";
 
-// MENGECEK LOGIN ADMIN
+// CEK LOGIN ADMIN
 if (
     !isset($_SESSION["id_user"]) ||
     !isset($_SESSION["role"]) ||
@@ -12,93 +12,113 @@ if (
     exit;
 }
 
-// TOKEN KEAMANAN FORM
+// TOKEN CSRF
 if (empty($_SESSION["csrf_pemesanan"])) {
     $_SESSION["csrf_pemesanan"] = bin2hex(random_bytes(32));
 }
 
-$pesan = "";
-
-
 // PROSES KONFIRMASI PESANAN
 if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["konfirmasi"])) {
 
-    $id_pemesanan = trim($_POST["id_pemesanan"] ?? "");
-    $token = $_POST["csrf_token"] ?? "";
-
-    // CEK DATA FORM
-    if ($id_pemesanan === "") {
-        header("Location: data_pemesanan.php?pesan=id_kosong");
-        exit;
-    }
-
-    // CEK TOKEN KEAMANAN
     if (
-        !is_string($token) ||
-        !hash_equals($_SESSION["csrf_pemesanan"], $token)
+        !isset($_POST["csrf_token"]) ||
+        !hash_equals($_SESSION["csrf_pemesanan"], $_POST["csrf_token"])
     ) {
         header("Location: data_pemesanan.php?pesan=gagal");
         exit;
     }
 
-    // MENGAMBIL ID ADMIN YANG SEDANG LOGIN
-    $stmt_admin = $conn->prepare("
-        SELECT id_admin
-        FROM Admin
-        WHERE id_user = ?
-    ");
+    $id_pemesanan = trim($_POST["id_pemesanan"] ?? "");
 
-    if (!$stmt_admin) {
-        die("Gagal menyiapkan query admin: " . $conn->error);
+    if ($id_pemesanan === "") {
+        header("Location: data_pemesanan.php?pesan=id_kosong");
+        exit;
     }
 
-    $stmt_admin->bind_param("s", $_SESSION["id_user"]);
-    $stmt_admin->execute();
+    // MENGAMBIL ID ADMIN
+    $id_user = $_SESSION["id_user"];
 
-    $result_admin = $stmt_admin->get_result();
-    $data_admin = $result_admin->fetch_assoc();
+    $stmtAdmin = mysqli_prepare(
+        $conn,
+        "SELECT id_admin FROM Admin WHERE id_user = ?"
+    );
 
-    $stmt_admin->close();
+    mysqli_stmt_bind_param($stmtAdmin, "s", $id_user);
+    mysqli_stmt_execute($stmtAdmin);
 
-    if (!$data_admin) {
+    $resultAdmin = mysqli_stmt_get_result($stmtAdmin);
+    $admin = mysqli_fetch_assoc($resultAdmin);
+    mysqli_stmt_close($stmtAdmin);
+
+    if (!$admin) {
         header("Location: data_pemesanan.php?pesan=admin_tidak_ditemukan");
         exit;
     }
 
-    $id_admin = $data_admin["id_admin"];
+    $id_admin = $admin["id_admin"];
 
-    // UPDATE STATUS PEMESANAN
-    $stmt_konfirmasi = $conn->prepare("
-        UPDATE Pemesanan
-        SET
-            id_admin = ?,
-            status_pemesanan = 'Diproses'
-        WHERE id_pemesanan = ?
-        AND LOWER(TRIM(status_pemesanan)) = 'menunggu'
-    ");
-
-    if (!$stmt_konfirmasi) {
-        die("Gagal menyiapkan query konfirmasi: " . $conn->error);
-    }
-
-    $stmt_konfirmasi->bind_param(
-        "ss",
-        $id_admin,
-        $id_pemesanan
+    // UBAH STATUS MENJADI DIPROSES
+    $stmt = mysqli_prepare(
+        $conn,
+        "UPDATE Pemesanan
+         SET id_admin = ?, status_pemesanan = 'Diproses'
+         WHERE id_pemesanan = ?
+         AND LOWER(TRIM(status_pemesanan)) = 'menunggu'"
     );
 
-    if (!$stmt_konfirmasi->execute()) {
-        die("Gagal memperbarui pesanan: " . $stmt_konfirmasi->error);
-    }
+    mysqli_stmt_bind_param($stmt, "ss", $id_admin, $id_pemesanan);
+    mysqli_stmt_execute($stmt);
 
-    $jumlah_diubah = $stmt_konfirmasi->affected_rows;
-
-    $stmt_konfirmasi->close();
-
-    if ($jumlah_diubah > 0) {
+    if (mysqli_stmt_affected_rows($stmt) > 0) {
+        mysqli_stmt_close($stmt);
         header("Location: data_pemesanan.php?pesan=berhasil");
         exit;
     }
+
+    mysqli_stmt_close($stmt);
+
+    header("Location: data_pemesanan.php?pesan=sudah_diproses");
+    exit;
+}
+
+
+// PROSES SELESAIKAN PESANAN
+if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["selesaikan"])) {
+
+    if (
+        !isset($_POST["csrf_token"]) ||
+        !hash_equals($_SESSION["csrf_pemesanan"], $_POST["csrf_token"])
+    ) {
+        header("Location: data_pemesanan.php?pesan=gagal");
+        exit;
+    }
+
+    $id_pemesanan = trim($_POST["id_pemesanan"] ?? "");
+
+    if ($id_pemesanan === "") {
+        header("Location: data_pemesanan.php?pesan=id_kosong");
+        exit;
+    }
+
+    // UBAH STATUS MENJADI SELESAI
+    $stmt = mysqli_prepare(
+        $conn,
+        "UPDATE Pemesanan
+         SET status_pemesanan = 'Selesai'
+         WHERE id_pemesanan = ?
+         AND LOWER(TRIM(status_pemesanan)) = 'diproses'"
+    );
+
+    mysqli_stmt_bind_param($stmt, "s", $id_pemesanan);
+    mysqli_stmt_execute($stmt);
+
+    if (mysqli_stmt_affected_rows($stmt) > 0) {
+        mysqli_stmt_close($stmt);
+        header("Location: data_pemesanan.php?pesan=selesai");
+        exit;
+    }
+
+    mysqli_stmt_close($stmt);
 
     header("Location: data_pemesanan.php?pesan=sudah_diproses");
     exit;
@@ -106,20 +126,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["konfirmasi"])) {
 
 
 // NOTIFIKASI
-if (isset($_GET["pesan"])) {
+$pesan = $_GET["pesan"] ?? "";
 
-    if ($_GET["pesan"] === "berhasil") {
-        $pesan = "Pesanan berhasil dikonfirmasi dan sekarang sedang diproses.";
-    } elseif ($_GET["pesan"] === "sudah_diproses") {
-        $pesan = "Pesanan sudah diproses atau tidak ditemukan.";
-    } elseif ($_GET["pesan"] === "admin_tidak_ditemukan") {
-        $pesan = "Data admin yang sedang login tidak ditemukan.";
-    } elseif ($_GET["pesan"] === "id_kosong") {
-        $pesan = "ID pemesanan tidak terkirim. Silakan coba kembali.";
-    } elseif ($_GET["pesan"] === "gagal") {
-        $pesan = "Permintaan konfirmasi tidak valid. Silakan coba kembali.";
-    }
-}
 
 // MENGAMBIL DATA PEMESANAN
 $query = "
@@ -132,15 +140,21 @@ $query = "
         ua.nama AS nama_admin,
         pl.id_pelanggan,
         up.nama AS nama_pelanggan
+
     FROM Pemesanan p
+
     LEFT JOIN Admin a
         ON p.id_admin = a.id_admin
+
     LEFT JOIN Users ua
         ON a.id_user = ua.id_user
+
     LEFT JOIN Pelanggan pl
         ON p.id_pelanggan = pl.id_pelanggan
+
     LEFT JOIN Users up
         ON pl.id_user = up.id_user
+
     ORDER BY p.tanggal_pemesanan DESC
 ";
 
@@ -158,7 +172,7 @@ if (!$result) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Data Pemesanan - PharmaTrack</title>
+    <title>Data Pemesanan | PharmaTrack</title>
 
     <link rel="stylesheet" href="../../assets/css/pemesanan.css">
 </head>
@@ -167,7 +181,6 @@ if (!$result) {
 
 <div class="dashboard-container">
 
-    <!-- SIDEBAR -->
     <aside class="sidebar">
 
         <div class="sidebar-logo">
@@ -175,210 +188,295 @@ if (!$result) {
             <span>PharmaTrack</span>
         </div>
 
-        <p class="menu-title">MENU UTAMA</p>
+        <nav class="sidebar-menu">
 
-        <nav>
-            <a href="../dashboard.php"><span>▦</span> Dashboard</a>
-            <a href="../obat/data_obat.php"><span>💊</span> Data Obat</a>
-            <a href="../kategori/data_kategori.php"><span>▤</span> Kategori Obat</a>
-            <a href="../supplier/data_supplier.php"><span>♧</span> Data Supplier</a>
-            <a href="../pembelian/data_pembelian.php"><span>🛒</span> Pembelian Stok Obat</a>
-            <a href="../batch/data_batch.php"><span>▣</span> Batch Obat</a>
-            <a href="data_pemesanan.php" class="active"><span>▤</span> Data Pemesanan</a>
-            <a href="../pengeluaran/data_pengeluaran.php"><span>↗</span> Pengeluaran Stok</a>
-            <a href="../../pelanggan/data_pelanggan.php"><span>♙</span> Data Pelanggan</a>
-            <a href="../kelola_admin.php"><span>♙</span> Kelola Admin</a>
+            <a href="../dashboard.php">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="../obat/data_obat.php">
+                <span>💊</span> Data Obat
+            </a>
+
+            <a href="../kategori/data_kategori.php">
+                <span>▤</span> Kategori Obat
+            </a>
+
+            <a href="../supplier/data_supplier.php">
+                <span>♧</span> Data Supplier
+            </a>
+
+            <a href="../pembelian/data_pembelian.php">
+                <span>🛒</span> Pembelian Stok Obat
+            </a>
+
+            <a href="../batch/data_batch.php">
+                <span>▣</span> Batch Obat
+            </a>
+
+            <a href="data_pemesanan.php" class="active">
+                <span>▤</span> Data Pemesanan
+            </a>
+
+            <a href="../pengeluaran/data_pengeluaran.php">
+                <span>↗</span> Pengeluaran Stok
+            </a>
+
+            <a href="../../pelanggan/data_pelanggan.php">
+                <span>♙</span> Data Pelanggan
+            </a>
+
+            <a href="../kelola_admin.php">
+                <span>♙</span> Kelola Admin
+            </a>
+
         </nav>
 
     </aside>
 
+
     <main class="main-content">
 
-        <div class="pemesanan-container">
+        <div class="topbar">
 
-            <div class="page-header">
+            <div class="breadcrumb">
+                <span>Dashboard</span>  Data Pemesanan
+            </div>
 
-                <div>
-                    <p class="breadcrumb">Dashboard / Pemesanan</p>
+            <div class="admin-dropdown">
 
-                    <h1>Data Pemesanan</h1>
+                <button type="button" class="admin-button">
 
-                    <p class="subtitle">
-                        Kelola dan pantau seluruh pemesanan pelanggan PharmaTrack.
-                    </p>
-                </div>
+                    <div class="admin-avatar">A</div>
 
-                <div class="header-label">
-                    Manajemen Pemesanan
+                    <span>Admin</span>
+
+                    <span>⌄</span>
+
+                </button>
+
+                <div class="dropdown-menu">
+                    <a href="../profil.php">Profil Admin</a>
+                    <a href="../../auth/logout.php">Logout</a>
                 </div>
 
             </div>
 
-            <div class="pemesanan-content">
+        </div>
 
-                <div class="content-header">
+        <div class="page-header">
 
-                    <div>
-                        <h2>Daftar Pemesanan</h2>
+            <h1>Data Pemesanan</h1>
 
-                        <p>
-                            Berikut merupakan daftar pemesanan pelanggan PharmaTrack.
-                        </p>
-                    </div>
+            <p>
+                Kelola dan pantau pesanan pelanggan PharmaTrack.
+            </p>
 
-                </div>
+        </div>
 
-                <?php if ($pesan !== "") : ?>
 
-                    <div class="alert-pemesanan">
-                        <?= htmlspecialchars($pesan); ?>
-                    </div>
+        <!-- NOTIFIKASI -->
+        <?php if ($pesan === "berhasil") : ?>
 
-                <?php endif; ?>
+            <div class="alert-pemesanan success">
+                Pesanan berhasil dikonfirmasi dan sedang diproses.
+            </div>
 
-                <div class="table-container">
+        <?php elseif ($pesan === "selesai") : ?>
 
-                    <table>
+            <div class="alert-pemesanan success">
+                Pesanan berhasil diselesaikan.
+            </div>
 
-                        <thead>
+        <?php elseif ($pesan === "sudah_diproses") : ?>
+
+            <div class="alert-pemesanan warning">
+                Status pesanan sudah berubah atau tidak dapat diperbarui.
+            </div>
+
+        <?php elseif ($pesan === "admin_tidak_ditemukan") : ?>
+
+            <div class="alert-pemesanan error">
+                Data admin tidak ditemukan.
+            </div>
+
+        <?php elseif ($pesan === "id_kosong") : ?>
+
+            <div class="alert-pemesanan error">
+                ID pemesanan tidak ditemukan.
+            </div>
+
+        <?php elseif ($pesan === "gagal") : ?>
+
+            <div class="alert-pemesanan error">
+                Permintaan tidak valid. Silakan coba kembali.
+            </div>
+
+        <?php endif; ?>
+
+        <div class="table-container">
+
+            <table class="table-pemesanan">
+
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>ID Pemesanan</th>
+                        <th>Tanggal Pemesanan</th>
+                        <th>Nama Pelanggan</th>
+                        <th>Admin</th>
+                        <th>Total Pemesanan</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <?php if (mysqli_num_rows($result) > 0) : ?>
+
+                        <?php $no = 1; ?>
+
+                        <?php while ($data = mysqli_fetch_assoc($result)) : ?>
+
+                            <?php
+                            $status = strtolower(trim($data["status_pemesanan"]));
+
+                            $classStatus = "status-default";
+
+                            if ($status === "menunggu") {
+                                $classStatus = "status-menunggu";
+                            } elseif ($status === "diproses") {
+                                $classStatus = "status-diproses";
+                            } elseif ($status === "selesai") {
+                                $classStatus = "status-selesai";
+                            } elseif ($status === "dibatalkan") {
+                                $classStatus = "status-dibatalkan";
+                            }
+                            ?>
+
                             <tr>
-                                <th>No</th>
-                                <th>ID Pemesanan</th>
-                                <th>Nama Pelanggan</th>
-                                <th>Admin</th>
-                                <th>Tanggal Pemesanan</th>
-                                <th>Total Pemesanan</th>
-                                <th>Status</th>
-                                <th>Aksi</th>
+
+                                <td><?= $no++; ?></td>
+
+                                <td>
+                                    <?= htmlspecialchars($data["id_pemesanan"]); ?>
+                                </td>
+
+                                <td>
+                                    <?= date(
+                                        "d-m-Y H:i",
+                                        strtotime($data["tanggal_pemesanan"])
+                                    ); ?>
+                                </td>
+
+                                <td>
+                                    <?= htmlspecialchars($data["nama_pelanggan"] ?? "-"); ?>
+                                </td>
+
+                                <td>
+                                    <?= htmlspecialchars($data["nama_admin"] ?? "-"); ?>
+                                </td>
+
+                                <td>
+                                    Rp <?= number_format(
+                                        $data["total_pemesanan"],
+                                        0,
+                                        ",",
+                                        "."
+                                    ); ?>
+                                </td>
+
+                                <td>
+                                    <span class="status-badge <?= $classStatus; ?>">
+                                        <?= htmlspecialchars($data["status_pemesanan"]); ?>
+                                    </span>
+                                </td>
+
+                                <!-- AKSI -->
+                                <td>
+
+                                    <?php if ($status === "menunggu") : ?>
+
+                                        <form method="POST" action="data_pemesanan.php" class="form-konfirmasi" onsubmit="return false;">
+
+                                            <input type="hidden" name="konfirmasi" value="1">
+
+                                            <input
+                                                type="hidden"
+                                                name="id_pemesanan"
+                                                value="<?= htmlspecialchars($data["id_pemesanan"]); ?>"
+                                            >
+
+                                            <input
+                                                type="hidden"
+                                                name="csrf_token"
+                                                value="<?= htmlspecialchars($_SESSION["csrf_pemesanan"]); ?>"
+                                            >
+
+                                            <button
+                                                type="button"
+                                                class="btn-konfirmasi"
+                                                onclick="bukaPopupKonfirmasi(this)"
+                                            >
+                                                Konfirmasi
+                                            </button>
+
+                                        </form>
+
+                                    <?php elseif ($status === "diproses") : ?>
+
+                                        <form method="POST" action="data_pemesanan.php" class="form-konfirmasi" onsubmit="return false;">
+
+                                            <input type="hidden" name="selesaikan" value="1">
+
+                                            <input
+                                                type="hidden"
+                                                name="id_pemesanan"
+                                                value="<?= htmlspecialchars($data["id_pemesanan"]); ?>"
+                                            >
+
+                                            <input
+                                                type="hidden"
+                                                name="csrf_token"
+                                                value="<?= htmlspecialchars($_SESSION["csrf_pemesanan"]); ?>"
+                                            >
+
+                                            <button
+                                                type="button"
+                                                class="btn-selesai"
+                                                onclick="bukaPopupSelesai(this)"
+                                            >
+                                                Selesaikan
+                                            </button>
+
+                                        </form>
+
+                                    <?php else : ?>
+
+                                        <span class="aksi-selesai">-</span>
+
+                                    <?php endif; ?>
+
+                                </td>
+
                             </tr>
-                        </thead>
 
-                        <tbody>
+                        <?php endwhile; ?>
 
-                            <?php if (mysqli_num_rows($result) > 0) : ?>
+                    <?php else : ?>
 
-                                <?php $no = 1; ?>
+                        <tr>
+                            <td colspan="8" class="data-kosong">
+                                Belum ada data pemesanan.
+                            </td>
+                        </tr>
 
-                                <?php while ($data = mysqli_fetch_assoc($result)) : ?>
+                    <?php endif; ?>
 
-                                    <?php
-                                    $status = strtolower(trim($data["status_pemesanan"]));
+                </tbody>
 
-                                    $status_class = "status-lain";
-
-                                    if ($status == "menunggu") {
-                                        $status_class = "status-menunggu";
-                                    } elseif ($status == "diproses") {
-                                        $status_class = "status-diproses";
-                                    } elseif ($status == "selesai") {
-                                        $status_class = "status-selesai";
-                                    } elseif ($status == "dibatalkan") {
-                                        $status_class = "status-dibatalkan";
-                                    }
-                                    ?>
-
-                                    <tr>
-
-                                        <td><?= $no++; ?></td>
-
-                                        <td>
-                                            <?= htmlspecialchars($data["id_pemesanan"]); ?>
-                                        </td>
-
-                                        <td>
-                                            <?= htmlspecialchars($data["nama_pelanggan"] ?? "-"); ?>
-                                        </td>
-
-                                        <td>
-                                            <?= htmlspecialchars($data["nama_admin"] ?? "-"); ?>
-                                        </td>
-
-                                        <td>
-                                            <?= htmlspecialchars($data["tanggal_pemesanan"]); ?>
-                                        </td>
-
-                                        <td>
-                                            Rp <?= number_format(
-                                                $data["total_pemesanan"],
-                                                0,
-                                                ',',
-                                                '.'
-                                            ); ?>
-                                        </td>
-
-                                        <td>
-                                            <span class="status <?= $status_class; ?>">
-                                                <?= htmlspecialchars($data["status_pemesanan"]); ?>
-                                            </span>
-                                        </td>
-
-                                        <td>
-
-                                            <?php if ($status == "menunggu") : ?>
-
-                                                <form
-                                                    method="POST"
-                                                    action="data_pemesanan.php"
-                                                    class="form-konfirmasi"
-                                                    onsubmit="return false;"
-                                                >
-
-                                                <input
-                                                    type="hidden"
-                                                    name="konfirmasi"
-                                                    value="selesai">
-
-                                                    <input
-                                                        type="hidden"
-                                                        name="id_pemesanan"
-                                                        value="<?= htmlspecialchars($data["id_pemesanan"]); ?>"
-                                                    >
-
-                                                    <input
-                                                        type="hidden"
-                                                        name="csrf_token"
-                                                        value="<?= htmlspecialchars($_SESSION["csrf_pemesanan"]); ?>"
-                                                    >
-
-                                                    <button
-                                                        type="button"
-                                                        class="btn-konfirmasi"
-                                                        onclick="bukaPopupKonfirmasi(this)"
-                                                    >
-                                                        Konfirmasi
-                                                    </button>
-
-                                                </form>
-
-                                            <?php else : ?>
-
-                                                <span class="aksi-selesai">-</span>
-
-                                            <?php endif; ?>
-
-                                        </td>
-
-                                    </tr>
-
-                                <?php endwhile; ?>
-
-                            <?php else : ?>
-
-                                <tr>
-                                    <td colspan="8" class="empty-data">
-                                        Belum ada data pemesanan.
-                                    </td>
-                                </tr>
-
-                            <?php endif; ?>
-
-                        </tbody>
-
-                    </table>
-
-                </div>
-
-            </div>
+            </table>
 
         </div>
 
@@ -390,16 +488,13 @@ if (!$result) {
 
     <div class="popup-konfirmasi">
 
-        <div class="popup-icon">
-            📦
-        </div>
+        <div class="popup-icon">!</div>
 
         <h2>Konfirmasi Pesanan?</h2>
 
         <p>
             Apakah kamu yakin ingin mengonfirmasi pesanan ini?
-            Status pesanan akan berubah menjadi
-            <strong>Diproses</strong>.
+            Pesanan akan berubah menjadi <strong>Diproses</strong>.
         </p>
 
         <div class="popup-actions">
@@ -426,26 +521,60 @@ if (!$result) {
 
 </div>
 
+
+<!-- POPUP SELESAIKAN -->
+<div class="popup-overlay" id="popupSelesai">
+
+    <div class="popup-konfirmasi">
+
+        <div class="popup-icon">✓</div>
+
+        <h2>Selesaikan Pesanan?</h2>
+
+        <p>
+            Apakah kamu yakin ingin menyelesaikan pesanan ini?
+            Status pesanan akan berubah menjadi <strong>Selesai</strong>.
+        </p>
+
+        <div class="popup-actions">
+
+            <button
+                type="button"
+                class="btn-batal"
+                onclick="tutupPopupSelesai()"
+            >
+                Batal
+            </button>
+
+            <button
+                type="button"
+                class="btn-popup-konfirmasi"
+                onclick="kirimSelesai()"
+            >
+                Ya, Selesaikan
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
 <script>
 
 let formKonfirmasiAktif = null;
 
 function bukaPopupKonfirmasi(button) {
-
     formKonfirmasiAktif = button.closest("form");
 
-    document
-        .getElementById("popupKonfirmasi")
-        .classList.add("show");
+    document.getElementById("popupKonfirmasi").classList.add("show");
 
     document.body.style.overflow = "hidden";
 }
 
 function tutupPopupKonfirmasi() {
-
-    document
-        .getElementById("popupKonfirmasi")
-        .classList.remove("show");
+    document.getElementById("popupKonfirmasi").classList.remove("show");
 
     document.body.style.overflow = "";
 
@@ -453,31 +582,60 @@ function tutupPopupKonfirmasi() {
 }
 
 function kirimKonfirmasi() {
-
     if (formKonfirmasiAktif) {
         formKonfirmasiAktif.onsubmit = null;
         formKonfirmasiAktif.submit();
     }
 }
 
-document.getElementById("popupKonfirmasi").addEventListener("click", function(event) {
 
+// POPUP SELESAIKAN
+let formSelesaiAktif = null;
+
+function bukaPopupSelesai(button) {
+    formSelesaiAktif = button.closest("form");
+
+    document.getElementById("popupSelesai").classList.add("show");
+
+    document.body.style.overflow = "hidden";
+}
+
+function tutupPopupSelesai() {
+    document.getElementById("popupSelesai").classList.remove("show");
+
+    document.body.style.overflow = "";
+
+    formSelesaiAktif = null;
+}
+
+function kirimSelesai() {
+    if (formSelesaiAktif) {
+        formSelesaiAktif.onsubmit = null;
+        formSelesaiAktif.submit();
+    }
+}
+
+
+document.getElementById("popupKonfirmasi").addEventListener("click", function(event) {
     if (event.target === this) {
         tutupPopupKonfirmasi();
     }
+});
 
+document.getElementById("popupSelesai").addEventListener("click", function(event) {
+    if (event.target === this) {
+        tutupPopupSelesai();
+    }
 });
 
 document.addEventListener("keydown", function(event) {
-
     if (event.key === "Escape") {
         tutupPopupKonfirmasi();
+        tutupPopupSelesai();
     }
-
 });
 
 </script>
 
 </body>
 </html>
-

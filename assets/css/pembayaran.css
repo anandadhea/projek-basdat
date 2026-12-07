@@ -1,0 +1,575 @@
+.payment-page {
+    padding: 20px 30px 30px;
+}
+
+.payment-heading {
+    margin-bottom: 25px;
+}
+
+.payment-heading h2 {
+    color: #642B2B;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.payment-heading p {
+    color: #8A7068;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.payment-label {
+    display: inline-block;
+    background: #F0E4DA;
+    color: #873535;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.payment-alert {
+    padding: 14px 18px;
+    border-radius: 9px;
+    margin-bottom: 22px;
+    font-size: 14px;
+}
+
+.payment-alert.success {
+    background: #E7F3E8;
+    color: #32643B;
+    border: 1px solid #B8D9BD;
+}
+
+.payment-alert.error {
+    background: #F9E5E2;
+    color: #963E35;
+    border: 1px solid #EAC1BB;
+}
+
+/* INFORMASI STATUS PEMBAYARAN */
+
+.payment-information {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #F0E4DA;
+    padding: 18px 20px;
+    border-radius: 12px;
+    margin-bottom: 23px;
+}
+
+.payment-information h3 {
+    color: #642B2B;
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.payment-information p {
+    color: #806A60;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.payment-information .payment-status {
+    margin-left: auto;
+}
+
+/* LAYOUT */
+
+.payment-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 22px;
+    align-items: start;
+}
+
+/* KARTU */
+
+.payment-card {
+    background: #FFFFFF;
+    padding: 25px;
+    border-radius: 13px;
+    border: 1px solid #F0E4DA;
+    box-shadow: 0 3px 15px rgba(70, 35, 25, 0.05);
+}
+
+.payment-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.payment-card-heading h3 {
+    color: #642B2B;
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.payment-card-heading p {
+    color: #927A71;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.payment-card-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #F9EDE5;
+    color: #873535;
+    border-radius: 11px;
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+/* INFORMASI PESANAN */
+
+.order-info {
+    background: #FAF5EE;
+    padding: 16px;
+    border-radius: 10px;
+    margin-bottom: 22px;
+}
+
+.order-info-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 9px 0;
+    border-bottom: 1px solid #EDE2D8;
+    color: #806A60;
+    font-size: 13px;
+}
+
+.order-info-row:first-child {
+    padding-top: 0;
+}
+
+.order-info-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.order-info-row strong {
+    color: #642B2B;
+    text-align: right;
+}
+
+/* DAFTAR OBAT */
+
+.order-list-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.order-list-heading h4 {
+    color: #642B2B;
+    font-size: 14px;
+}
+
+.order-list-heading span {
+    color: #927A71;
+    font-size: 12px;
+}
+
+.order-list {
+    margin-bottom: 20px;
+}
+
+.order-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 14px 0;
+    border-bottom: 1px solid #F0E4DA;
+}
+
+.order-item:last-child {
+    border-bottom: none;
+}
+
+.order-item-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #F9EDE5;
+    color: #873535;
+    border-radius: 9px;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.order-item-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.item-name {
+    color: #642B2B;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.item-detail {
+    color: #927A71;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.item-price {
+    color: #642B2B;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* TOTAL PEMBAYARAN */
+
+.payment-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 18px;
+    margin-top: 12px;
+    background: #FAF5EE;
+    border-radius: 10px;
+    color: #642B2B;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.payment-total strong {
+    color: #873535;
+    font-size: 19px;
+}
+
+/* METODE PEMBAYARAN */
+
+.method-description {
+    color: #927A71;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.method-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.method-option {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 15px;
+    border: 1px solid #E8DCD2;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s ease;
+    background: #FFFFFF;
+}
+
+.method-option:hover {
+    border-color: #C5A99A;
+    background: #FAF5EE;
+}
+
+.method-option:has(input:checked) {
+    border-color: #873535;
+    background: #F9EDE5;
+}
+
+.method-option input {
+    accent-color: #873535;
+    flex-shrink: 0;
+}
+
+.method-icon {
+    width: 39px;
+    height: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #F0E4DA;
+    color: #873535;
+    border-radius: 9px;
+    font-size: 17px;
+    flex-shrink: 0;
+}
+
+.method-text {
+    flex: 1;
+}
+
+.method-text strong {
+    display: block;
+    color: #642B2B;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.method-text small {
+    color: #927A71;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.method-check {
+    color: #873535;
+    font-size: 17px;
+}
+
+/* TOTAL DI FORM */
+
+.method-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #FAF5EE;
+    padding: 15px;
+    border-radius: 9px;
+    margin-top: 20px;
+    color: #765D56;
+    font-size: 13px;
+}
+
+.method-total strong {
+    color: #873535;
+    font-size: 17px;
+}
+
+/* TOMBOL BAYAR */
+
+.btn-payment {
+    width: 100%;
+    padding: 14px;
+    background: #873535;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.2s ease;
+}
+
+.btn-payment:hover {
+    background: #642B2B;
+}
+
+/* STATUS PEMBAYARAN */
+
+.payment-status {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #FFF1D9;
+    color: #98651F;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.payment-status.success {
+    background: #E7F3E8;
+    color: #32643B;
+}
+
+.payment-status.rejected {
+    background: #F9E5E2;
+    color: #963E35;
+}
+
+/* KONFIRMASI PEMBAYARAN */
+
+.payment-confirmation {
+    background: #FAF5EE;
+    border-radius: 11px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.payment-confirmation h4 {
+    color: #642B2B;
+    font-size: 15px;
+    margin: 12px 0 7px;
+}
+
+.payment-confirmation p {
+    color: #927A71;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.payment-detail-list {
+    margin-top: 18px;
+}
+
+.payment-detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid #F0E4DA;
+    font-size: 12px;
+}
+
+.payment-detail-row span {
+    color: #927A71;
+}
+
+.payment-detail-row strong {
+    color: #642B2B;
+    text-align: right;
+}
+
+/* CATATAN */
+
+.payment-note {
+    background: #FAF5EE;
+    padding: 15px;
+    border-radius: 9px;
+    color: #806A60;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 18px;
+}
+
+.payment-note strong {
+    color: #642B2B;
+}
+
+/* PESAN KOSONG */
+
+.payment-empty-state {
+    background: #FFFFFF;
+    border: 1px solid #F0E4DA;
+    border-radius: 13px;
+    padding: 50px 20px;
+    text-align: center;
+    box-shadow: 0 3px 15px rgba(70, 35, 25, 0.05);
+}
+
+.payment-empty-icon {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 17px;
+    border-radius: 50%;
+    background: #F9EDE5;
+    color: #873535;
+    font-size: 27px;
+}
+
+.payment-empty-state h3 {
+    color: #642B2B;
+    font-size: 18px;
+    margin-bottom: 9px;
+}
+
+.payment-empty-state p {
+    color: #927A71;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.payment-empty-button {
+    display: inline-block;
+    padding: 11px 20px;
+    background: #873535;
+    color: #FFFFFF;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.payment-empty-button:hover {
+    background: #642B2B;
+}
+
+/* KEMBALI */
+
+.back-link {
+    display: inline-block;
+    margin-top: 22px;
+    color: #873535;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.back-link:hover {
+    color: #642B2B;
+}
+
+/* ANIMASI HEADER DINONAKTIFKAN DI HALAMAN PEMBAYARAN */
+
+body.customer-dashboard.payment-body .main-content > .topbar,
+body.customer-dashboard.payment-body .main-content > .topbar.tampil {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .payment-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .payment-page {
+        padding: 18px;
+    }
+
+    .payment-card {
+        padding: 18px;
+    }
+
+    .payment-information {
+        flex-wrap: wrap;
+    }
+
+    .payment-information .payment-status {
+        margin-left: 0;
+    }
+
+    .order-info-row {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .order-info-row strong {
+        text-align: left;
+    }
+
+    .order-item {
+        flex-wrap: wrap;
+    }
+
+    .item-price {
+        margin-left: 55px;
+        text-align: left;
+    }
+}

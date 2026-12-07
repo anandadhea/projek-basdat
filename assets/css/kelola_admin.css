@@ -1,7 +1,7 @@
 .admin-dashboard .kelola-admin-content {
     width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
+    max-width: none;
+    margin: 0;
     padding: 30px 32px 45px;
     box-sizing: border-box;
     color: #442D2D;
@@ -402,4 +402,16 @@
 
 .btn-pendaftaran:hover {
     background-color: #642B2B;
+}
+
+.breadcrumb {
+    color: #873535;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.breadcrumb span {
+    color: #927C75;
+    font-weight: normal;
+    margin-right: 5px;
 }

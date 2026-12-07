@@ -526,14 +526,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                             </div>
 
-                            <button
-                                type="button"
-                                id="tambahObat"
-                                class="btn-tambah-obat"
-                            >
-                                + Tambah Obat
-                            </button>
-
                         </div>
 
                         <div class="form-actions">

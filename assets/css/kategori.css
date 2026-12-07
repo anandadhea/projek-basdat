@@ -103,12 +103,15 @@ body.admin-dashboard {
 .breadcrumb {
     color: #873535;
     font-size: 13px;
+    font-weight: 600;
 }
 
 .breadcrumb span {
-    color: #9B8580;
-    margin-right: 8px;
+    color: #927C75;
+    font-weight: normal;
+    margin-right: 5px;
 }
+
 
 /* DROPDOWN ADMIN */
 .admin-dropdown {

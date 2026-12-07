@@ -2,7 +2,16 @@
 session_start();
 require_once __DIR__ . "/../config/koneksi.php";
 
-// Mengambil data pelanggan dari database
+// MEMASTIKAN HANYA ADMIN YANG DAPAT MENGAKSES
+if (
+    !isset($_SESSION["id_user"]) ||
+    !isset($_SESSION["role"]) ||
+    $_SESSION["role"] !== "Admin"
+) {
+    header("Location: ../admin/login.php");
+    exit;
+}
+
 $query = mysqli_query($conn, "
     SELECT
         u.id_user,
@@ -30,6 +39,7 @@ $total_pelanggan = mysqli_num_rows($query);
 
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -43,16 +53,20 @@ $total_pelanggan = mysqli_num_rows($query);
 
 <div class="container">
 
-    <!-- SIDEBAR -->
     <aside class="sidebar">
 
-        <div class="logo">
+        <div class="sidebar-logo">
+            <img src="../assets/images/logo.png" alt="Logo PharmaTrack">
             <h2>PharmaTrack</h2>
         </div>
 
         <p class="menu-title">MENU UTAMA</p>
 
         <nav>
+
+            <a href="../admin/dashboard.php">
+                <span>▦</span> Dashboard
+            </a>
 
             <a href="../admin/obat/data_obat.php">
                 <span>💊</span> Data Obat
@@ -94,121 +108,155 @@ $total_pelanggan = mysqli_num_rows($query);
 
     </aside>
 
-
-    <!-- MAIN CONTENT -->
     <main class="main-content">
 
-        <!-- HEADER -->
-        <header class="header">
-            <h1>Data Pelanggan</h1>
-            <p>Informasi seluruh pelanggan yang sudah terdaftar di PharmaTrack.</p>
-        </header>
+        <!-- TOPBAR -->
+        <div class="topbar">
+
+            <div class="breadcrumb">
+                <span>Dashboard</span> Data Pelanggan
+            </div>
+
+            <!-- DROPDOWN ADMIN -->
+            <div class="admin-dropdown">
+
+                <button type="button" class="admin-button">
+                    <div class="admin-avatar">A</div>
+                    <span>Admin</span>
+                    <span>⌄</span>
+                </button>
+
+                <div class="dropdown-menu">
+                    <a href="../admin/profil.php">Profil Admin</a>
+                    <a href="../auth/logout.php">Logout</a>
+                </div>
+
+            </div>
+
+        </div>
 
 
-        <!-- CONTENT -->
-        <section class="content">
+        <!-- PAGE CONTENT -->
+        <div class="page-content">
 
-            <div class="content-header">
+            <div class="page-header">
 
-                <h2>Daftar Pelanggan</h2>
-
-                <div class="total">
-                    Total Pelanggan: <?php echo $total_pelanggan; ?>
+                <div>
+                    <h2>Data Pelanggan</h2>
+                    <p>
+                        Informasi seluruh pelanggan yang sudah terdaftar di PharmaTrack.
+                    </p>
                 </div>
 
             </div>
 
 
-            <!-- TABLE -->
-            <div class="table-container">
+            <!-- CONTENT -->
+            <section class="content">
 
-                <table>
+                <div class="content-header">
 
-                    <thead>
-                        <tr>
-                            <th>No</th>
-                            <th>ID User</th>
-                            <th>Nama</th>
-                            <th>Username</th>
-                            <th>Email</th>
-                            <th>Jenis Kelamin</th>
-                            <th>Alamat</th>
-                        </tr>
-                    </thead>
+                    <h2>Daftar Pelanggan</h2>
 
-                    <tbody>
+                    <div class="total">
+                        Total Pelanggan: <?= $total_pelanggan; ?>
+                    </div>
 
-                        <?php if ($total_pelanggan > 0) { ?>
+                </div>
 
-                            <?php $no = 1; ?>
 
-                            <?php while ($data = mysqli_fetch_assoc($query)) { ?>
+                <!-- TABLE -->
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>ID User</th>
+                                <th>Nama</th>
+                                <th>Username</th>
+                                <th>Email</th>
+                                <th>Jenis Kelamin</th>
+                                <th>Alamat</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <?php if ($total_pelanggan > 0) : ?>
+
+                                <?php $no = 1; ?>
+
+                                <?php while ($data = mysqli_fetch_assoc($query)) : ?>
+
+                                    <tr>
+
+                                        <td>
+                                            <?= $no++; ?>
+                                        </td>
+
+                                        <td>
+                                            <?= htmlspecialchars($data['id_user']); ?>
+                                        </td>
+
+                                        <td>
+                                            <?= htmlspecialchars($data['nama']); ?>
+                                        </td>
+
+                                        <td>
+                                            <?= htmlspecialchars($data['username']); ?>
+                                        </td>
+
+                                        <td>
+                                            <?= htmlspecialchars($data['email']); ?>
+                                        </td>
+
+                                        <td>
+                                            <?= htmlspecialchars($data['jenis_kelamin'] ?? '-'); ?>
+                                        </td>
+
+                                        <td>
+                                            <?php
+                                            $alamat = array_filter([
+                                                $data['nama_jalan'],
+                                                $data['desa'],
+                                                $data['kecamatan'],
+                                                $data['kabupaten'],
+                                                $data['provinsi']
+                                            ]);
+
+                                            echo htmlspecialchars(
+                                                !empty($alamat)
+                                                    ? implode(', ', $alamat)
+                                                    : '-'
+                                            );
+                                            ?>
+                                        </td>
+
+                                    </tr>
+
+                                <?php endwhile; ?>
+
+                            <?php else : ?>
 
                                 <tr>
-
-                                    <td>
-                                        <?php echo $no++; ?>
+                                    <td colspan="7" class="empty-data">
+                                        Belum ada pelanggan yang terdaftar.
                                     </td>
-
-                                    <td>
-                                        <?php echo htmlspecialchars($data['id_user']); ?>
-                                    </td>
-
-                                    <td>
-                                        <?php echo htmlspecialchars($data['nama']); ?>
-                                    </td>
-
-                                    <td>
-                                        <?php echo htmlspecialchars($data['username']); ?>
-                                    </td>
-
-                                    <td>
-                                        <?php echo htmlspecialchars($data['email']); ?>
-                                    </td>
-
-                                    <td>
-                                        <?php echo htmlspecialchars($data['jenis_kelamin'] ?? '-'); ?>
-                                    </td>
-
-                                    <td>
-                                        <?php
-                                        $alamat = array_filter([
-                                            $data['nama_jalan'],
-                                            $data['desa'],
-                                            $data['kecamatan'],
-                                            $data['kabupaten'],
-                                            $data['provinsi']
-                                        ]);
-
-                                        echo htmlspecialchars(
-                                            !empty($alamat)
-                                                ? implode(', ', $alamat)
-                                                : '-'
-                                        );
-                                        ?>
-                                    </td>
-
                                 </tr>
 
-                            <?php } ?>
+                            <?php endif; ?>
 
-                        <?php } else { ?>
+                        </tbody>
 
-                            <tr>
-                                <td colspan="7" class="empty-data">
-                                    Belum ada pelanggan yang terdaftar.
-                                </td>
-                            </tr>
+                    </table>
 
-                        <?php } ?>
+                </div>
 
-                    </tbody>
+            </section>
 
-                </table>
-
-            </div>
-
-        </section>
+        </div>
 
     </main>
 

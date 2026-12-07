@@ -68,7 +68,8 @@ function statusKadaluarsa(string $tanggal): string {
     <!-- SIDEBAR -->
     <aside class="sidebar">
 
-        <div class="logo">
+        <div class="sidebar-logo">
+            <img src="../../assets/images/logo.png" alt="Logo PharmaTrack">
             <h2>PharmaTrack</h2>
         </div>
 
