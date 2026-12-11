@@ -497,8 +497,6 @@ function statusClass($status = "")
 
                                 </div>
 
-                        </div>
-
                         </article>
 
                     <?php endforeach; ?>

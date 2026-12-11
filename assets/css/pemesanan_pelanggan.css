@@ -1,3 +1,4 @@
+
 * {
     margin: 0;
     padding: 0;
@@ -16,7 +17,10 @@ body.pemesanan-page {
     min-height: 100vh;
 }
 
-/* SIDEBAR */
+/* =====================================
+   SIDEBAR
+===================================== */
+
 .sidebar {
     width: 245px;
     min-width: 245px;
@@ -133,15 +137,20 @@ body.pemesanan-page {
     color: #E8C9BA;
 }
 
-/* MAIN CONTENT */
+/* =====================================
+   MAIN CONTENT
+===================================== */
+
 .main-content {
     width: calc(100% - 245px);
+    min-width: 0;
     min-height: 100vh;
     margin-left: 245px;
     padding: 25px 30px 0;
 }
 
 /* TOPBAR */
+
 .topbar {
     width: 100%;
     display: flex;
@@ -173,6 +182,7 @@ body.pemesanan-page {
 }
 
 /* DROPDOWN AKUN */
+
 .pelanggan-dropdown {
     position: relative;
     margin-left: auto;
@@ -242,7 +252,10 @@ body.pemesanan-page {
     display: block;
 }
 
-/* HERO */
+/* =====================================
+   HERO
+===================================== */
+
 .order-hero {
     width: 100%;
     min-height: 175px;
@@ -299,7 +312,10 @@ body.pemesanan-page {
     font-size: 52px;
 }
 
-/* SECTION HEADING */
+/* =====================================
+   SECTION HEADING
+===================================== */
+
 .order-section {
     width: 100%;
     padding-bottom: 30px;
@@ -337,6 +353,7 @@ body.pemesanan-page {
 }
 
 /* EMPTY ORDER */
+
 .empty-order {
     min-height: 320px;
     padding: 45px 20px;
@@ -393,6 +410,7 @@ body.pemesanan-page {
 }
 
 /* ALERT */
+
 .alert-message {
     padding: 15px 18px;
     margin-bottom: 20px;
@@ -406,7 +424,10 @@ body.pemesanan-page {
     color: #A12F2F;
 }
 
-/* ORDER CARD */
+/* =====================================
+   ORDER CARD
+===================================== */
+
 .order-list {
     display: flex;
     flex-direction: column;
@@ -415,6 +436,7 @@ body.pemesanan-page {
 
 .order-card {
     width: 100%;
+    min-width: 0;
     background: #FFF;
     border: 1px solid #EADBD0;
     border-radius: 13px;
@@ -423,6 +445,7 @@ body.pemesanan-page {
 }
 
 /* ORDER HEADER */
+
 .order-card-header {
     padding: 20px 23px;
     display: flex;
@@ -476,6 +499,7 @@ body.pemesanan-page {
 }
 
 /* STATUS COLORS */
+
 .status-menunggu {
     background: #FFF1D6;
     color: #9A690D;
@@ -497,6 +521,7 @@ body.pemesanan-page {
 }
 
 /* ORDER BODY */
+
 .order-card-body {
     padding: 20px 23px;
 }
@@ -565,11 +590,12 @@ body.pemesanan-page {
     white-space: nowrap;
 }
 
-/* PAYMENT INFORMATION */
+/* PAYMENT INFORMATION DI KARTU */
+
 .order-payment {
     padding: 16px 23px;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 15px;
     background: #FFFCF9;
     border-top: 1px solid #F0E4DA;
@@ -580,6 +606,7 @@ body.pemesanan-page {
     display: flex;
     flex-direction: column;
     gap: 7px;
+    min-width: 0;
 }
 
 .payment-info span {
@@ -590,6 +617,7 @@ body.pemesanan-page {
 .payment-info strong {
     color: #642B2B;
     font-size: 12px;
+    overflow-wrap: anywhere;
 }
 
 .payment-info .payment-unavailable {
@@ -598,10 +626,11 @@ body.pemesanan-page {
 }
 
 /* ORDER FOOTER */
+
 .order-card-footer {
     padding: 18px 23px;
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     gap: 15px;
 }
@@ -618,16 +647,48 @@ body.pemesanan-page {
     font-size: 19px;
 }
 
+.order-footer-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 15px;
+    min-width: 0;
+}
+
 .order-payment-total {
     text-align: right;
+    min-width: 0;
 }
 
 .order-payment-total strong {
     color: #642B2B;
     font-size: 13px;
+    overflow-wrap: anywhere;
 }
 
-/* FOOTER */
+.btn-detail-order {
+    padding: 10px 17px;
+    background: #873535;
+    color: #FFF;
+    border: none;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s ease;
+    white-space: nowrap;
+}
+
+.btn-detail-order:hover {
+    background: #642B2B;
+    transform: translateY(-2px);
+}
+
+/* =====================================
+   FOOTER HALAMAN
+===================================== */
+
 .main-footer {
     padding: 20px 0;
     margin-top: 5px;
@@ -640,7 +701,250 @@ body.pemesanan-page {
     font-size: 10px;
 }
 
-/* RESPONSIVE */
+/* =====================================
+   POPUP DETAIL PEMESANAN
+===================================== */
+
+.detail-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background: rgba(45, 25, 25, .55);
+    backdrop-filter: blur(3px);
+}
+
+.detail-modal.show {
+    display: flex;
+}
+
+.detail-modal-content {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 780px;
+    max-height: calc(100vh - 50px);
+    min-width: 0;
+    margin: auto;
+    background: #FFF;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 15px 45px rgba(50, 20, 20, .2);
+}
+
+/* HEADER POPUP */
+
+.detail-modal-header {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 23px 28px;
+    background: #FFFCF9;
+    border-bottom: 1px solid #F0E4DA;
+}
+
+.detail-modal-header h2 {
+    color: #873535;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+/* ISI POPUP */
+
+.detail-modal-body {
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: 27px 28px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    font-family: Arial, sans-serif;
+}
+
+/* INFORMASI PEMESANAN */
+
+.detail-order-info {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+    padding: 18px;
+    margin-bottom: 27px;
+    background: #FAF5EE;
+    border: 1px solid #F0E4DA;
+    border-radius: 12px;
+}
+
+.detail-order-info > div {
+    min-width: 0;
+    padding: 5px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.detail-order-info span,
+.detail-payment-info span {
+    color: #927B70;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.detail-order-info strong,
+.detail-payment-info strong {
+    color: #642B2B;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* JUDUL BAGIAN */
+
+.modal-section-title {
+    color: #642B2B;
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0 0 14px;
+}
+
+/* TABEL DAFTAR OBAT */
+
+.detail-table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin-bottom: 28px;
+    overflow-x: auto;
+    border: 1px solid #EADBD0;
+    border-radius: 10px;
+}
+
+.detail-table {
+    width: 100%;
+    min-width: 500px;
+    border-collapse: collapse;
+    background: #FFF;
+}
+
+.detail-table th {
+    padding: 14px 13px;
+    background: #873535;
+    color: #FFF;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.detail-table td {
+    padding: 14px 13px;
+    border-bottom: 1px solid #F0E4DA;
+    color: #49302D;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.detail-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.detail-table tbody tr:hover {
+    background: #FFFCF9;
+}
+
+/* INFORMASI PEMBAYARAN */
+
+.detail-payment-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+    width: 100%;
+    padding: 18px;
+    margin: 0 0 23px;
+    background: #FAF5EE;
+    border: 1px solid #F0E4DA;
+    border-radius: 12px;
+}
+
+.detail-payment-info > div {
+    min-width: 0;
+    min-height: 75px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 14px;
+    background: #FFF;
+    border: 1px solid #F0E4DA;
+    border-radius: 9px;
+}
+
+/* TOTAL PEMESANAN */
+
+.detail-grand-total {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 19px 21px;
+    background: #F9EDE5;
+    border: 1px solid #E8C9BA;
+    border-radius: 11px;
+}
+
+.detail-grand-total span {
+    color: #642B2B;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.detail-grand-total strong {
+    color: #873535;
+    font-size: 21px;
+    font-weight: 700;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* FOOTER POPUP */
+
+.detail-modal-footer {
+    flex-shrink: 0;
+    padding: 17px 28px;
+    display: flex;
+    justify-content: flex-end;
+    border-top: 1px solid #F0E4DA;
+    background: #FFFCF9;
+}
+
+.detail-modal-footer button {
+    padding: 11px 25px;
+    background: #873535;
+    color: #FFF;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.detail-modal-footer button:hover {
+    background: #642B2B;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
 @media (max-width: 1000px) {
     .sidebar {
         width: 215px;
@@ -656,7 +960,7 @@ body.pemesanan-page {
 
 @media (max-width: 750px) {
     .order-payment {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .order-hero {
@@ -772,6 +1076,34 @@ body.pemesanan-page {
     .order-card-footer {
         padding: 16px 17px;
     }
+
+    .order-footer-actions {
+        gap: 12px;
+    }
+
+    .detail-modal {
+        padding: 15px;
+    }
+
+    .detail-modal-content {
+        max-height: calc(100vh - 30px);
+    }
+
+    .detail-modal-header {
+        padding: 18px;
+    }
+
+    .detail-modal-body {
+        padding: 20px 18px;
+    }
+
+    .detail-modal-footer {
+        padding: 13px 18px;
+    }
+
+    .detail-order-info {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 @media (max-width: 430px) {
@@ -785,7 +1117,7 @@ body.pemesanan-page {
     }
 
     .order-payment {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .order-item {
@@ -796,234 +1128,80 @@ body.pemesanan-page {
         font-size: 10px;
     }
 
+    .order-card-footer {
+        grid-template-columns: 1fr;
+    }
+
     .order-card-footer h3 {
         font-size: 16px;
+    }
+
+    .order-footer-actions {
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .order-payment-total {
+        text-align: left;
     }
 
     .order-payment-total strong {
         font-size: 11px;
     }
-}
 
-
-/* TOMBOL DETAIL */
-.order-footer-actions {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-
-.btn-detail-order {
-    padding: 10px 17px;
-    background: #873535;
-    color: #FFF;
-    border: none;
-    border-radius: 8px;
-    font-size: 11px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: .2s ease;
-}
-
-.btn-detail-order:hover {
-    background: #642B2B;
-    transform: translateY(-2px);
-}
-
-/* POPUP DETAIL */
-.detail-modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    padding: 20px;
-    background: rgba(40, 20, 20, .55);
-    justify-content: center;
-    align-items: center;
-}
-
-.detail-modal.show {
-    display: flex;
-}
-
-.detail-modal-content {
-    width: 100%;
-    max-width: 680px;
-    max-height: 90vh;
-    overflow-y: auto;
-    background: #FFF;
-    border-radius: 14px;
-    box-shadow: 0 10px 35px rgba(0, 0, 0, .18);
-}
-
-.detail-modal-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 22px 25px;
-    background: #873535;
-    color: #FFF;
-    border-radius: 14px 14px 0 0;
-}
-
-.detail-modal-header span {
-    display: block;
-    margin-bottom: 6px;
-    font-size: 9px;
-    letter-spacing: 1.2px;
-    color: #E8C9BA;
-    font-weight: bold;
-}
-
-.detail-modal-header h2 {
-    font-size: 20px;
-}
-
-.btn-close-modal {
-    width: 32px;
-    height: 32px;
-    border: none;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, .15);
-    color: #FFF;
-    font-size: 23px;
-    cursor: pointer;
-}
-
-.detail-modal-body {
-    padding: 23px 25px;
-}
-
-.detail-order-info {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    padding: 15px;
-    background: #FAF5EE;
-    border-radius: 10px;
-    margin-bottom: 23px;
-}
-
-.detail-order-info div,
-.detail-payment-info div {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-}
-
-.detail-order-info span,
-.detail-payment-info span {
-    font-size: 10px;
-    color: #927B70;
-}
-
-.detail-order-info strong,
-.detail-payment-info strong {
-    font-size: 12px;
-    color: #642B2B;
-    overflow-wrap: anywhere;
-}
-
-.modal-section-title {
-    font-size: 14px;
-    color: #873535;
-    margin-bottom: 13px;
-}
-
-.detail-table-wrapper {
-    width: 100%;
-    overflow-x: auto;
-    margin-bottom: 23px;
-}
-
-.detail-table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 470px;
-}
-
-.detail-table th {
-    padding: 12px;
-    background: #F8EEE7;
-    color: #873535;
-    text-align: left;
-    font-size: 11px;
-}
-
-.detail-table td {
-    padding: 13px 12px;
-    border-bottom: 1px solid #F0E4DA;
-    color: #644E46;
-    font-size: 11px;
-}
-
-.detail-payment-info {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 17px;
-    padding: 16px;
-    background: #FAF5EE;
-    border-radius: 10px;
-}
-
-.detail-grand-total {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 18px 0 5px;
-    margin-top: 17px;
-    border-top: 1px solid #EADBD0;
-}
-
-.detail-grand-total span {
-    font-size: 12px;
-    color: #927B70;
-}
-
-.detail-grand-total strong {
-    font-size: 19px;
-    color: #873535;
-}
-
-.detail-modal-footer {
-    padding: 15px 25px;
-    display: flex;
-    justify-content: flex-end;
-    border-top: 1px solid #F0E4DA;
-}
-
-.detail-modal-footer button {
-    padding: 10px 23px;
-    background: #873535;
-    color: #FFF;
-    border: none;
-    border-radius: 8px;
-    font-size: 12px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.detail-modal-footer button:hover {
-    background: #642B2B;
-}
-
-@media (max-width: 600px) {
-    .order-footer-actions {
-        flex-direction: column;
-        align-items: flex-end;
-        gap: 12px;
+    .detail-modal {
+        padding: 10px;
     }
 
-    .detail-modal-body {
-        padding: 17px;
+    .detail-modal-content {
+        max-height: calc(100vh - 20px);
+        border-radius: 12px;
     }
 
     .detail-modal-header {
-        padding: 18px;
+        padding: 16px;
+    }
+
+    .detail-modal-header h2 {
+        font-size: 18px;
+    }
+
+    .detail-modal-body {
+        padding: 16px;
     }
 
     .detail-order-info {
         grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 14px;
+    }
+
+    .detail-order-info > div {
+        padding: 5px;
+    }
+
+    .detail-payment-info {
+        grid-template-columns: 1fr;
+        padding: 14px;
+    }
+
+    .modal-section-title {
+        font-size: 16px;
+    }
+
+    .detail-grand-total {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 9px;
+        padding: 16px;
+    }
+
+    .detail-grand-total strong {
+        text-align: left;
+        font-size: 19px;
+    }
+
+    .detail-modal-footer {
+        padding: 13px 16px;
     }
 }
-
