@@ -137,6 +137,7 @@ $query_supplier = mysqli_query($conn, "SELECT * FROM Supplier ORDER BY nama_supp
                         <th>No</th>
                         <th>ID Supplier</th>
                         <th>Nama Supplier</th>
+                        <th>Nama Perusahaan</th>
                         <th>Nomor Telepon</th>
                         <th>Email</th>
                         <th>Alamat</th>
